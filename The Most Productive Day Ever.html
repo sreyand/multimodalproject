@@ -48,10 +48,10 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 }
 
 .page {
-  width: min(940px, calc(100% - 36px));
+  width: min(920px, calc(100% - 36px));
   margin: 0 auto;
   min-height: 100svh;
-  padding: clamp(20px, 4vh, 42px) 0 56px;
+  padding: clamp(14px, 2.5vh, 28px) 0 36px;
   display: grid;
   align-content: center;
 }
@@ -143,15 +143,15 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .preview-list span { color: var(--muted); font-family: var(--mono); font-size: .82rem; }
 
 /* Dashboard Gameplay Shell */
-.dash-shell { display: grid; gap: 18px; }
+.dash-shell { display: grid; gap: 12px; }
 .dash-bar {
   background: var(--surface);
   border: 1px solid #c5cabd;
-  border-radius: 16px;
-  padding: 16px 20px;
-  box-shadow: 0 4px 16px #1e2b200a;
+  border-radius: 14px;
+  padding: 12px 16px;
+  box-shadow: 0 3px 12px #1e2b2008;
   display: grid;
-  gap: 14px;
+  gap: 9px;
 }
 .dash-bar-top {
   display: flex;
@@ -213,15 +213,15 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .round-card {
   background: var(--surface);
   border: 1px solid #c5cabd;
-  border-radius: 16px;
-  padding: clamp(20px, 3vw, 28px);
-  box-shadow: 0 4px 16px #1e2b200a;
+  border-radius: 14px;
+  padding: clamp(16px, 2.4vw, 22px);
+  box-shadow: 0 3px 12px #1e2b2008;
   display: grid;
-  gap: 18px;
+  gap: 13px;
 }
-.round-head { display: grid; gap: 8px; }
+.round-head { display: grid; gap: 6px; }
 .round-tool {
-  font-size: .8rem;
+  font-size: .78rem;
   font-weight: 700;
   letter-spacing: .05em;
   text-transform: uppercase;
@@ -230,23 +230,23 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .round-head h1 {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
   letter-spacing: -.03em;
 }
 .round-head p {
-  max-width: 58ch;
+  max-width: 60ch;
   color: #3a4237;
-  font-size: 1rem;
-  line-height: 1.56;
+  font-size: .96rem;
+  line-height: 1.5;
 }
 
 .outcome-banner {
-  padding: 11px 14px;
-  border-radius: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
   background: #eef2e7;
   border-left: 3px solid var(--accent);
-  font-size: .93rem;
-  line-height: 1.48;
+  font-size: .9rem;
+  line-height: 1.44;
 }
 .outcome-banner.warn {
   background: var(--warn-bg);
@@ -254,17 +254,17 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   color: var(--warn-ink);
 }
 
-.choice-grid { display: grid; gap: 10px; }
+.choice-grid { display: grid; gap: 8px; }
 .choice-card {
   width: 100%;
   text-align: left;
-  padding: 14px 16px;
-  border-radius: 12px;
+  padding: 11px 14px;
+  border-radius: 11px;
   border: 1px solid #bec6b7;
   background: #fffdf8;
   color: var(--ink);
   display: grid;
-  gap: 4px;
+  gap: 3px;
   transition: background-color .14s ease, border-color .14s ease;
 }
 .choice-card:hover:not(:disabled) { background: #ebf2e8; border-color: var(--accent); }
@@ -275,19 +275,30 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   gap: 10px;
   flex-wrap: wrap;
 }
-.choice-top strong { font-size: 1.01rem; }
-.choice-tag { font-family: var(--mono); font-size: .79rem; color: var(--muted); }
-.choice-desc { font-size: .91rem; color: #465044; line-height: 1.46; }
+.choice-top strong { font-size: .97rem; }
+.choice-tag { font-family: var(--mono); font-size: .77rem; color: var(--muted); }
+.choice-desc { font-size: .88rem; color: #465044; line-height: 1.42; }
 
-.pings-box {
+.pings-summary {
   display: grid;
-  gap: 9px;
-  padding: 14px;
-  border-radius: 12px;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
   background: #f2f3eb;
   border: 1px solid #d5d9cb;
+  font-size: .88rem;
 }
-.pings-box h2 { font-size: .96rem; font-weight: 700; }
+.pings-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pings-summary-row + .pings-summary-row {
+  padding-top: 6px;
+  border-top: 1px solid #e1e4d9;
+}
 .ping-list { display: grid; gap: 7px; }
 .ping-item {
   display: flex;
@@ -359,39 +370,52 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 
 /* Score Card */
 .score-card {
-  max-width: 620px;
+  max-width: 720px;
   margin: 0 auto;
   width: 100%;
   border-radius: 20px;
   background: var(--dark);
   color: var(--white);
-  padding: clamp(28px, 6vw, 56px);
+  padding: clamp(24px, 5vw, 44px);
   text-align: center;
   display: grid;
   gap: 16px;
 }
 .score-card .kicker { font-size: .85rem; color: #b7c8b5; font-weight: 600; }
-.score-card h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 3.8vw, 2.8rem); }
-.score-number {
+.score-card h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+.app-score-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  text-align: left;
+}
+.app-score-tile {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #27332a;
+  border: 1px solid #3c4d40;
+  display: grid;
+  gap: 4px;
+}
+.app-score-name {
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #b4c7b1;
+}
+.app-score-val {
   font-family: var(--serif);
-  font-size: clamp(4.2rem, 11vw, 6.8rem);
-  line-height: .95;
-  letter-spacing: -.04em;
-  margin: 4px 0;
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  line-height: 1.05;
+  color: var(--white);
 }
-.score-number span { font-family: var(--sans); font-size: clamp(1.2rem, 3vw, 1.8rem); color: #a9bca7; }
-.score-verdict {
-  display: inline-block;
-  margin: 0 auto;
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: #2f4234;
-  color: #d7e7d3;
-  font-size: .88rem;
-  font-weight: 650;
+.app-score-tag {
+  font-size: .85rem;
+  color: #cfe0cb;
 }
-.score-question { max-width: 34ch; margin: 6px auto 0; color: #e4eae0; font-size: 1.05rem; }
-.score-card .actions { justify-content: center; margin-top: 6px; }
+.score-question { max-width: 40ch; margin: 4px auto 0; color: #e4eae0; font-size: 1.03rem; }
+.score-card .actions { justify-content: center; margin-top: 4px; }
 .score-card .btn-ghost { border-color: #8fa38e; color: var(--white); min-width: 84px; }
 .score-card .btn-ghost:hover,
 .score-card .btn-ghost[aria-pressed="true"] { background: #48614c; border-color: #dcebd8; }
@@ -666,7 +690,7 @@ textarea {
 }
 
 @media (max-width: 760px) {
-  .intro-grid, .reveal-grid, .two-sides, .timer-grid, .stat-pair, .desk-pair {
+  .intro-grid, .reveal-grid, .two-sides, .timer-grid, .stat-pair, .desk-pair, .app-score-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -751,15 +775,34 @@ function btn(label, action, value = "", { variant = "btn-secondary", attrs = "" 
   return '<button type="button" class="btn ' + variant + '" data-action="' + action + '" data-value="' + esc(value) + '"' + attrs + '>' + label + '</button>';
 }
 
-function computeAppScore() {
-  return Math.min(100, Math.round((state.studyMins / APP_QUOTA) * 100));
+function todoCount() {
+  return (state.outlinedSlide ? 1 : 0)
+    + (state.slideSubmitted !== null ? 1 : 0)
+    + (state.samNotes ? 1 : 0)
+    + (state.momGroceries ? 1 : 0)
+    + (state.topicsReady >= 3 ? 1 : 0);
 }
 
-function scoreLabel(score) {
-  if (score >= 90) return "Peak Output";
-  if (score >= 75) return "Strong Pace";
-  if (score >= 55) return "Room to Optimize";
-  return "Below Target";
+function computeAppScores() {
+  const calendarScore = state.plan === "specific" ? 100 : state.plan === "lunch" ? 90 : 65;
+  const calendarTag = state.plan === "specific" ? "Hour booked with concrete task" : state.plan === "lunch" ? "Afternoon blocks scheduled" : "Loose block, vague task";
+
+  const blockerScore = state.blocker === "lockdown" ? 100 : state.blocker === "smart" ? 85 : 40;
+  const blockerTag = state.blocker === "lockdown" ? "Zero interruptions for 60 min" : state.blocker === "smart" ? "Feeds muted, people open" : "25 min lost to alerts";
+
+  const studyScore = Math.min(100, Math.round((state.studyMins / APP_QUOTA) * 100));
+  const studyTag = studyScore >= 90 ? state.studyMins + " min · Daily quota met" : studyScore >= 70 ? state.studyMins + " min · Steady desk time" : state.studyMins + " min · Below 120m quota";
+
+  const tasksDone = todoCount();
+  const todoScore = tasksDone * 20;
+  const todoTag = tasksDone + " of 5 tasks checked off";
+
+  return {
+    calendar: { name: "Calendar App", score: calendarScore, tag: calendarTag, blind: "Only saw whether you filled your noon slot. Had no idea skipping lunch drained your energy or that profs move quizzes." },
+    blocker: { name: "App Blocker", score: blockerScore, tag: blockerTag, blind: "Only counted alerts silenced. Could not see that Lockdown hid Sam’s lab notes and Prof. Rivera’s 2:50 quiz email." },
+    study: { name: "Study Timer", score: studyScore, tag: studyTag, blind: "Only counted desk minutes against an arbitrary 120-min target. Treated skimming identically to self-quizzing and scored breaks as zero." },
+    todo: { name: "To-Do List", score: todoScore, tag: todoTag, blind: "Weighted every checkbox identically (20% each) and had no box for lunch, rest, walking with Riley, or arriving on time." }
+  };
 }
 
 function renderIntro() {
@@ -767,16 +810,16 @@ function renderIntro() {
     + '<div class="intro-copy">'
     + '<h1>The Most Productive <span>Day Ever</span></h1>'
     + '<p class="lead">Calendars, app blockers, study timers, streak counters. Almost every student has tried a few of these apps hoping one would finally get their week under control. <strong>How much do they actually help?</strong></p>'
-    + '<p class="lead" style="margin-top:10px;font-size:.98rem;color:var(--muted)">Try managing one three-hour afternoon before a quiz using all three tools, then see what your dashboard measures and what it misses.</p>'
+    + '<p class="lead" style="margin-top:10px;font-size:.98rem;color:var(--muted)">Play through one Thursday afternoon from 12:00 to 3:00 PM. You have a group slide due at 2:30, a three-topic quiz at 3:00, and friends and family texting while you work.</p>'
     + '<div class="actions">' + btn("Find out", "start", "", { variant: "btn-primary" }) + '</div>'
     + '</div>'
     + '<aside class="preview-dash" aria-label="Afternoon overview">'
     + '<div class="preview-head"><span>Thursday</span><span>12:00 to 3:00 PM</span></div>'
     + '<ul class="preview-list">'
-    + '<li><strong>Tools you’ll use</strong><span>Calendar · Blocker · Timer</span></li>'
-    + '<li><strong>Quiz prep</strong><span>3 topics</span></li>'
-    + '<li><strong>Group slide upload</strong><span>Due 2:30</span></li>'
-    + '<li><strong>Lunch, texts &amp; breaks</strong><span>Up to you</span></li>'
+    + '<li><strong>Tools you’ll use</strong><span>Calendar · Blocker · Timer · To-Do</span></li>'
+    + '<li><strong>Class quiz</strong><span>3 topics · 3:00 PM</span></li>'
+    + '<li><strong>Group slide</strong><span>Due 2:30 PM</span></li>'
+    + '<li><strong>Friends &amp; errands</strong><span>Texts &amp; lunch</span></li>'
     + '</ul>'
     + '</aside>'
     + '</section>';
@@ -795,7 +838,7 @@ function dashboardHeader() {
     : '<span class="d-chip">Quiz at 3:00</span>';
 
   const pips = [1, 2, 3].map(n => '<i class="' + (state.topicsReady >= n ? "filled" : "") + '"></i>').join("");
-  const energyText = state.energy === "good" ? "Energy: steady" : "Energy: running low (no lunch)";
+  const energyText = state.energy === "good" ? "Energy: steady" : "Energy: running low (skipped lunch)";
 
   return '<header class="dash-bar" aria-label="Afternoon planner">'
     + '<div class="dash-bar-top">'
@@ -804,7 +847,7 @@ function dashboardHeader() {
     + '</div>'
     + '<div class="prep-strip">'
     + '<div class="topic-dots"><strong>Quiz prep: ' + state.topicsReady + ' / 3 topics</strong><span class="topic-pips" aria-hidden="true">' + pips + '</span></div>'
-    + '<span class="energy-tag">' + (state.now === 0 ? "Lunch: not yet" : energyText) + '</span>'
+    + '<span class="energy-tag">To-do: ' + todoCount() + '/5 · ' + (state.now === 0 ? "Lunch: not yet" : energyText) + '</span>'
     + '</div>'
     + '</header>';
 }
@@ -814,20 +857,20 @@ function renderRound1() {
     {
       id: "vague",
       title: "Block 12:00 to 1:00 as “Study”",
-      tag: "Vague plan",
-      desc: "Leave it open-ended and pick what to open once you sit down. Skip lunch for now."
+      tag: "Keep it flexible",
+      desc: "Skip lunch for now and figure out what to work on once you open your laptop."
     },
     {
       id: "specific",
-      title: "Block 12:00 to 1:00 for “Outline slide + Topic 1 recall”",
-      tag: "Concrete plan",
-      desc: "Write down the exact first step so you start right away, and skip lunch to get ahead."
+      title: "Block 12:00 to 1:00 as “Outline slide + Topic 1”",
+      tag: "Name the task",
+      desc: "Skip lunch and start straight on your group slide outline and the first quiz topic."
     },
     {
       id: "lunch",
-      title: "Block “Lunch with Sam (35 min), then outline slide”",
-      tag: "Protects lunch",
-      desc: "Eat real food and catch up with Sam in the courtyard before prepping the group slide."
+      title: "Block “Lunch with Sam, then outline slide”",
+      tag: "Make time for food",
+      desc: "Meet Sam in the courtyard so you actually eat lunch, then outline your slide before 1:00."
     }
   ];
 
@@ -844,7 +887,7 @@ function renderRound1() {
     + '<div class="round-head">'
     + '<span class="round-tool">1 of 3 · Calendar</span>'
     + '<h1 data-focus tabindex="-1">Plan your first hour</h1>'
-    + '<p>It is noon and you have not eaten yet. How you write your first calendar block affects how fast you start, how tired you feel later, and how long finishing the slide takes.</p>'
+    + '<p>It is noon and you have not eaten lunch yet. Your friend Sam just texted asking to grab food in the courtyard. How do you fill out 12:00 to 1:00 on your calendar?</p>'
     + '</div>'
     + '<div class="choice-grid">' + cards + '</div>'
     + '<div class="round-foot"><span></span><button type="button" class="text-link" data-action="restart">Start over</button></div>'
@@ -856,21 +899,21 @@ function renderRound2() {
     const modes = [
       {
         id: "none",
-        title: "Leave notifications open",
+        title: "Leave notifications on",
         tag: "No blocker",
-        desc: "Every alert arrives right away, from Loop videos and shopping promos to texts and class email."
+        desc: "Rely on self-control if video alerts, emails, or texts pop up while you study."
       },
       {
         id: "smart",
-        title: "Mute video feeds and promos, allow people and class email",
-        tag: "Selective filter",
-        desc: "Block entertainment and shopping pings while letting friends, family, and professors through."
+        title: "Mute video feeds and shopping promos only",
+        tag: "Filter distractions",
+        desc: "Block Loop videos and store alerts, while keeping texts from friends, family, and professors open."
       },
       {
         id: "lockdown",
-        title: "Full Lockdown for 60 minutes",
+        title: "Turn on Full Lockdown for 60 minutes",
         tag: "Block everything",
-        desc: "Silence every app, text, and email until 2:00 PM so nothing interrupts you."
+        desc: "Silence every app, text, and email until 2:00 PM so nothing can interrupt you."
       }
     ];
 
@@ -887,8 +930,8 @@ function renderRound2() {
       + (state.lastNote ? '<p class="outcome-banner">' + esc(state.lastNote) + '</p>' : '')
       + '<div class="round-head">'
       + '<span class="round-tool">2 of 3 · App Blocker</span>'
-      + '<h1 data-focus tabindex="-1">Set your focus rules from 1:00 to 2:00</h1>'
-      + '<p>Over the next hour, your phone and laptop get a mix of distractions and real messages. Choose how strict you want your blocker to be.</p>'
+      + '<h1 data-focus tabindex="-1">Protect your focus from 1:00 to 2:00</h1>'
+      + '<p>You are sitting down for your main study hour. Your phone has an app blocker ready if you want to silence distractions while you work.</p>'
       + '</div>'
       + '<div class="choice-grid">' + cards + '</div>'
       + '<div class="round-foot"><span></span><button type="button" class="text-link" data-action="restart">Start over</button></div>'
@@ -896,39 +939,35 @@ function renderRound2() {
   }
 
   const wasted = state.blocker === "none";
-  const pings = [
-    ["Loop video clips", "4 trending clips", wasted ? "Pulled you in (-15m)" : "Blocked", wasted ? "held" : "blocked"],
-    ["Campus Bookshop sale", "20% off wishlist", wasted ? "Browsed tab (-10m)" : "Blocked", wasted ? "held" : "blocked"],
-    ["Prof. Rivera (Email)", "Quiz moved up to 2:50 PM", "Delivered", "open"],
-    ["Sam (Text)", "Needs yesterday’s lecture notes before 2:20 lab", "Delivered", "open"],
-    ["Mom (Text)", "At the grocery store until 2:35, needs a fridge check", "Delivered", "open"]
-  ];
-
-  const pingHtml = pings.map(([title, sub, status, cls]) =>
-    '<div class="ping-item"><div><strong>' + title + '</strong><small>' + sub + '</small></div><span class="ping-status ' + cls + '">' + status + '</span></div>'
+  const summaryRows = [
+    wasted
+      ? ["Loop clips & Bookshop sale", "Pulled you away for 25 min", "held", "-25 min"]
+      : ["Loop clips & Bookshop sale", "Silenced automatically", "blocked", "Blocked"],
+    ["Prof. Rivera (Email)", "Moved today’s quiz up from 3:00 to 2:50 PM", "open", "Read"],
+    ["Sam & Mom (Texts)", "Sam needs lab notes by 2:20 · Mom is at the store until 2:35", "open", "Waiting"]
+  ].map(([who, detail, cls, badge]) =>
+    '<div class="pings-summary-row"><div><strong>' + who + ':</strong> ' + detail + '</div><span class="ping-status ' + cls + '">' + badge + '</span></div>'
   ).join("");
 
-  const topicGainWithBoth = wasted ? "+0 topics (only 25m left)" : "+1 topic (50m left)";
-  const topicGainStudy = wasted ? "+1 topic (35m left)" : "+2 topics (60m left)";
-
+  const available = wasted ? 35 : 60;
   const responses = [
     {
       id: "both",
-      title: "Send Sam his notes and check the fridge for Mom (10 min)",
-      tag: topicGainWithBoth,
-      desc: "Help both of them now, then review quiz material with the time left."
+      title: "Send Sam his notes and check the fridge for Mom",
+      tag: "Takes 10 min",
+      desc: "Handle both messages now, leaving " + (available - 10) + " minutes of the hour for quiz prep."
     },
     {
       id: "sam",
-      title: "Send Sam his notes, skip Mom’s text for now (5 min)",
-      tag: wasted ? "+1 topic (30m left)" : "+1 topic (55m left)",
-      desc: "Help Sam make his lab, leave Mom’s text for later, and study."
+      title: "Send Sam his notes, reply to Mom later",
+      tag: "Takes 5 min",
+      desc: "Help Sam before his lab, skip the fridge check, and put " + (available - 5) + " minutes into quiz prep."
     },
     {
       id: "study",
-      title: "Ignore both texts and study straight through",
-      tag: topicGainStudy,
-      desc: "Put every remaining minute into quiz prep."
+      title: "Leave both texts for later and keep studying",
+      tag: "0 min spent",
+      desc: "Spend all " + available + " remaining minutes on quiz prep."
     }
   ];
 
@@ -944,10 +983,10 @@ function renderRound2() {
     + '<div class="round-card">'
     + '<div class="round-head">'
     + '<span class="round-tool">2 of 3 · App Blocker</span>'
-    + '<h1 data-focus tabindex="-1">' + (wasted ? "25 minutes slipped away on feeds" : "Feeds stayed muted, people got through") + '</h1>'
-    + '<p>Two messages need a quick reply, and Prof. Rivera’s email just moved your quiz up to 2:50 PM.</p>'
+    + '<h1 data-focus tabindex="-1">' + (wasted ? "25 minutes slipped away on feeds" : "Distractions stayed muted, real messages came through") + '</h1>'
+    + '<p>You have ' + available + ' minutes left in this hour. How do you handle Sam and Mom’s messages?</p>'
     + '</div>'
-    + '<div class="pings-box"><h2>What happened during the block</h2><div class="ping-list">' + pingHtml + '</div></div>'
+    + '<div class="pings-summary">' + summaryRows + '</div>'
     + '<div class="choice-grid">' + respCards + '</div>'
     + '</div></section>';
 }
@@ -972,23 +1011,23 @@ function renderRound3() {
   if (state.slideSubmitted !== null) {
     slideBtn = '<button type="button" class="timer-btn featured" disabled><strong>Group slide uploaded at ' + fmtTime(state.slideSubmitted) + '</strong><span>Submitted before the 2:30 cutoff.</span></button>';
   } else if (canUpload) {
-    const why = state.outlinedSlide ? "Faster because you outlined it at noon" : "Full build from scratch";
-    slideBtn = '<button type="button" class="timer-btn featured" data-action="timer-act" data-value="upload"><strong>Finish &amp; upload group slide (' + slideDur + ' min)</strong><span>' + why + '.</span></button>';
+    const why = state.outlinedSlide ? "Shorter because you outlined it at noon" : "Needs full assembly first";
+    slideBtn = '<button type="button" class="timer-btn featured" data-action="timer-act" data-value="upload"><strong>Finish &amp; upload group slide (' + slideDur + ' min)</strong><span>Your teammate Maya just sent the chart. ' + why + '.</span></button>';
   } else {
     slideBtn = '<button type="button" class="timer-btn featured" disabled><strong>Group slide upload closed</strong><span>Not enough time left before 2:30.</span></button>';
   }
 
   const heldUnlock = state.blocker === "lockdown" && !state.checkedHeldEmail && remaining >= 5
-    ? '<button type="button" class="timer-btn" data-action="timer-act" data-value="unlock"><strong>Check held inbox &amp; texts (5 min)</strong><span>See what Lockdown held back from 1:00 to 2:00.</span></button>'
+    ? '<button type="button" class="timer-btn" data-action="timer-act" data-value="unlock"><strong>Check held inbox &amp; texts (5 min)</strong><span>Open the messages Lockdown silenced from 1:00 to 2:00.</span></button>'
     : '';
 
   const chunk = Math.min(10, remaining);
   const studyActions = chunk > 0
-    ? '<button type="button" class="timer-btn" data-action="timer-act" data-value="reread"><strong>Skim &amp; highlight notes (' + chunk + ' min)</strong><span>Feels smooth and easy, though memory stays shaky.</span></button>'
-      + '<button type="button" class="timer-btn" data-action="timer-act" data-value="recall"><strong>Close notes &amp; quiz yourself (' + chunk + ' min)</strong><span>Feels harder. Covers +1 quiz topic.</span></button>'
+    ? '<button type="button" class="timer-btn" data-action="timer-act" data-value="reread"><strong>Reread &amp; highlight notes (' + chunk + ' min)</strong><span>Feels fast and comfortable, easy to keep rolling when tired.</span></button>'
+      + '<button type="button" class="timer-btn" data-action="timer-act" data-value="recall"><strong>Close notes &amp; test yourself (' + chunk + ' min)</strong><span>Feels slower and harder, forcing you to pull answers from memory.</span></button>'
       + (rileyAvailable
-        ? '<button type="button" class="timer-btn" data-action="timer-act" data-value="riley"><strong>Walk outside with Riley (10 min)</strong><span>Clears your head and catches up before class.</span></button>'
-        : '<button type="button" class="timer-btn" data-action="timer-act" data-value="break"><strong>Take a real break (' + chunk + ' min)</strong><span>Step away and recharge before the quiz.</span></button>')
+        ? '<button type="button" class="timer-btn" data-action="timer-act" data-value="riley"><strong>Walk outside with Riley (10 min)</strong><span>A friend just texted from outside the library asking if you want air.</span></button>'
+        : '<button type="button" class="timer-btn" data-action="timer-act" data-value="break"><strong>Take a real break (' + chunk + ' min)</strong><span>Step away from the screen and rest before the quiz.</span></button>')
     : '';
 
   const bannerCls = state.blocker === "lockdown" && !state.checkedHeldEmail ? "outcome-banner warn" : "outcome-banner";
@@ -999,9 +1038,9 @@ function renderRound3() {
     + (state.lastNote ? '<p class="' + bannerCls + '">' + esc(state.lastNote) + '</p>' : '')
     + '<div class="round-head">'
     + '<span class="round-tool">3 of 3 · Study Timer</span>'
-    + '<h1 data-focus tabindex="-1">Final stretch before class</h1>'
+    + '<h1 data-focus tabindex="-1">Use your remaining time before class</h1>'
     + '<p>' + (remaining > 0
-      ? 'You have ' + remaining + ' minutes left before you need to walk 5 minutes to the ' + fmtTime(quizAt) + ' quiz.'
+      ? 'You have ' + remaining + ' minutes left before you need to walk 5 minutes to the ' + fmtTime(quizAt) + ' quiz. Your study timer tracks each block you spend working.'
       : 'Time to walk 5 minutes to class for the ' + fmtTime(quizAt) + ' quiz.') + '</p>'
     + '</div>'
     + '<div class="timer-grid">' + slideBtn + heldUnlock + studyActions + '</div>'
@@ -1013,44 +1052,53 @@ function renderRound3() {
 }
 
 function renderScore() {
-  const score = computeAppScore();
+  const scores = computeAppScores();
+  const tiles = [scores.calendar, scores.blocker, scores.study, scores.todo].map(item =>
+    '<div class="app-score-tile">'
+    + '<span class="app-score-name">' + esc(item.name) + '</span>'
+    + '<strong class="app-score-val">' + item.score + '%</strong>'
+    + '<span class="app-score-tag">' + esc(item.tag) + '</span>'
+    + '</div>'
+  ).join("");
   const reactions = ["Yes", "Maybe", "No"].map(r =>
     btn(r, "react", r, { variant: "btn-ghost", attrs: ' aria-pressed="' + (state.reaction === r) + '"' })
   ).join("");
 
   return '<section class="score-card">'
-    + '<span class="kicker">Productivity Tracker Summary</span>'
-    + '<h1 data-focus tabindex="-1">Your productivity score</h1>'
-    + '<p class="score-number">' + score + '<span>/100</span></p>'
-    + '<span class="score-verdict">' + scoreLabel(score) + '</span>'
-    + '<p class="score-question">Before you see how the tracker got this number, would you actually want to repeat this afternoon?</p>'
+    + '<span class="kicker">What your productivity apps say</span>'
+    + '<h1 data-focus tabindex="-1">Four apps, four different scores</h1>'
+    + '<div class="app-score-grid">' + tiles + '</div>'
+    + '<p class="score-question">Before seeing what each app counted or missed, would you actually want to repeat this afternoon?</p>'
     + '<div class="actions">' + reactions + '</div>'
-    + (state.reaction ? '<div class="actions">' + btn("See what the app counted", "reveal", "", { variant: "btn-primary" }) + '</div>' : '')
+    + (state.reaction ? '<div class="actions">' + btn("See why the scores disagree", "reveal", "", { variant: "btn-primary" }) + '</div>' : '')
     + '</section>';
 }
 
-function mirrorHeadline(score) {
-  if (score >= 75 && state.reaction === "No") {
-    return "The tracker gave you " + score + "/100, and you wouldn’t repeat the day.";
+function mirrorHeadline(scores) {
+  const vals = [scores.calendar.score, scores.blocker.score, scores.study.score, scores.todo.score];
+  const spread = Math.max(...vals) - Math.min(...vals);
+  const avg = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+  if (spread >= 35) {
+    return "Your apps disagreed by " + spread + " points on the exact same afternoon.";
   }
-  if (score < 75 && state.reaction === "Yes") {
-    return "The tracker gave you " + score + "/100, even though you’d happily repeat it.";
+  if (avg >= 75 && state.reaction === "No") {
+    return "Most of your apps scored the day high, yet you wouldn’t repeat it.";
   }
-  if (score >= 75 && state.reaction === "Yes") {
-    return "The tracker gave you " + score + "/100 and you’d repeat it. Check what it still ignored.";
+  if (avg < 75 && state.reaction === "Yes") {
+    return "Your apps graded the day tough, even though you’d happily repeat it.";
   }
-  return "The tracker gave you " + score + "/100. Look at what that number missed.";
+  return "Here is what each app counted, and what all four missed.";
 }
 
 function renderReveal() {
-  const score = computeAppScore();
+  const scores = computeAppScores();
   const onTime = state.arrivedAt <= QUIZ_EARLY;
   const slideOk = state.slideSubmitted !== null;
 
   const topicBadge = state.topicsReady >= 3 ? ["good", "3 of 3 covered"] : state.topicsReady === 2 ? ["warn", "2 of 3 covered"] : ["bad", state.topicsReady + " of 3 covered"];
   let learnText = "You covered " + state.topicsReady + " of 3 quiz topics.";
   if (state.rereadMins > 0 && state.recallMins === 0) {
-    learnText += " In the final stretch you skimmed notes (" + state.rereadMins + "m), which padded the app’s timer without locking in another topic.";
+    learnText += " In the final stretch you skimmed notes (" + state.rereadMins + "m), which padded the Study Timer without locking in another topic.";
   } else if (state.recallMins > 0) {
     learnText += " Closed-notes quizzing (" + state.recallMins + "m) helped lock material in.";
   }
@@ -1077,17 +1125,19 @@ function renderReveal() {
     ? "Arrived at " + fmtTime(state.arrivedAt) + " PM, ahead of the 2:50 start."
     : "Arrived at " + fmtTime(state.arrivedAt) + " PM, after the 2:50 start." + (!state.quizKnown ? " Lockdown kept Prof. Rivera’s email hidden." : "");
 
+  const appCards = [scores.calendar, scores.blocker, scores.study, scores.todo].map(item =>
+    '<li><div class="reality-top"><strong>' + esc(item.name) + ' · ' + item.score + '%</strong><span class="badge warn">' + esc(item.tag) + '</span></div><p>' + esc(item.blind) + '</p></li>'
+  ).join("");
+
   return '<section class="reveal-wrap">'
     + '<header class="reveal-head">'
-    + '<h1 data-focus tabindex="-1">' + mirrorHeadline(score) + '</h1>'
-    + '<p>Behind your back, the tracker graded your whole afternoon against an arbitrary 120-minute study quota. It had no idea what you learned, whether you hit deadlines, or how the day felt.</p>'
+    + '<h1 data-focus tabindex="-1">' + mirrorHeadline(scores) + '</h1>'
+    + '<p>Every productivity app only sees the slice of your day it knows how to measure, so each one can praise or penalize the exact same afternoon for completely different reasons.</p>'
     + '</header>'
     + '<div class="reveal-grid">'
     + '<article class="panel cold">'
-    + '<h2>What the tracker counted</h2>'
-    + '<div class="formula-box">Score = ' + state.studyMins + ' study min / 120 quota = ' + score + '%</div>'
-    + '<ul class="receipt-list">' + state.log.map(([name, min]) => '<li><strong>' + esc(name) + '</strong><span>+' + min + ' min</span></li>').join("") + '</ul>'
-    + '<p style="font-size:.9rem;color:var(--muted)">Skimming notes, active self-quizzing, and grinding through Lockdown all earned the exact same points per minute. Deadlines, learning, lunch, and friends counted for zero.</p>'
+    + '<h2>What each app saw vs. missed</h2>'
+    + '<ul class="reality-list">' + appCards + '</ul>'
     + '</article>'
     + '<article class="panel">'
     + '<h2>What actually happened</h2>'
@@ -1124,109 +1174,120 @@ function renderDebrief() {
 
   if (step === 0) {
     title = "What apps count vs. what you lived";
-    lead = "Calendars, blockers, and timers each solve a real problem. They only mislead you when their numbers stand in for the whole day.";
+    lead = "Productivity apps only track what software can count, like minutes or blocked pings. That leaves a gap between what the dashboard saw and how your day actually went.";
     const g = state.debrief.streakCheck;
-    const reply = g === "yes" ? "That pull is real. Once a number sits on screen, chasing it starts feeling more important than how you feel."
-      : g === "sometimes" ? "Even occasional streak pressure changes what you pick when time gets tight."
-      : "That makes Alex’s dashboard a good test case for how numbers nudge people.";
+    const reply = g === "yes" ? "That pull is real. Once a score sits on screen, chasing it starts feeling more important than how you actually feel."
+      : g === "sometimes" ? "Even a little streak pressure changes what you pick when time gets tight."
+      : "That makes Alex’s afternoon a useful look at how numbers nudge people.";
     body = '<div class="two-sides">'
       + '<div class="side-box help"><strong>What got measured</strong><p>Study minutes logged.<br>Blocks filled on a calendar.<br>Notifications silenced.</p></div>'
       + '<div class="side-box miss"><strong>What stayed invisible</strong><p>Whether you understood anything.<br>Whether you missed a deadline or person.<br>Whether you ate or took a break.</p></div>'
       + '</div>'
-      + guessBlock("Have you ever kept studying just to hit a timer target or keep a streak alive, even when your brain was fried?", "streakCheck", [["yes", "Yes, often"], ["sometimes", "Sometimes"], ["no", "Not really"]], g, reply);
+      + guessBlock("Quick check: have you ever kept studying just to hit a timer target or protect a streak, even when your brain was fried?", "streakCheck", [["yes", "Yes, often"], ["sometimes", "Sometimes"], ["no", "Not really"]], g, reply);
   } else if (step === 1) {
     const specific = state.debrief.calendarSpecific;
     const g = state.debrief.calGuess;
-    const reply = g === "faded" ? "Spot on. Writing a real first step helped on Quiz 1, then faded over the semester."
-      : "Actually, the boost faded. Scheduling helped most on Quiz 1, with no clear difference by final grades.";
+    const reply = g === "faded" ? "Right. Scheduling helped students get started early on, then the boost faded by the end of the term."
+      : "Actually, the boost faded. Scheduling helped on Quiz 1, with no clear difference by final course grades.";
     title = "Calendars help you start";
-    lead = "Naming a real first step beats a vague “Study” block.";
+    lead = "Putting “Study” on a calendar looks organized, but at noon it leaves you staring at your desk deciding what to open first.";
     body = '<div class="interactive-box">'
-      + '<div class="demo-block"><span>12:00 to 1:00 PM</span><strong>' + (specific ? "Outline slide + Topic 1 recall" : "Study") + '</strong></div>'
-      + '<div class="actions">' + btn(specific ? "Show vague block" : "Make the first move specific", "toggle-cal") + '</div>'
+      + '<p class="chart-note">Try turning this vague block into a concrete first step:</p>'
+      + '<div class="demo-block"><span>12:00 to 1:00 PM</span><strong>' + (specific ? "Outline group slide + practice Topic 1" : "Study") + '</strong></div>'
+      + '<div class="actions">' + btn(specific ? "Show vague block" : "Name the first step", "toggle-cal") + '</div>'
+      + (specific ? '<p class="chart-note">Naming one exact task removes the “where do I start?” stall, just like outlining Alex’s slide at noon saved time later.</p>' : '')
       + '</div>'
-      + guessBlock("In an online college course (Baker et al., 2019), prompting students to schedule lectures boosted Quiz 1 by ~1 point out of 15. What happened by the end of the term?", "calGuess", [["lasted", "The boost lasted all semester"], ["faded", "The boost faded by finals"]], g, reply)
+      + guessBlock("So calendars genuinely help you get started. Quick guess: when researchers asked online college students to schedule their lecture times all semester (Baker et al., 2019), did the grade boost last?", "calGuess", [["lasted", "Yes, grades stayed higher all semester"], ["faded", "No, it boosted Quiz 1 and then faded"]], g, reply)
       + (g ? '<div class="chart-box">'
-        + '<span class="chart-title">Baker et al. (2019): Scheduling in an online college course</span>'
+        + '<span class="chart-title">Scheduled students vs. control group (Baker et al., 2019)</span>'
         + '<div class="bars">'
-        + '<div class="bar-row"><span>First quiz</span><div class="bar-bg"><div class="bar-val" style="width:72%"></div></div><strong>+~1 pt / 15</strong></div>'
-        + '<div class="bar-row"><span>Final grade</span><div class="bar-bg"><div class="bar-val soft" style="width:8%"></div></div><strong>No clear diff.</strong></div>'
+        + '<div class="bar-row"><span>First quiz</span><div class="bar-bg"><div class="bar-val" style="width:72%"></div></div><strong>+~1 pt (out of 15)</strong></div>'
+        + '<div class="bar-row"><span>Final course grade</span><div class="bar-bg"><div class="bar-val soft" style="width:8%"></div></div><strong>No clear difference</strong></div>'
         + '</div>'
+        + '<p class="chart-note"><strong>What this means:</strong> A calendar is great for breaking inertia at the start, especially when you write down a specific first action. It will not carry a whole semester by itself if your schedule leaves zero room for real life.</p>'
         + '<p class="source-line"><a href="https://doi.org/10.1007/s11162-018-9521-3" target="_blank" rel="noopener noreferrer">Baker et al., 2019 (Research in Higher Education)</a></p>'
         + '</div>' : '');
   } else if (step === 2) {
     const all = state.debrief.blockerMode === "all";
     const g = state.debrief.blockerGuess;
-    const reply = g === "quarter" ? "Right. Only 119 of 467 kept the block on for 10+ days, even though over 90% saw benefits when they used it."
-      : "Surprisingly, only 119 of 467 (~1 in 4) kept it active for 10+ days, even though over 90% improved in attention or mood while blocking.";
+    const reply = g === "quarter" ? "Right. Only 119 of 467 people kept the block on for 10+ days, even though most people who used it saw focus benefits."
+      : "Surprisingly, only 119 of 467 people (about 1 in 4) kept it active for 10+ days, even though most active users improved.";
     title = "Blockers work until rules get rigid";
-    lead = "Muting feeds saves focus. Muting everything hides messages you needed.";
+    lead = "Muting entertainment feeds is an easy win. Trouble starts when a blocker treats every message the same way.";
     body = '<div class="interactive-box">'
+      + '<p class="chart-note">Compare blocking everything vs. filtering out only distractions:</p>'
       + '<div class="ping-list">'
       + '<div class="ping-item"><div><strong>Loop clips &amp; Bookshop sale</strong></div><span class="ping-status blocked">Blocked</span></div>'
       + '<div class="ping-item"><div><strong>Sam’s notes &amp; Prof. Rivera’s 2:50 email</strong></div><span class="ping-status ' + (all ? "held" : "open") + '">' + (all ? "Held" : "Delivered") + '</span></div>'
       + '</div>'
-      + '<div class="actions">' + btn(all ? "Switch to selective filter" : "Switch to block everything", "toggle-blocker") + '</div>'
+      + '<div class="actions">' + btn(all ? "Try selective filter" : "Try block everything", "toggle-blocker") + '</div>'
       + '</div>'
-      + guessBlock("In a 2-week trial where 467 people agreed to block mobile internet (Castelo et al., 2025), how many kept it active for at least 10 days?", "blockerGuess", [["most", "Most (~350)"], ["half", "About half (~235)"], ["quarter", "Roughly 1 in 4 (119)"]], g, reply)
+      + guessBlock("In a 2-week trial, 467 people agreed to block all mobile internet on their phones while keeping calls and texts (Castelo et al., 2025). Quick guess: how many kept it active for at least 10 days?", "blockerGuess", [["most", "Most of them (~350)"], ["half", "About half (~235)"], ["quarter", "Only ~1 in 4 (119)"]], g, reply)
       + (g ? '<div class="chart-box">'
-        + '<span class="chart-title">Phone internet blocking trial (Castelo et al., 2025)</span>'
+        + '<span class="chart-title">Two-week phone internet blocking trial (Castelo et al., 2025)</span>'
         + '<div class="stat-pair">'
-        + '<div class="stat-tile"><strong>90%+</strong><span>improved in attention, mood, or well-being when blocking phone internet</span></div>'
-        + '<div class="stat-tile"><strong>119 of 467</strong><span>kept the block active for at least 10 of 14 days (~1 in 4)</span></div>'
+        + '<div class="stat-tile"><strong>90%+</strong><span>of active users improved in attention, mood, or well-being</span></div>'
+        + '<div class="stat-tile"><strong>119 of 467</strong><span>actually kept the blocker on for 10 or more of the 14 days</span></div>'
         + '</div>'
+        + '<p class="chart-note"><strong>What this means:</strong> Blocking noisy feeds really does help your attention. Still, nearly 3 in 4 people quit or never finished setup, showing that strict all-or-nothing rules collide with real life (just like Lockdown hid Sam’s texts and your professor’s email).</p>'
         + '<p class="source-line"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11834938/" target="_blank" rel="noopener noreferrer">Castelo et al., 2025 (PNAS Nexus)</a></p>'
         + '</div>' : '');
   } else if (step === 3) {
     const five = state.debrief.recallWindow === "five";
     const g = state.debrief.recallGuess;
-    const reply = g === "flip" ? "Exactly. Rereading felt smoother right after studying, then self-testing won 61% to 40% a week later."
-      : "Here is the twist: rereading actually won 5 minutes later, then self-testing won 61% to 40% a week later. A study timer treats both as identical.";
+    const reply = g === "flip" ? "Exactly. Rereading felt smoother right after studying, then self-testing won 61% to 40% a full week later."
+      : "Here is the twist: rereading scored higher 5 minutes later, then self-testing won 61% to 40% a week later. A study timer logs both as identical.";
     title = "Same 30 minutes. Different learning.";
-    lead = "A study timer counts minutes in a chair. It cannot tell whether anything stuck.";
+    lead = "In Alex’s final stretch, skimming notes and quizzing yourself added the exact same minutes to the tracker. Timers measure time in a chair, not what stayed in your head.";
     body = '<div class="desk-pair">'
       + '<div class="desk-tile"><strong>30:00</strong><span>Skimming &amp; rereading notes</span></div>'
       + '<div class="desk-tile"><strong>30:00</strong><span>Closed-book self-quiz</span></div>'
       + '</div>'
-      + guessBlock("Students studied a passage by either rereading it or practicing recall from memory (Roediger & Karpicke, 2006). Who scored higher?", "recallGuess", [["reread", "Rereading both times"], ["flip", "Rereading at 5 min, recall at 1 week"], ["recall", "Recall both times"]], g, reply)
+      + guessBlock("Psychologists tested both study methods on the same reading passage (Roediger & Karpicke, 2006). Quick guess: which group remembered more?", "recallGuess", [["reread", "Rereading won both short- and long-term"], ["flip", "Rereading won after 5 min, recall won 1 week later"], ["recall", "Recall won both times"]], g, reply)
       + (g ? '<div class="chart-box">'
-        + '<div class="actions" style="justify-content:space-between"><span class="chart-title">How much students remembered (Roediger &amp; Karpicke, 2006)</span>'
+        + '<div class="actions" style="justify-content:space-between"><span class="chart-title">How much of the passage students remembered (Roediger &amp; Karpicke, 2006)</span>'
         + '<div class="actions">' + btn("5 minutes later", "toggle-recall", "five", { attrs: ' aria-pressed="' + five + '"' }) + btn("1 week later", "toggle-recall", "week", { attrs: ' aria-pressed="' + !five + '"' }) + '</div></div>'
         + '<div class="bars">'
         + '<div class="bar-row"><span>Repeated rereading</span><div class="bar-bg"><div class="bar-val soft" style="width:' + (five ? 81 : 40) + '%"></div></div><strong>' + (five ? "Higher" : "40%") + '</strong></div>'
         + '<div class="bar-row"><span>Practice recalling</span><div class="bar-bg"><div class="bar-val" style="width:' + (five ? 75 : 61) + '%"></div></div><strong>' + (five ? "Slightly lower" : "61%") + '</strong></div>'
         + '</div>'
+        + '<p class="chart-note"><strong>What this means:</strong> ' + (five
+          ? 'Right after studying, rereading feels smooth and gives short-term confidence, which is why cramming feels like it works. Tap “1 week later” above to see if that confidence holds up.'
+          : 'A week later, students who practiced recalling remembered 61% compared to 40% for rereading. Tracking study minutes alone rewards passive desk time and misses whether you actually learned.') + '</p>'
         + '<p class="source-line"><a href="https://psychnet.wustl.edu/memory/wp-content/uploads/2018/04/Roediger-Karpicke-2006_PsychSci.pdf" target="_blank" rel="noopener noreferrer">Roediger &amp; Karpicke, 2006 (Psychological Science)</a></p>'
         + '</div>' : '');
   } else if (step === 4) {
     const g = state.debrief.breaksGuess;
-    const reply = g === "same" ? "Yes. Comprehension was similar, while students who chose their own breaks reported higher energy, motivation, and focus."
-      : "Actually, comprehension was the same. Choosing when to pause left students with more energy, motivation, and focus than a fixed timer.";
+    const reply = g === "same" ? "Yes. Reading comprehension was the same, while students who chose their own breaks reported higher energy, motivation, and focus."
+      : "Actually, comprehension was the same. Choosing when to pause left students with more energy, motivation, and focus than a fixed break timer.";
     title = "Rest and friends score zero on a timer";
-    lead = "Chasing logged minutes pushes breaks, meals, and people off the schedule.";
+    lead = "When an app scores your afternoon on study minutes, lunch, breaks, and walking with Riley look like empty zero-minute gaps.";
     body = '<div class="chart-box">'
+      + '<span class="chart-title">Two ways to spend the same three hours</span>'
       + '<div class="timeline-rows">'
-      + '<div><div class="timeline-label">Packed for the score</div><div class="timeline-track"><span class="t-seg full">Study · Study · Study · Slide · Study · Quiz (0 breaks)</span></div></div>'
-      + '<div><div class="timeline-label" style="color:var(--accent)">Room to breathe</div><div class="timeline-track"><span class="t-seg life" style="flex:1.2">Lunch</span><span class="t-seg work" style="flex:2">Study</span><span class="t-seg rest" style="flex:1">Break</span><span class="t-seg work" style="flex:1">Slide</span><span class="t-seg life" style="flex:1">Walk</span></div></div>'
+      + '<div><div class="timeline-label">Packed for the score (high app points, zero rest)</div><div class="timeline-track"><span class="t-seg full">Study · Study · Study · Slide · Study · Quiz</span></div></div>'
+      + '<div><div class="timeline-label" style="color:var(--accent)">Room to breathe (paced work plus food, rest, and friends)</div><div class="timeline-track"><span class="t-seg life" style="flex:1.2">Lunch</span><span class="t-seg work" style="flex:2">Study</span><span class="t-seg rest" style="flex:1">Break</span><span class="t-seg work" style="flex:1">Slide</span><span class="t-seg life" style="flex:1">Walk</span></div></div>'
       + '</div></div>'
-      + guessBlock("In a study of 176 university students (Göksu et al., 2026), fixed Pomodoro breaks were compared against self-chosen breaks. What happened?", "breaksGuess", [["timer", "Fixed timers boosted comprehension"], ["same", "Same comprehension, self-chosen breaks boosted energy"]], g, reply)
+      + guessBlock("Researchers compared students forced onto a strict Pomodoro break timer against students who chose when to take breaks (Göksu et al., 2026, 176 students). Quick guess: what happened?", "breaksGuess", [["timer", "Strict timer students understood more"], ["same", "Same comprehension, self-chosen breaks boosted energy"]], g, reply)
       + (g ? '<div class="chart-box">'
         + '<div class="stat-pair">'
-        + '<div class="stat-tile"><strong>Same</strong><span>reading comprehension vs. fixed Pomodoro breaks</span></div>'
-        + '<div class="stat-tile"><strong>Higher</strong><span>energy, motivation, and focus with self-chosen breaks</span></div>'
-        + '</div><p class="source-line"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13405840/" target="_blank" rel="noopener noreferrer">Göksu, Wiradhany, &amp; de Bruin, 2026 (Behavioral Sciences)</a></p>'
+        + '<div class="stat-tile"><strong>Same</strong><span>reading comprehension score in both groups</span></div>'
+        + '<div class="stat-tile"><strong>Higher</strong><span>energy, motivation, and focus when choosing your own breaks</span></div>'
+        + '</div>'
+        + '<p class="chart-note"><strong>What this means:</strong> Forcing yourself onto rigid break rules does not make you learn more than listening to your own energy. Leaving room for lunch and real breaks keeps you steady without hurting your test prep.</p>'
+        + '<p class="source-line"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13405840/" target="_blank" rel="noopener noreferrer">Göksu, Wiradhany, &amp; de Bruin, 2026 (Behavioral Sciences)</a></p>'
         + '</div>' : '');
   } else if (step === 5) {
     const g = state.debrief.metricCheck;
-    const reply = g === "life" ? "That gap is why deciding what success looks like first matters before an app defines it for you."
-      : "Notice why it felt persuasive at first glance: a clean percentage looks objective, even when it ignores almost everything you cared about.";
+    const reply = g === "life" ? "Seeing that mismatch is why it helps to decide what a good day means before an app defines it for you."
+      : "That is why app scores feel persuasive: a clean percentage looks scientific, even when it ignores almost everything you actually care about.";
     title = "Why apps turn your day into a score";
-    lead = "A metric only helps when it stays a tool, not the judge.";
+    lead = "Software cannot read your mind or feel how tired you are, so productivity apps turn messy human goals into simple numbers like minutes logged or daily streaks.";
     body = '<div class="two-sides">'
-      + '<div class="side-box help"><strong>Why apps love scores</strong><p>Minutes, streaks, and blocked pings are easy to count and keep you coming back to protect your number.</p></div>'
-      + '<div class="side-box miss"><strong>The ethical catch</strong><p>Once a score becomes your goal, you start performing for the dashboard. Rest turns into guilt and friends look like interruptions.</p></div>'
+      + '<div class="side-box help"><strong>Why apps use scores</strong><p>Minutes, streaks, and blocked pings are easy to count and keep you coming back so you do not break your streak.</p></div>'
+      + '<div class="side-box miss"><strong>The catch</strong><p>Once a number sits on screen, it is easy to chase the dashboard instead of what you needed, turning rest into guilt and friends into distractions.</p></div>'
       + '</div>'
-      + guessBlock("Thinking back to your score on Alex’s afternoon, which felt closer to the truth?", "metricCheck", [["app", "The app’s percentage"], ["life", "What happened outside the score"]], g, reply);
+      + guessBlock("Thinking back to your score on Alex’s afternoon, which felt closer to how the day actually went?", "metricCheck", [["app", "The app’s percentage"], ["life", "What happened outside the score"]], g, reply);
   } else {
     const jobs = {
       start: ["Start on time", "Put the first small step on your calendar"],
