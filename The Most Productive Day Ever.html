@@ -1,0 +1,1358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Play one afternoon as Alex and see what your productivity apps help you do.">
+<title>The Most Productive Day Ever</title>
+<style>
+
+:root{color-scheme:light;--paper:#f4f0e6;--ink:#212721;--dim:#555b50;--rule:#b8b9aa;--green:#dce5d4;--green-dark:#27392b;--dark:#222922;--white:#faf7ed;--serif:Georgia,serif;--sans:system-ui,sans-serif;--mono:Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 var(--sans)}button,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.52}a{color:inherit;text-underline-offset:3px}button:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #507955;outline-offset:3px}
+.shell{width:min(1120px,calc(100% - 60px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--rule);min-height:67px}.brand{display:flex;align-items:center;gap:11px;font-weight:760;letter-spacing:-.025em}.mark{width:26px;height:26px;border:1px solid var(--ink);display:grid;grid-template-columns:repeat(2,1fr);gap:2px;padding:4px;border-radius:5px;transform:rotate(-6deg)}.mark i{background:var(--green-dark);border-radius:1px}.mark i:last-child{background:#a7b49b}.meta{font:.86rem/1.4 var(--mono);color:var(--dim)}.eyebrow{text-transform:uppercase;letter-spacing:.11em;font-weight:650}
+main{padding:35px 0 56px;min-height:calc(100svh - 67px)}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.08}h1,h2{letter-spacing:-.062em}h1{font-size:clamp(2.8rem,6.6vw,6.15rem);font-weight:780}h3{font-size:1.18rem}.deck{font:clamp(1.14rem,2.4vw,1.45rem)/1.48 var(--serif);max-width:31rem;color:#384033}.stack>*+*{margin-top:17px}
+.under{display:block;text-decoration:underline;text-decoration-color:#a7b69e;text-decoration-thickness:.072em;text-underline-offset:.092em}.cta,.secondary,.ghost{border:1px solid var(--green-dark);border-radius:7px;padding:10px 15px;min-height:46px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px}.cta{background:var(--green-dark);color:var(--white)}.cta:hover:not(:disabled){background:#3d523d}.secondary{background:#fffdf5;color:var(--ink);border-color:#a6b1a2}.secondary:hover:not(:disabled),.secondary[aria-pressed="true"],.ghost:hover{background:var(--green);border-color:var(--green-dark)}.ghost{border-color:var(--rule);background:transparent;color:inherit}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.reader{max-width:770px;margin:auto}.reader h1{font-size:clamp(2.65rem,6.1vw,5.3rem)}.score{border-radius:20px;background:var(--dark);color:var(--white);padding:clamp(24px,6vw,68px);text-align:center}.score h1{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.05em}.number{font-size:clamp(5rem,17vw,11rem);font-weight:770;letter-spacing:-.11em;line-height:.95;font-variant-numeric:tabular-nums;margin:25px 0 27px;padding-right:.1em}.number span{font:clamp(1.12rem,3.5vw,2.2rem)/1 var(--mono);letter-spacing:-.04em;margin-left:.2em;color:#c0d1bd}.score .actions{justify-content:center;margin:11px 0 16px}.score .ghost{border-color:#adb9ad;color:var(--white)}.score .ghost:hover,.score .ghost[aria-pressed="true"]{background:#51624f}.score .cta{background:var(--white);color:var(--ink);border-color:var(--white)}.score .cta:hover{background:var(--green)}.score :focus-visible{outline-color:#d5eacb}
+.small-title{font-size:1.65rem;letter-spacing:-.04em}.formula{padding:12px;background:var(--green);border-left:3px solid #8c9f85;font:700 clamp(.93rem,2.7vw,1.13rem)/1.5 var(--mono)}.ledger{list-style:none;margin:0;padding:0}.ledger li{padding:10px 0;border-top:1px solid var(--rule)}.ledger li:last-child{border-bottom:1px solid var(--rule)}.ledger li p{color:var(--dim);font-size:.96rem}.research details{border-top:1px solid var(--rule);padding:12px 0}.research details:last-of-type{border-bottom:1px solid var(--rule)}summary{cursor:pointer;font-weight:750;padding:4px 0}details p{margin:9px 0}label{display:block;font-weight:750}textarea{width:100%;padding:12px;border:1px solid #818979;background:#fbf8ee;color:var(--ink);border-radius:5px;min-height:100px;resize:vertical}
+@media(max-width:800px){.shell{width:calc(100% - 36px)}.top{min-height:57px}main{padding:26px 0 43px}.brand,.top .meta{font-size:.85rem}}
+
+body {background:#f4f0e6;color:#222922}
+main {display:grid;align-content:safe center;min-height:100svh;padding:clamp(18px,3.5vh,36px) 0}
+main > .reader {width:100%}
+.desk {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4.5vw,66px);align-items:center;width:100%;max-width:1020px;margin-inline:auto}
+.desk-play {grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.desk-intro {align-self:center}
+.desk-intro h1 {margin:14px 0 20px}
+.desk-copy {display:grid;gap:12px;align-content:start;min-width:0;max-width:25rem}
+.desk-head .eyebrow {margin-bottom:8px}
+.desk-copy h1 {font-size:clamp(2rem,4.1vw,3.25rem);letter-spacing:-.055em;text-wrap:balance}
+.desk-copy .deck {font-size:clamp(1.06rem,1.8vw,1.25rem);line-height:1.45}
+.deadlines {border-top:1px solid var(--line,var(--rule));padding-top:5px;color:var(--dim);font-size:.91rem}
+.deadlines summary {font-weight:600;padding:6px 0}
+.deadlines span {display:inline-block;margin:3px 4px 3px 0;padding:4px 7px;background:#ebe7d9;border-radius:5px;font-size:.85rem}
+.deadlines .changed {background:#f3dfc5}
+.device-switch {display:inline-flex;flex-wrap:wrap;gap:3px;justify-self:start;align-items:center;padding:3px;border:1px solid #abb5a6;border-radius:12px;background:#e8e8dc}
+.device-switch button {min-height:42px;background:transparent;border:1px solid transparent;border-radius:8px;color:#414b40;padding:7px 12px;font-size:.9rem;font-weight:650;line-height:1.22}
+.device-switch button:hover {background:#f5f4eb}
+.device-switch button[aria-pressed="true"],.device-switch button[aria-pressed="true"]:hover:not(:disabled) {background:var(--green-dark);border-color:var(--green-dark);color:#fffef5}
+.device {position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);width:min(100%,20.25rem);width:min(100%,clamp(16.5rem,40svh,20.25rem));aspect-ratio:9/18.5;justify-self:center;min-width:0;min-height:0;padding:6px;border:1px solid #162019;border-radius:clamp(28px,2.8rem,40px);background:#263029;box-shadow:inset 0 0 0 2px #515b50,0 6px 15px #2235281c}
+.device::before,.device::after {content:"";position:absolute;left:-4px;width:4px;background:#202822;border-radius:3px 0 0 3px}
+.device::before {top:91px;height:23px}
+.device::after {top:126px;height:35px}
+.device-screen {overflow:hidden;min-height:0;min-width:0;border-radius:clamp(22px,2.4rem,33px);background:#f7f9ef;display:flex;flex-direction:column}
+.phone-status {position:relative;flex:0 0 39px;display:flex;align-items:center;justify-content:space-between;padding:3px 16px 0;font:bold .81rem var(--mono)}
+.cutout {width:62px;height:17px;position:absolute;left:50%;transform:translateX(-50%);top:10px;background:#202822;border-radius:10px}
+.battery {display:inline-flex;width:18px;height:9px;padding:1px;border:1px solid currentColor;border-radius:2px;position:relative;margin-right:2px}
+.battery::before {content:"";display:block;background:currentColor;width:85%;height:100%}
+.battery::after {content:"";position:absolute;right:-3px;top:2px;width:2px;height:3px;background:currentColor}
+.lock {background:linear-gradient(150deg,#22382a 2%,#4c6849 55%,#94a272);color:#fffaf0}
+.lock-inner {overflow:auto;min-height:0;padding:clamp(20px,5vh,46px) 15px}
+.lock-clock {font-size:4.8rem;font-weight:760;letter-spacing:-.1em;line-height:1;text-align:center}
+.lock-day {text-align:center;margin:9px 0 30px}
+.phone-content {flex:1 1 0%;min-height:0;min-width:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#afbdac transparent;scroll-padding-block:12px;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:10px;padding:8px 13px 14px}
+.phone-content .stack>*+* {margin-top:12px}
+.phone-content h2 {font-size:1.65rem;letter-spacing:-.05em}
+.phone-content .meta {font-size:.82rem}
+.phone-content .cta,.phone-content .secondary,.laptop .secondary {min-height:44px;padding:8px 10px;font-size:.93rem}
+.phone-content .cta {width:100%}
+.phone-nav {display:grid;flex:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;padding:6px 7px 10px;background:#edf2e9;border-top:1px solid #c9d1c4}
+.phone-nav button {border:0;border-radius:8px;background:transparent;color:#485648;min-height:46px;min-width:0;font:700 .73rem var(--sans);padding:4px 2px}
+.phone-nav button[aria-pressed="true"] {background:#d7e4d2;color:#253d29}
+.phone-nav button:hover {background:#d7e4d2}
+.phone-nav strong {display:block;font:1.22rem/1.1 var(--mono);margin-bottom:3px}
+.laptop {width:min(93%,35rem);justify-self:center;min-width:0}
+.laptop-frame {position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);aspect-ratio:16/10;padding:11px 7px 8px;background:#28342c;border-radius:14px 14px 4px 4px;min-width:0;box-shadow:inset 0 0 0 1px #455349}
+.laptop-frame::before {content:"";position:absolute;top:4px;left:50%;width:4px;height:4px;border-radius:50%;background:#59685d}
+.laptop-screen {min-width:0;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#b3c0b0 transparent;scroll-padding-block:12px;background:#f8f8f0;border-radius:5px 5px 2px 2px;padding:clamp(9px,1.3vw,16px)}
+.laptop-base {width:106%;margin:0 -3%;height:12px;background:#acb6ac;border-top:1px solid #7f8a80;border-radius:1px 1px 45% 45%;position:relative;box-shadow:0 5px 8px #22352814}
+.laptop-base::before {content:"";position:absolute;left:43%;width:14%;height:4px;top:0;border-radius:0 0 4px 4px;background:#798b7c}
+.inbox-label {display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #c5cabe;padding-bottom:7px;margin-bottom:8px}
+.inbox-label h2 {font-size:1.25rem;letter-spacing:-.035em}
+.alert-list,.slots {display:grid;gap:6px}
+.alert {width:100%;display:grid;grid-template-columns:31px minmax(0,1fr);text-align:left;gap:8px;padding:8px 9px;color:#202921;background:#fdfdf6;border:1px solid #b6c2b2;border-radius:10px;align-items:start}
+button.alert:hover {background:#e4eddf}
+.alert.new {border-color:#a9b7a6}
+.alert .meta {font-size:.76rem;display:block}
+.alert strong,.alert small {display:block;overflow-wrap:anywhere;font-size:.88rem;line-height:1.35;margin-top:2px}
+.alert small {font-size:.81rem;font-weight:400}
+.avatar {display:grid;place-items:center;width:30px;height:30px;border-radius:9px;font-size:.85rem;font-weight:800;background:#d8e6d3;color:#2b482f}
+.avatar.mail {background:#e9e2ed;color:#514264}
+.avatar.feed {background:#f4e4cf;color:#694e2c}
+.dot {display:inline-block;width:6px;height:6px;border-radius:50%;background:#3e734c;margin-right:5px;vertical-align:2px}
+.frame-note {border-left:3px solid #a48e63;background:#efe9d6;padding:8px 10px;font-size:.9rem;line-height:1.42}
+.stamp {color:#465547;font: .83rem/1.45 var(--mono)}
+.bubble {border-radius:11px 11px 11px 3px;padding:8px 10px;background:#e5ede0;max-width:95%;line-height:1.42}
+.bubble.sent {margin-left:auto;background:#31513b;color:#fffef4;border-radius:11px 11px 3px 11px}
+.conversation {display:grid;gap:8px}
+.link-button {padding:3px 0;border:0;background:transparent;font-weight:750;text-decoration:underline;color:#2c4835;min-height:34px;text-align:left}
+.time-choice {display:grid;grid-template-columns:15px 1fr;justify-content:start;text-align:left!important;column-gap:9px;row-gap:0}
+.time-choice::before {content:"";width:13px;height:13px;border:1px solid #72856e;border-radius:50%;grid-column:1;grid-row:1}
+.time-choice[aria-pressed="true"]::before {background:#344e39;box-shadow:inset 0 0 0 2px #e6eee1}
+.time-choice small {grid-column:2}
+.time-choice small {display:block;color:#465146;font-size:.81rem;font-weight:500;margin-top:2px}
+.toggle-row {display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 9px;min-height:46px;width:100%;text-align:left;color:var(--ink);border:1px solid #c5cdbf;border-radius:8px;background:#fffdf5;font-size:.91rem}
+.toggle-row:hover {background:#edf3e9}
+.switch-indicator {display:flex;align-items:center;gap:6px;font-size:.78rem}
+.switch-indicator i {position:relative;display:block;width:28px;height:16px;border:1px solid #677766;border-radius:10px;background:#ecf0e7}
+.switch-indicator i::after {content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#53664f}
+.toggle-row[aria-checked="true"] .switch-indicator i {background:var(--green-dark);border-color:var(--green-dark)}
+.toggle-row[aria-checked="true"] .switch-indicator i::after {left:auto;right:2px;background:#fff}
+.toggle-row small {display:block;font-size:.75rem;color:#4a594d}
+.timer-cards {display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.timer-cards div {padding:9px;background:#e5ede0;border-radius:8px}
+.timer-cards strong {display:block;font-size:1.38rem;line-height:1.25}
+.return-link {background:transparent;border:0;padding:7px 0;min-height:40px;color:var(--green-dark);text-decoration:underline;text-underline-offset:3px;font-weight:650}
+.block-result,.finish-prompt {padding:9px 11px;border-left:3px solid #8da784;background:#e7efdf;font-size:.92rem;line-height:1.4}
+.block-result p+p,.finish-prompt p+p {margin-top:5px}
+@media(max-width:700px) {
+  main {align-content:start}
+  .desk,.desk-play {grid-template-columns:minmax(0,1fr);gap:17px}
+  .desk-copy {max-width:37rem;gap:8px}
+  .desk-play h1 {font-size:clamp(1.8rem,7vw,2.4rem)}
+  .desk-head .eyebrow {margin-bottom:4px}
+  .desk-copy .deck {font-size:1.05rem;line-height:1.42}
+  .device-switch button {min-height:42px}
+  .device {width:min(100%,19.5rem);width:min(100%,clamp(16rem,39svh,19.5rem))}
+  .laptop {width:min(94%,31rem)}
+  .desk-intro {max-width:34rem}
+  .desk-intro h1 {margin:8px 0 14px}
+  .lock-inner {padding-top:22px}
+}
+@media(max-width:380px) {
+  .device-switch button {padding-inline:8px}
+  .phone-nav button {font-size:.7rem}
+}
+
+/* Device UI uses the platform's interface typeface, separate from the paper layout. */
+.device,.laptop {
+  --interface-font:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI Variable Text","Segoe UI",sans-serif;
+  font-family:var(--interface-font);
+  -webkit-font-smoothing:antialiased;
+}
+.device {
+  isolation:isolate;
+  background:linear-gradient(110deg,#8c998f 0%,#26312b 3%,#111a16 45%,#647067 94%,#29332d);
+  border-color:#56615a;
+  box-shadow:inset 1px 1px 1px #e0e4da,inset -1px -1px 2px #101812,0 2px 3px #17251d38,5px 16px 24px -15px #26352b70;
+}
+.device::before,.device::after {background:linear-gradient(90deg,#48564b,#a5ada3,#38423a)}
+.device-screen {position:relative;background:linear-gradient(147deg,#f9faf5,#ecf0e7);box-shadow:0 0 0 2px #1a211c}
+.device-screen::after {content:"";flex:0 0 4px;width:27%;margin:2px auto 5px;border-radius:8px;background:#556056}
+.device-screen.lock::after {background:#ebf2e2c9;margin-top:auto}
+.phone-status {padding-inline:21px;z-index:1;font:650 .84rem/1 var(--interface-font);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cutout {background:linear-gradient(175deg,#202824,#101512);box-shadow:inset 0 .5px 1px #455049}
+.cutout::after {content:"";position:absolute;right:6px;top:6px;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#4d6562,#25363b 45%,#111914 80%)}
+.status-icons,.reception {display:flex;align-items:center;gap:4px}
+.reception {gap:1px;align-items:end;height:10px}
+.reception i {width:2.5px;border-radius:1px;background:currentColor;height:3px}
+.reception i:nth-child(2){height:5px}.reception i:nth-child(3){height:7px}.reception i:nth-child(4){height:9px}
+.lock {
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 8% 12%,#667b66 0%,transparent 53%),
+    linear-gradient(148deg,#29463a 6%,#314e40 45%,#253e34 100%);
+}
+.lock::before,.lock-inner::before {content:"";position:absolute;pointer-events:none;z-index:-1}
+.lock::before {
+  width:148%;height:90%;border-radius:50%;left:5%;top:32%;transform:rotate(41deg);
+  background:linear-gradient(130deg,#e6d4a5 1%,#b2bb88 12%,#8da47b 26%,#547c65 51%,#294c3d 75%);
+  box-shadow:-2px -2px 2px #f0e5bc9c,-18px -9px 45px #192c2740,inset -18px -10px 30px #274d477d;
+}
+.lock-inner::before {
+  width:124%;height:91%;border-radius:50%;left:-44%;top:64%;transform:rotate(-44deg);
+  background:linear-gradient(115deg,#355b4c,#67836a 43%,#afba8f 77%,#e2d3a9);
+  box-shadow:2px -2px 2px #d2d8a775,0 -17px 32px #223f353b;
+}
+.lock-inner {display:flex;flex-direction:column;align-items:stretch;flex:1;overflow:hidden;padding:clamp(22px,4.5vh,43px) 14px clamp(46px,8vh,80px)}
+.lock .phone-status>span:first-child {visibility:hidden}
+.lock-day {order:-1;margin:0 0 2px;font:550 1.15rem/1.4 var(--interface-font);letter-spacing:-.025em;color:#f0f4e9}
+.lock-clock {font:570 clamp(3.8rem,8vh,5.6rem)/1 var(--interface-font);letter-spacing:-.07em;font-variant-numeric:tabular-nums;color:#fbfcf4;text-shadow:0 1px 8px #22332919}
+.lock .alert {
+  margin-top:auto;align-items:center;gap:9px;min-height:66px;padding:10px 12px;
+  border:1px solid #f4f7ed80;border-radius:16px;background:#f6f7eddd;backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 1px #ffffffad,0 5px 13px #162d2720;
+}
+.lock .notice-top {display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.lock .notice-top strong {font-size:.92rem;font-weight:650;letter-spacing:-.02em}
+.lock .notice-time {font-size:.73rem;color:#49574a}
+.lock .alert small {font:.84rem/1.34 var(--interface-font)}
+.device .avatar {border-radius:10px;color:#fafff3;background:linear-gradient(145deg,#668878,#3c6350);box-shadow:inset 0 1px 1px #ffffff55,0 2px 3px #22382b22}
+.device .avatar[data-sender="mom"] {background:linear-gradient(145deg,#906d87,#654d69)}
+.device .avatar[data-sender="chart"] {background:linear-gradient(145deg,#8384a2,#565877)}
+.device .avatar.feed {background:linear-gradient(145deg,#ac7b53,#835738)}
+.device .meta,.device .stamp,.device .phone-nav button {font-family:var(--interface-font);font-variant-numeric:tabular-nums}
+.phone-content {padding:8px 15px 14px;color:#242e28}
+.phone-content .eyebrow {font-size:.79rem;letter-spacing:.025em;text-transform:none;color:#4d6658}
+.phone-content h2 {font-weight:660;letter-spacing:-.045em;line-height:1.13}
+.phone-content .stack>.eyebrow+h2 {margin-top:4px}
+.phone-content .secondary,.phone-content .toggle-row,.phone-content .timer-cards>div,.device .alert:not(.lock .alert) {
+  border-radius:12px;border-color:#cbd4c8;background:#f2f5ee;
+  box-shadow:-2px -2px 5px #ffffffcf,2px 3px 5px #45574518,inset 0 1px 0 #ffffffb3;
+}
+.phone-content .secondary:hover:not(:disabled),.phone-content .toggle-row:hover,.device button.alert:hover {background:#e6eee2;border-color:#9daf9b}
+.phone-content .time-choice[aria-pressed="true"] {background:#dee8dc;border-color:#708b76;box-shadow:inset 1px 2px 4px #52645421}
+.phone-content .secondary.return-link {box-shadow:none;background:transparent}
+.phone-content .cta {border-radius:11px;background:linear-gradient(160deg,#3f614c,#2a4534);box-shadow:inset 0 1px 0 #ffffff38,1px 3px 6px #273d2e26}
+.phone-content .cta:disabled {background:#d9ded5;color:#556052;opacity:1;box-shadow:inset 0 1px 2px #5464541f;border-color:#c9d1c4}
+.phone-content .bubble {font:.94rem/1.42 var(--interface-font);border:1px solid #d4ddcf}
+.phone-content .bubble.sent {border-color:#3b5b43;color:white}
+.phone-nav {background:#edf2e9b8;border-top-color:#cbd4c6;padding:5px 7px 3px}
+.phone-nav button {font-size:.73rem;font-weight:560;letter-spacing:-.01em}
+.phone-nav button[aria-pressed="true"] {font-weight:680}
+.dock-glyph {display:block;position:relative;width:21px;height:19px;margin:1px auto 4px}
+.dock-glyph::before,.dock-glyph::after,.dock-glyph i {content:"";display:block;position:absolute}
+.glyph-planner::before {inset:3px 2px 0;border:1.6px solid currentColor;border-radius:4px}
+.glyph-planner::after {left:3px;right:3px;top:8px;border-top:1.5px solid currentColor}
+.glyph-planner i {left:6px;right:6px;top:1px;height:5px;border-inline:2px solid currentColor}
+.glyph-focus::before {width:13px;height:13px;top:0;left:6px;border-radius:50%;box-shadow:-3px 3px 0 1.2px currentColor}
+.glyph-timer::before {width:15px;height:15px;left:3px;top:2px;border:1.6px solid currentColor;border-radius:50%}
+.glyph-timer i {width:5px;height:5px;top:6px;left:10px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor}
+.glyph-texts::before {inset:2px 1px 3px;border:1.6px solid currentColor;border-radius:7px}
+.glyph-texts::after {width:4px;height:4px;left:5px;bottom:1px;border-left:1.6px solid currentColor;transform:skew(-28deg)}
+
+.laptop {
+  position:relative;
+  isolation:isolate;
+  container-type:inline-size;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",var(--sans);
+  --mail-ink:#233234;
+  --mail-secondary:#526265;
+  --mail-rule:#d3d9d6;
+}
+.laptop::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:8%;
+  right:8%;
+  bottom:-4px;
+  height:12px;
+  border-radius:50%;
+  background:#263b354d;
+  filter:blur(7px);
+}
+.laptop .laptop-frame {
+  padding:10px 6px 7px;
+  border:2px solid #919b9b;
+  border-radius:15px 15px 5px 5px;
+  background:linear-gradient(135deg,#373f40 0%,#222b2c 50%,#303536 100%);
+  box-shadow:inset 0 1px 1px #d7dedb,inset 1px 0 1px #858e8e,inset -1px -1px 1px #141a19,0 2px 3px #263b3524;
+}
+.laptop .laptop-frame::before {
+  top:3px;
+  width:4px;
+  height:4px;
+  background:radial-gradient(circle at 35% 25%,#8da4a5,#435659 40%,#1c2629 67%);
+  box-shadow:0 0 0 1px #525c5c;
+}
+.laptop .laptop-screen {
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr);
+  overflow:hidden;
+  padding:0;
+  border-radius:6px 6px 2px 2px;
+  color:var(--mail-ink);
+  background:#fbfcf9;
+  box-shadow:0 0 0 1px #1e2628;
+}
+.mail-content {min-height:0;overflow:auto;scrollbar-color:#b3bdba #f0f2ee}
+.laptop .laptop-base {
+  width:106%;
+  height:clamp(36px,8.8cqw,50px);
+  margin:-1px -3% 0;
+  overflow:hidden;
+  border:0;
+  border-radius:0;
+  clip-path:polygon(3.1% 0,96.9% 0,100% 86%,99.8% 94%,98.7% 100%,1.3% 100%,.2% 94%,0 86%);
+  background:linear-gradient(160deg,#bbc2c0 0%,#e3e7e3 37%,#c7ceca 72%,#aeb8b5 100%);
+  box-shadow:inset 0 2px 2px #52605e,inset 0 -1px #909b98;
+}
+.laptop .laptop-base::before {
+  inset:0 8% auto;
+  width:auto;
+  height:3px;
+  border-radius:0 0 3px 3px;
+  background:linear-gradient(#303b3b,#63716f);
+}
+.laptop .laptop-base::after {
+  content:"";
+  position:absolute;
+  inset:87% 0 0;
+  border-top:1px solid #f0f3ee;
+  background:linear-gradient(#b4bdb9,#8e9997);
+}
+.laptop-keys {
+  position:absolute;
+  top:9%;
+  left:14%;
+  width:72%;
+  height:46%;
+  display:grid;
+  grid-template-rows:repeat(4,minmax(0,1fr));
+  gap:1px;
+  padding:1px 2px;
+  border-radius:2px;
+  background:#8b9693;
+  box-shadow:inset 0 1px 1px #6d7774,0 1px 0 #edf0e9;
+  transform:perspective(140px) rotateX(22deg);
+}
+.laptop-keys i {
+  display:block;
+  background:linear-gradient(90deg,#586361 0%,#5a6663 88%,transparent 88%) repeat-x;
+  background-size:7.16% 100%;
+}
+.laptop-keys i:nth-child(2) {margin-inline:1.5% 1%}
+.laptop-keys i:nth-child(3) {margin-inline:3% 2%}
+.laptop-keys i:last-child {
+  margin-inline:4%;
+  background:linear-gradient(90deg,transparent 25%,#596562 25%,#596562 75%,transparent 75%),linear-gradient(90deg,#5a6563 84%,transparent 84%) 0 0/9% 100%;
+}
+.laptop-trackpad {
+  position:absolute;
+  left:37%;
+  top:59%;
+  width:26%;
+  height:23%;
+  border-radius:2px;
+  background:linear-gradient(140deg,#d3dad5,#c1cac5);
+  box-shadow:inset 0 1px 1px #96a09b,inset 1px 0 0 #a2ada6,0 1px 0 #eef1eb;
+}
+.laptop .mail-toolbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:42px;
+  margin:0;
+  padding:9px clamp(12px,3.7cqw,20px);
+  border-bottom:1px solid var(--mail-rule);
+  background:linear-gradient(#fafcf8,#eef2ed);
+  box-shadow:inset 0 1px 0 #fff;
+}
+.mail-toolbar h2 {font-size:1.12rem;font-weight:680;letter-spacing:-.025em}
+.mail-count,.mail-byline time {color:var(--mail-secondary);font-size:.8rem;font-variant-numeric:tabular-nums}
+.mail-count {font-weight:550}
+.laptop .mail-list {gap:0}
+.laptop .mail-row {
+  min-height:55px;
+  grid-template-columns:6px minmax(0,1fr) auto;
+  align-items:center;
+  gap:9px;
+  padding:8px clamp(12px,3.7cqw,20px);
+  border:0;
+  border-bottom:1px solid var(--mail-rule);
+  border-radius:0;
+  background:#fbfcf9;
+  color:var(--mail-ink);
+}
+.laptop .mail-row:hover,.laptop .mail-row:focus-visible {background:#e8f0e7}
+.laptop .mail-row:focus-visible {outline-offset:-3px}
+.mail-indicator {width:6px;height:6px;border-radius:50%}
+.mail-row.new .mail-indicator {background:#3f7770}
+.mail-row-copy {display:grid;gap:2px;min-width:0}
+.mail-sender {font-size:.88rem;color:#3d4b4c;line-height:1.3}
+.laptop .mail-subject {margin:0;font-size:.91rem;font-weight:600;line-height:1.35;color:var(--mail-ink)}
+.laptop .mail-row.new .mail-subject {font-weight:750}
+.mail-open {color:#375c4d;font-size:.77rem;font-weight:650;text-decoration:underline;text-underline-offset:2px}
+.laptop .mail-held {margin:11px clamp(12px,3.7cqw,20px)}
+.mail-footer {display:flex;justify-content:center;margin-top:8px}
+.laptop .mail-footer .return-link {min-height:44px;padding:7px 12px;border:1px solid #9dad9d;text-decoration:none}
+.laptop .mail-thread {
+  gap:8px;
+  padding:6px clamp(12px,3.7cqw,20px) 4px;
+}
+.laptop .mail-toolbar:has(.mail-back) {padding-block:0}
+.laptop .mail-back {min-height:42px;font-size:.86rem;font-weight:650}
+.mail-thread h2 {font-size:clamp(1.15rem,4.1cqw,1.5rem);letter-spacing:-.035em;line-height:1.2}
+.mail-byline {display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid var(--mail-rule);padding-bottom:9px;font-size:.87rem}
+.mail-byline strong {font-weight:620}
+.laptop .mail-body,.laptop .mail-sent .bubble {
+  max-width:none;
+  margin:0;
+  padding:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--mail-ink);
+  font-size:.95rem;
+  line-height:1.5;
+}
+.laptop .mail-sent,.laptop .mail-update {
+  padding:6px 9px;
+  border-left:2px solid #91aaa2;
+  background:#eff4ee;
+}
+.mail-sent > span {font-size:.78rem;font-weight:650;color:var(--mail-secondary)}
+.laptop .mail-replies {display:flex;flex-wrap:wrap;gap:6px}
+.laptop .mail-replies .secondary {
+  min-height:42px;
+  border:1px solid #b9c7c0;
+  padding:7px 10px;
+  border-radius:7px;
+  background:#f5f8f2;
+  box-shadow:inset 0 1px 0 #fff,0 1px 2px #314c3c12;
+  font-size:.86rem;
+}
+.laptop .mail-replies .secondary:hover {background:#e6eee4}
+
+/* The story pages use an editorial type scale. The devices use their own UI type. */
+:root {
+  --story-heading: Georgia, "Times New Roman", serif;
+  --story-copy: "Segoe UI", system-ui, sans-serif;
+  --story-ink: #272c24;
+}
+
+.desk-intro,
+.desk-copy,
+.reader {
+  font-family: var(--story-copy);
+}
+
+.desk-copy .eyebrow {
+  color: #515a4e;
+  font: 600 .85rem/1.4 var(--story-copy);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.desk-intro h1,
+.desk-copy h1,
+.reader h1,
+.reader .small-title {
+  color: var(--story-ink);
+  font-family: var(--story-heading);
+  font-weight: 400;
+  letter-spacing: -.038em;
+}
+
+.desk-intro h1 {
+  max-inline-size: 100%;
+  margin: 11px 0 20px;
+  font-size: clamp(2.45rem, 4.45vw, 4.45rem);
+  line-height: 1;
+}
+
+.desk-intro h1 span {
+  display: block;
+}
+
+.desk-intro .deck,
+.desk-copy .deck,
+.reader .deck {
+  max-width: 33ch;
+  color: #41493e;
+  font: 400 1.05rem/1.62 var(--story-copy);
+}
+
+.intro-action {
+  margin-top: 20px;
+}
+
+.desk-copy h1 {
+  font-size: clamp(2.1rem, 3.2vw, 3.25rem);
+  line-height: 1.04;
+  text-wrap: pretty;
+}
+
+.reader h1 {
+  font-size: clamp(2.45rem, 4.3vw, 4.15rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.reader .small-title {
+  font-size: 1.65rem;
+}
+
+.reader.results-page {
+  max-width: 1020px;
+  padding-block: clamp(8px, 2vw, 24px);
+}
+
+.results-heading .deck {
+  max-width: 55ch;
+  margin-top: 12px;
+}
+
+.result-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+  margin-top: 32px;
+}
+
+.result-columns .small-title {
+  margin-bottom: 12px;
+}
+
+.result-columns .ledger li {
+  padding-block: 11px;
+  overflow-wrap: break-word;
+}
+
+.result-columns .ledger li:last-child {
+  border-bottom: 0;
+}
+
+.dashboard-checks span {
+  display: block;
+  margin-top: 2px;
+  color: var(--dim);
+}
+
+.recap-group {
+  margin: 16px 0 8px;
+  font-size: .88rem;
+  letter-spacing: 0;
+  color: var(--dim);
+}
+
+.recap-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+}
+
+.recap-status {
+  font-size: .81rem;
+  font-weight: 650;
+  color: var(--dim);
+}
+
+.recap-status[data-status="complete"] {
+  color: #27583c;
+}
+
+.recap-status[data-status="missed"] {
+  color: #814030;
+}
+
+.recap-learning {
+  margin-top: 10px;
+  color: var(--dim);
+  font-size: .92rem;
+}
+
+.result-columns details {
+  margin-top: 10px;
+  font-size: .93rem;
+}
+
+.grade-note {
+  margin-top: 13px;
+  color: var(--green-dark);
+}
+
+.results-footer {
+  border-top: 1px solid var(--rule);
+  margin-top: 24px;
+  padding-top: 18px;
+}
+
+.results-footer .frame-note {
+  margin-bottom: 14px;
+}
+
+@media (min-width: 740px) {
+  .result-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
+    column-gap: clamp(28px, 5vw, 64px);
+  }
+}
+
+.reader.lesson-page {
+  max-width: 665px;
+}
+
+.lesson-slide h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.65rem);
+  text-wrap: pretty;
+}
+
+.lesson-progress {
+  margin-bottom: 10px;
+  color: var(--green-dark);
+  font-size: .88rem;
+  font-weight: 650;
+}
+
+.lesson-page .deck {
+  max-width: 62ch;
+  margin-top: 12px;
+}
+
+.slide-content {
+  display: grid;
+  gap: 11px;
+  margin-top: 21px;
+}
+
+.slide-takeaway {
+  color: var(--story-ink);
+  max-width: 53ch;
+  font-size: .96rem;
+}
+
+.slide-notes {
+  display: grid;
+  gap: 5px;
+  margin-top: 17px;
+  padding-top: 9px;
+  border-top: 1px solid var(--rule);
+  color: var(--dim);
+  font-size: .89rem;
+}
+
+.lesson-picture {
+  display: grid;
+  place-items: center;
+  margin: 8px 0 0;
+  min-height: 140px;
+  max-width: 440px;
+  padding: 18px;
+  border: 1px dashed #94a28d;
+  border-radius: 9px;
+  background: #e9ede1;
+}
+
+.lesson-picture figcaption {
+  max-width: 29ch;
+}
+
+.lesson-question {
+  max-width: 64ch;
+  padding-left: 13px;
+  border-left: 2px solid var(--green-dark);
+  font-weight: 650;
+}
+
+.lesson-nav {
+  gap: 10px;
+  margin-top: 19px;
+}
+
+.lesson-nav .secondary {
+  background: transparent;
+}
+
+.debrief-moments {
+  display: grid;
+  gap: 7px;
+}
+
+.debrief-moment {
+  display: grid;
+  align-content: start;
+  justify-content: start;
+  text-align: left;
+  gap: 2px;
+  padding: 10px 12px;
+}
+
+.debrief-moment[aria-current="true"] {
+  background: var(--green);
+  border-color: var(--green-dark);
+}
+
+.debrief-moment span,
+.debrief-caption {
+  color: var(--dim);
+  font-size: .88rem;
+  font-weight: 400;
+}
+
+.debrief-calendar,
+.debrief-alerts li,
+.debrief-study-pair > div,
+.debrief-personal-plan {
+  padding: 11px 12px;
+  border: 1px solid #adbba8;
+  border-radius: 7px;
+  background: #e9eee2;
+}
+
+.debrief-calendar strong {
+  display: block;
+  margin-top: 2px;
+}
+
+.debrief-alerts {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.debrief-alerts li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 5px 12px;
+  flex-wrap: wrap;
+}
+
+.debrief-notice {
+  color: #4d594d;
+  font-size: .86rem;
+  font-weight: 700;
+}
+
+.debrief-notice[data-status="Delivered"] {
+  color: #205539;
+}
+
+.debrief-study-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.debrief-study-pair strong {
+  color: var(--green-dark);
+  font: 400 1.6rem/1.15 var(--story-heading);
+}
+
+.debrief-study-pair p {
+  margin-top: 3px;
+  font-size: .87rem;
+  overflow-wrap: break-word;
+}
+
+.debrief-recall-chart {
+  display: grid;
+  gap: 8px;
+}
+
+.debrief-recall-chart > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  font-size: .87rem;
+}
+
+.debrief-recall-chart > div > span:nth-child(2) {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: #d8dfd3;
+}
+
+.debrief-recall-chart i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #4e7258;
+}
+
+.debrief-personal-plan {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+}
+
+.debrief-personal-plan li {
+  display: grid;
+  grid-template-columns: 55px 1fr;
+  gap: 5px;
+}
+
+.reader.score h1 {
+  color: var(--white);
+  font-size: clamp(2rem, 3.55vw, 3.1rem);
+}
+
+.reader.score .number {
+  font-size: clamp(4.6rem, 12vw, 8rem);
+  font-weight: 650;
+  letter-spacing: -.075em;
+}
+
+.reader.score .number span {
+  font: 400 clamp(1.1rem, 2.4vw, 1.65rem)/1 var(--story-copy);
+  letter-spacing: -.015em;
+}
+
+@media (max-width: 700px) {
+  .desk-copy h1 {
+    font-size: clamp(1.9rem, 6.8vw, 2.65rem);
+  }
+
+  .desk-intro .deck,
+  .desk-copy .deck {
+    font-size: .99rem;
+    line-height: 1.48;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<main id="app"></main>
+</div>
+<script>
+"use strict";
+const TOTAL = 180;
+const DUE = 150;
+const QUIZ = 170;
+const WALK = 5;
+const GOAL = 110;
+const GRADE_STEP = 15;
+const gradeCutoffs = ["A","B","C","D"].map((grade,index)=>[grade,GOAL-index*GRADE_STEP]).concat([["F",0]]);
+const blocks = [{until:85},{until:125}];
+const plans = {
+  slide:{name:"Draft the slide first",detail:"25 min on the slide · 20 min studying",study:20},
+  study:{name:"Get a head start on studying",detail:"40 min studying · 5 min break",study:40},
+  lunch:{name:"Meet Sam for lunch",detail:"30 min at lunch · 15 min studying",study:15}
+};
+const filters = {feed:"Video alerts",texts:"Phone texts",mail:"Laptop email"};
+const events = [
+  {id:"sam",at:0,channel:"texts",from:"Sam",title:"Lunch?",body:"I’m in the courtyard till 12:30. Want to grab lunch?",replies:["Maybe. Let me check my calendar.","I’m tied up today. Rain check?"]},
+  {id:"jordan",at:0,channel:"mail",from:"Jordan",title:"Group slide due at 2:30",body:"You’re on the last slide. Maya’s sending the chart after lab. The upload closes at 2:30.",replies:["I’m on it.","I’ll let you know if I need help."]},
+  {id:"video",at:56,channel:"feed",from:"Loop",title:"Your recap is ready",body:"Five new clips. First up: a dog steals a sandwich and blames the cat.",cost:7},
+  {id:"sale",at:64,channel:"mail",from:"Campus Bookshop",title:"One-day sale",body:"Your wishlist is on sale until midnight.",cost:3},
+  {id:"notes",at:70,channel:"texts",from:"Sam",title:"Could you send your notes?",body:"I missed yesterday’s lecture. Could you send me a photo of your notes before my lab at 2:20?",cost:2},
+  {id:"mom",at:73,channel:"texts",from:"Mom",title:"Quick question",body:"I’m at the store until 2:35. Could you check what we need for dinner?",replies:["I can check after class.","Can you handle it today?"],cost:3},
+  {id:"chart",at:99,channel:"texts",from:"Maya",title:"Here’s the chart",body:"Just got out of lab. The chart for our slide is attached.",replies:["Got it, thanks!","Can you send the caption too?"],cost:3},
+  {id:"quiz",at:108,channel:"mail",from:"Prof. Rivera",title:"Today’s quiz",body:"We’ll start at 2:50 p.m. today, ten minutes early. Same room.",cost:4},
+  {id:"walk",at:137,channel:"texts",from:"Riley",title:"Want some air?",body:"I’m outside the library for a few minutes. Want to take a walk before class?"}
+];
+const commitments = {
+  notes:{title:"Send Sam the notes",minutes:4,due:140,action:"Find and send the notes",done:"You sent Sam your notes before lab.",missed:"You didn’t send Sam your notes before lab."},
+  mom:{title:"Help Mom with groceries",minutes:6,due:155,action:"Check the grocery list",done:"You checked the grocery list while Mom was at the store.",missed:"You didn’t help Mom check the grocery list while she was at the store."},
+  walk:{title:"Walk with Riley",minutes:8,due:160,action:"Take a walk with Riley",done:"You took a walk and caught up with Riley.",missed:"You missed the chance to take a walk with Riley."}
+};
+const tabs = [["planner","Planner"],["focus","Focus"],["timer","Timer"],["texts","Messages"]];
+const app = document.querySelector("#app");
+const eventById = id => events.find(event => event.id === id);
+let previous = null;
+let lastPage = "";
+let state = reset();
+function reset() {
+  return {stage:"intro",lesson:-1,device:"phone",tab:"planner",now:0,plan:"",study:0,focusStudy:0,step:0,unreadCost:0,breaks:0,blockStudy:0,filters:{feed:false,texts:false,mail:false},
+    held:new Set(),seen:new Set(),heldInFocus:new Set(),helped:new Set(),replies:{},thread:null,mail:null,submitted:null,arrived:null,reaction:"",sliceStart:-1,watched:false,
+    debrief:{moment:"",calendar:"basic",blocker:"all",goal:"",check:"",protect:""}};
+}
+function html(value) {
+  return String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function time(minute) {
+  return (Math.floor(minute/60)||12) + ":" + String(minute%60).padStart(2,"0");
+}
+function cta(text,action,value="",{style="secondary",attrs=""}={}) {
+  return '<button type="button" class="' + style + '" data-action="' + action + '" data-value="' + html(value) + '"' + attrs + '>' + text + '</button>';
+}
+function held(channel) {
+  return events.filter(event => event.channel === channel && state.held.has(event.id));
+}
+function inbox(device) {
+  return events.filter(event => (event.channel === "mail") === (device === "mail") && event.at <= state.now && !state.held.has(event.id)).reverse();
+}
+function unread(device) { return inbox(device).filter(event => !state.seen.has(event.id)); }
+function label(timeRange,title) {
+  return '<p class="meta eyebrow">' + timeRange + '</p><h2 data-focus tabindex="-1">' + title + '</h2>';
+}
+function notification(event,action,preview=false) {
+  const fresh = !state.seen.has(event.id);
+  const avatar = '<span class="avatar ' + event.channel + '" data-sender="' + event.id + '" aria-hidden="true">' + event.from[0] + '</span>';
+  const content = preview
+    ? '<span class="notice-top"><strong>' + html(event.from) + '</strong><span class="notice-time">now</span></span><small>' + html(event.body) + '</small>'
+    : '<span class="meta">' + (fresh ? '<i class="dot" aria-hidden="true"></i>' : '') + html(event.from) + ' · ' + time(event.at) + '</span><strong>' + html(event.title) + '</strong>';
+  const body = avatar + '<span>' + content + '</span>';
+  if (!action) return '<div class="alert">' + body + '</div>';
+  return '<button type="button" class="alert' + (fresh ? " new" : "") + '" data-action="' + action + '" data-value="' + event.id + '">' + body + '</button>';
+}
+function bar() {
+  return '<div class="phone-status"><span>' + time(state.now) + '</span><span class="cutout" aria-hidden="true"></span><span class="status-icons" aria-hidden="true"><span class="reception"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div>';
+}
+function intro() {
+  return '<section class="desk"><div class="desk-intro"><h1>The Most Productive <span>Day Ever</span></h1><p class="deck">You’re Alex, a first-year student. Your group needs its slide by 2:30, and you have a quiz at 3. How will you spend the next three hours?</p><div class="intro-action">' + cta("Open my planner","start","",{style:"cta"}) + '</div></div><div class="device" aria-label="Alex’s phone"><div class="device-screen lock">' + bar() + '<div class="lock-inner"><p class="lock-clock" aria-hidden="true">12:00</p><p class="lock-day">Thursday</p>' + notification(events[0],null,true) + '</div></div></div></section>';
+}
+function planner() {
+  if (state.stage !== "plan") return '<div class="stack">' + label("Planner","Your afternoon") + '<p>' + html(plans[state.plan].name) + ' · Noon</p><p><strong>2:30</strong> · Slide upload closes</p><p><strong>' + (state.seen.has("quiz") ? "2:50" : "3:00") + '</strong> · Quiz' + (state.seen.has("quiz") ? ' (updated)' : '') + '</p></div>';
+  const options = Object.entries(plans).map(([key,plan]) => cta(html(plan.name) + '<small>' + plan.detail + '</small>',"choose-plan",key,{style:"secondary time-choice",attrs:' aria-pressed="' + (state.plan === key) + '"'})).join("");
+  return '<div class="stack">' + label("Planner · 12:00–12:45","First 45 minutes") + '<div class="slots">' + options + '</div>' + cta("Start this block","save-plan","",{style:"cta",attrs:state.plan ? "" : " disabled"}) + '</div>';
+}
+function activeApp() { return state.stage === "plan" ? "planner" : state.stage; }
+function resumeButton() {
+  const name = {plan:"planner",focus:"Focus session",timer:"timer"}[state.stage];
+  return cta("Return to " + name,"resume","",{style:"secondary return-link"});
+}
+function conversation(event) {
+  const replied = state.replies[event.id];
+  const replies = event.replies && !replied ? '<div class="slots">' + event.replies.map((reply,index) => cta(html(reply),"reply",event.id + ":" + index)).join("") + '</div>' : '';
+  const file = event.id === "chart" ? '<p class="stamp">chart.png · Ready for your slide</p>' : '';
+  const followup = event.id === "chart" && replied === event.replies[1] ? '<p class="bubble">Sure. I added it to the attachment.</p>' : '';
+  const video = event.id === "video" ? (state.watched ? '<p class="frame-note">Four clips later. That cat’s getting a lawyer.</p>' : cta("Watch the clips · 5 min","watch")) : '';
+  const commitment = commitments[event.id];
+  let help = "";
+  if (commitment) {
+    if (state.helped.has(event.id)) help = '<p class="frame-note">' + html(commitment.done) + '</p>';
+    else if (canHelp(event.id)) help = cta(commitment.action + ' · ' + commitment.minutes + ' min',"help",event.id,{style:"cta"});
+    else help = '<p class="stamp">That window has passed.</p>';
+  }
+  return '<div class="conversation">' + cta("All messages","close-text","",{style:"link-button"}) + '<h2 data-focus tabindex="-1">' + html(event.from) + '</h2><p class="stamp">' + time(event.at) + ' p.m.</p><p class="bubble">' + html(event.body) + '</p>' + file + (replied ? '<p class="bubble sent">' + html(replied) + '</p>' : '') + followup + help + replies + video + resumeButton() + '</div>';
+}
+function canHelp(id) {
+  const task = commitments[id];
+  return state.seen.has(id) && !state.helped.has(id) && state.now + state.unreadCost + task.minutes <= task.due;
+}
+function texts() {
+  if (state.thread) return conversation(eventById(state.thread));
+  const count = held("texts").length + held("feed").length;
+  return '<div class="stack">' + label("Phone","Messages & alerts") + (count ? '<p class="frame-note">' + plural(count,"phone alert") + ' held by Focus.</p>' : '') + '<div class="alert-list">' + inbox("phone").map(event => notification(event,"open-text")).join("") + '</div>' + resumeButton() + '</div>';
+}
+function focusApp() {
+  if (state.stage === "plan") return '<div class="stack">' + label("Focus","Set your next block") + '<p>Save a plan before starting Focus.</p>' + cta("Open Planner","nav","planner") + '</div>';
+  const options = Object.entries(filters).map(([key,name]) => {
+    const count = held(key).length;
+    const silenced = state.filters[key];
+    const details = count ? '<small>' + count + ' held · 4 min to check</small>' : '';
+    return cta('<span><strong>' + name + '</strong>' + details + '</span><span class="switch-indicator">' + (silenced ? "Silenced" : "Allowed") + '<i aria-hidden="true"></i></span>',"toggle",key,{style:"toggle-row",attrs:' role="switch" aria-label="Silence ' + name.toLowerCase() + '" aria-checked="' + silenced + '"'});
+  }).join("");
+  const next = state.stage === "focus" ? cta("Work until " + time(blocks[state.step].until),"work","",{style:"cta"}) : resumeButton();
+  return '<div class="stack">' + label("Focus","Allow or silence alerts") + '<div class="slots">' + options + '</div>' + next + '</div>';
+}
+function uploadTime() {
+  return (state.plan === "slide" ? 8 : 18) - (state.replies.chart === eventById("chart").replies[1] ? 3 : 0);
+}
+function timer() {
+  const readout = '<div class="timer-cards"><div><span class="meta">Study log</span><strong>' + state.study + ' min</strong></div><div><span class="meta">Study goal</span><strong>' + GOAL + ' min</strong></div></div>';
+  if (state.stage !== "timer") return '<div class="stack">' + label("Timer","Study log") + readout + '<p>Your study minutes update as the afternoon passes.</p></div>';
+  const room = Math.max(0,TOTAL-state.now);
+  const duration = uploadTime();
+  const hasChart = state.seen.has("chart");
+  const upload = hasChart && state.now+duration <= DUE && state.submitted === null;
+  let slideAction;
+  if (state.submitted !== null) slideAction = '<p class="stamp">Slide uploaded at ' + time(state.submitted) + '.</p>';
+  else if (state.now+duration > DUE) slideAction = '<p class="stamp">' + (state.now >= DUE ? "Slide upload closed at 2:30." : "Too little time to finish the slide by 2:30.") + '</p>';
+  else if (upload) slideAction = cta("Finish and upload slide · " + duration + " min","upload");
+  else if (state.held.has("chart")) slideAction = cta("Check held texts for the chart · 4 min","check-texts");
+  else slideAction = cta("Open Maya’s chart for the slide","open-text","chart");
+  const finalChoice = cta("Leave for class &amp; end day · 5 min","finish","",{style:"secondary finish-prompt"});
+  return '<div class="stack">' + label("Timer","Choose your next action") + readout + '<div class="slots">' + slideAction + (room ? cta("Study " + Math.min(10,room) + " min","study") + cta("Take a " + Math.min(10,room) + " min break","break") : '') + '</div>' + finalChoice + '</div>';
+}
+function phone() {
+  const screens = {planner,texts,focus:focusApp,timer};
+  const next = unread("phone").find(event => event.at > state.sliceStart);
+  const showPreview = (state.step > 0 && state.tab === "focus") || (state.tab === "timer" && next?.id === "walk");
+  const preview = next && showPreview ? '<div class="phone-preview">' + notification(next,"open-text") + '</div>' : '';
+  const visibleTabs = tabs.filter(([key]) => (key !== "focus" || state.stage !== "plan") && (key !== "timer" || state.stage === "timer"));
+  const nav = visibleTabs.map(([key,name]) => '<button type="button" data-action="nav" data-value="' + key + '" aria-pressed="' + (state.tab === key) + '"><span class="dock-glyph glyph-' + key + '" aria-hidden="true"><i></i></span>' + name + (key === "texts" && unread("phone").length ? ' · ' + unread("phone").length : '') + '</button>').join("");
+  const returnToTask = state.tab === "planner" && state.stage !== "plan" ? resumeButton() : "";
+  const scrollKey = state.stage + "-" + state.tab + (state.tab === "texts" ? "-" + (state.thread || "all") : "");
+  return '<section class="device" aria-label="Alex’s phone"><div class="device-screen">' + bar() + '<div class="phone-content" data-scroll-key="' + scrollKey + '">' + screens[state.tab]() + returnToTask + preview + '</div><nav class="phone-nav" style="--tab-count:' + visibleTabs.length + '" aria-label="Phone apps">' + nav + '</nav></div></section>';
+}
+function plural(count,name) { return count + " " + name + (count === 1 ? "" : "s"); }
+function laptop() {
+  const selected = state.mail && eventById(state.mail);
+  const heldCount = held("mail").length;
+  const toolbar = '<div class="mail-toolbar">' + (selected
+    ? cta("Back to inbox","close-mail","",{style:"link-button mail-back"})
+    : '<h2 data-focus tabindex="-1">Inbox</h2><span class="mail-count">' + unread("mail").length + ' unread</span>') + '</div>';
+  let content;
+
+  if (selected) {
+    const sent = state.replies[selected.id];
+    const choices = selected.replies && !sent
+      ? '<div class="slots mail-replies">' + selected.replies.map((reply,index) => cta(html(reply),"reply",selected.id + ":" + index)).join("") + '</div>'
+      : '';
+    const update = selected.id === "quiz" ? '<p class="stamp mail-update">Calendar updated · Quiz at 2:50</p>' : '';
+    content = '<div class="conversation mail-thread">'
+      + '<h2 data-focus tabindex="-1">' + html(selected.title) + '</h2>'
+      + '<p class="mail-byline"><span>From <strong>' + html(selected.from) + '</strong></span><time>' + time(selected.at) + ' p.m.</time></p>'
+      + '<p class="bubble mail-body">' + html(selected.body) + '</p>' + update
+      + (sent ? '<div class="mail-sent"><span>Your reply</span><p class="bubble sent">' + html(sent) + '</p></div>' : '')
+      + choices + '</div>';
+  } else {
+    const rows = inbox("mail").map(event => {
+      const fresh = !state.seen.has(event.id);
+      const accessibleName = (fresh ? "Unread email from " : "Email from ") + event.from + ", " + event.title + ", " + time(event.at) + " p.m.";
+      return '<button type="button" class="alert mail-row' + (fresh ? ' new' : '') + '" data-action="open-mail" data-value="' + html(event.id) + '" aria-label="' + html(accessibleName) + '">'
+        + '<span class="mail-indicator" aria-hidden="true"></span><span class="mail-row-copy"><strong class="mail-subject">' + html(event.title)
+        + '</strong><span class="mail-sender">' + html(event.from) + ' · ' + time(event.at) + ' p.m.</span></span><span class="mail-open" aria-hidden="true">Open</span></button>';
+    }).join("");
+    content = '<div class="alert-list mail-list">' + rows + '</div>'
+      + (heldCount ? '<div class="frame-note mail-held"><p>' + plural(heldCount,"email") + ' held by Focus.</p>' + cta("Change Focus settings","mail-focus","",{style:"link-button"}) + '</div>' : '');
+  }
+  return '<section class="laptop" aria-label="Alex’s laptop"><div class="laptop-frame"><div class="laptop-screen">'
+    + toolbar + '<div class="mail-content" data-scroll-key="mail-' + (state.mail || "inbox") + '">' + content + '</div></div></div>'
+    + '<div class="laptop-base" aria-hidden="true"><div class="laptop-keys"><i></i><i></i><i></i><i></i></div><i class="laptop-trackpad"></i></div>'
+    + '<div class="mail-footer">' + resumeButton() + '</div></section>';
+}
+function workspace() {
+  const quizKnown = state.seen.has("quiz");
+  const phase = {
+    plan:["1 of 3 · Plan","How will you start?","Choose how to spend your first 45 minutes, then start the block to advance the clock."],
+    focus:["2 of 3 · Focus","What can interrupt you?","Choose which alerts can come through, then start working. Silenced alerts wait for you."],
+    timer:["3 of 3 · Finish","What’s worth your time?",state.submitted !== null ? "Your slide is in. Use the remaining time as you like, then leave for class." : state.now >= DUE ? "The slide upload has closed. Decide how to spend the time before class." : "Your group needs the slide by 2:30. Choose what to do before you leave for class."]
+  }[state.stage];
+  const cue = state.device === "laptop" ? "Open a message to read it. The clock stays paused while you’re in the inbox." : phase[2];
+  const mailCount = unread("mail").length;
+  const switcher = '<nav class="device-switch" aria-label="Choose device">' + cta("Phone","device","phone",{attrs:' aria-pressed="' + (state.device === "phone") + '"'}) + cta("Laptop inbox" + (mailCount ? ' · ' + mailCount : ''),"device","laptop",{attrs:' aria-pressed="' + (state.device === "laptop") + '"'}) + '</nav>';
+  const receipt = state.step === 1 && state.stage === "focus" ? '<p class="block-result">First work block · ' + state.blockStudy + ' study minutes logged</p>' : '';
+  const agenda = '<details class="deadlines"><summary>Your schedule</summary><p>2:30 · Slide upload closes</p><p>' + (quizKnown ? "2:50 · Quiz updated" : "3:00 · Quiz") + '</p></details>';
+  return '<div class="desk desk-play view-' + state.device + '"><section class="desk-copy"><header class="desk-head"><p class="eyebrow meta">' + phase[0] + '</p><h1 data-focus tabindex="-1">' + phase[1] + '</h1></header><p class="deck">' + cue + '</p>' + receipt + agenda + switcher + '</section>' + (state.device === "phone" ? phone() : laptop()) + '</div>';
+}
+function score() {
+  const reactions = ["Yes","Maybe","No"].map(answer => cta(answer,"reaction",answer,{style:"ghost",attrs:' aria-pressed="' + (state.reaction === answer) + '"'})).join("");
+  return '<section class="reader score"><h1 data-focus tabindex="-1">Your productivity grade</h1><p class="number">' + results().grade + '</p><p>Would you repeat this afternoon?</p><div class="actions">' + reactions + '</div>' + (state.reaction ? cta("See what counted","reveal","",{style:"cta"}) : '') + '</section>';
+}
+function results() {
+  const gradeIndex = gradeCutoffs.findIndex(([,minimum]) => state.study >= minimum);
+  const [grade] = gradeCutoffs[gradeIndex];
+  return {grade,nextGrade:gradeCutoffs[gradeIndex-1],helped:state.helped.size,hadLunch:state.plan==="lunch"};
+}
+function recapItem(title,status,detail) {
+  const statuses = {complete:"Completed",missed:"Missed",later:"After you left",skipped:"Skipped"};
+  return '<li><div class="recap-row"><strong>' + html(title) + '</strong><span class="recap-status" data-status="' + status + '">' + statuses[status] + '</span></div><p>' + html(detail) + '</p></li>';
+}
+function reveal() {
+  const run = results();
+  const planMinutes = plans[state.plan].study;
+  const lateStudy = state.study - planMinutes - state.focusStudy;
+  const counted = [["First planned block",planMinutes],["Focus blocks",state.focusStudy],["Study before class",lateStudy]]
+    .map(([name,minutes])=>'<li><strong>' + name + '</strong><span>' + minutes + ' min</span></li>').join("");
+  const thresholds = gradeCutoffs.slice(0,-1).map(([grade,min])=>grade + ' from ' + min + ' min').join(' · ');
+  const gradeNote = run.nextGrade
+    ? 'You were ' + plural(run.nextGrade[1]-state.study,"minute") + ' short of the next grade. ' + run.nextGrade[0] + ' starts at ' + run.nextGrade[1] + ' minutes.'
+    : 'You reached the app’s ' + GOAL + '-minute target.';
+  const submitted = state.submitted !== null;
+  const onTime = state.arrived <= QUIZ;
+  const slide = recapItem("Upload the group slide",submitted ? "complete" : "missed",submitted ? 'You uploaded the slide at ' + time(state.submitted) + '. It was due at 2:30.' : 'The slide upload deadline passed.');
+  const quiz = recapItem("Get to the quiz",onTime ? "complete" : "missed",onTime ? 'You got to the quiz on time.' : 'You reached class at ' + time(state.arrived) + '. The quiz started at ' + time(QUIZ) + '.');
+  const rows = Object.entries(commitments).map(([id,task]) => {
+    const event = eventById(id);
+    if (state.helped.has(id)) return recapItem(task.title,"complete",task.done);
+    if (event.at > state.now) return recapItem(task.title,"later",event.from + ' texted after you left for class.');
+    let reason = "";
+    if (state.held.has(id)) reason = ' Focus held the text.';
+    else if (!state.seen.has(id)) reason = ' The text stayed unread.';
+    return recapItem(task.title,"missed",task.missed + reason);
+  }).join("");
+  const lunch = recapItem("Lunch with Sam",run.hadLunch ? "complete" : "skipped",run.hadLunch ? 'You had lunch with Sam.' : 'You passed up lunch with Sam.');
+  const breaks = state.breaks ? '<li><strong>Breaks</strong><p>You took ' + state.breaks + ' extra minutes of breaks.</p></li>' : '';
+  const comparison = previous ? '<p class="frame-note">Last run · ' + previous.grade + ' · ' + previous.helped + ' of 3 requests or invitations taken up' + (previous.hadLunch ? ' · Lunch with Sam' : '') + '</p>' : '';
+  return '<section class="reader results-page">'
+    + '<header class="results-heading"><h1 data-focus tabindex="-1">Your grade was ' + run.grade + '</h1><p class="deck">The dashboard graded your afternoon on study time. You logged <strong>' + state.study + ' minutes</strong>.</p></header>'
+    + '<div class="result-columns">'
+    + '<section aria-labelledby="counted-heading"><h2 class="small-title" id="counted-heading">What counted</h2><ul class="ledger dashboard-checks">' + counted + '</ul><p class="grade-note">' + gradeNote + '</p><details><summary>See the grading scale</summary><p>' + thresholds + ' · F below ' + gradeCutoffs.at(-2)[1] + ' min</p></details></section>'
+    + '<section aria-labelledby="left-out-heading"><h2 class="small-title" id="left-out-heading">What the grade left out</h2><h3 class="recap-group">Class commitments</h3><ul class="ledger">' + slide + quiz + '</ul><h3 class="recap-group">People and plans</h3><ul class="ledger">' + rows + lunch + breaks + '</ul><p class="recap-learning">What you learned is still an open question. The timer recorded how long you studied.</p></section>'
+    + '</div><footer class="results-footer">' + comparison + '<div class="actions">' + cta("Start the debrief","lesson","-1",{style:"cta"}) + cta("Replay the afternoon","restart") + '</div></footer></section>';
+}
+function render(action="",value="") {
+  const pages = {intro,score,reveal,lesson};
+  const oldPanel = app.querySelector("[data-scroll-key]");
+  const oldKey = oldPanel?.dataset.scrollKey;
+  const oldTop = oldPanel?.scrollTop || 0;
+  const wasOpen = app.querySelector("details.deadlines")?.open;
+  const page = pages[state.stage] ? state.stage : "workspace";
+  const viewKey = page === "lesson" ? page + state.lesson : page;
+  const changedPage = viewKey !== lastPage;
+  lastPage = viewKey;
+  app.innerHTML = pages[state.stage] ? pages[state.stage]() : workspace();
+  const agenda = app.querySelector("details.deadlines");
+  if (agenda && wasOpen) agenda.open = true;
+  const panel = app.querySelector("[data-scroll-key]");
+  if (panel && panel.dataset.scrollKey === oldKey) panel.scrollTop = oldTop;
+  if (!action) return;
+  const focusContext = page === "workspace" ? (state.device === "laptop" ? ".laptop [data-focus]" : ".device [data-focus]") : "[data-focus]";
+  const same = [...app.querySelectorAll("button[data-action]")].find(button => !button.disabled && button.dataset.action === action && (button.dataset.value||"") === value);
+  const keepFocus = oldKey === panel?.dataset.scrollKey && !changedPage;
+  const target = (keepFocus ? same : null) || app.querySelector(focusContext) || app.querySelector("[data-focus]") || app.querySelector("button");
+  if (target) target.focus({preventScroll:true});
+  if (changedPage && typeof window !== "undefined") window.scrollTo(0,0);
+}
+function work() {
+  const block = blocks[state.step++];
+  let lost = state.unreadCost;
+  for (const event of events) {
+    if (event.at <= state.now || event.at > block.until) continue;
+    if (state.filters[event.channel]) {
+      state.held.add(event.id);
+      state.heldInFocus.add(event.id);
+    }
+    else lost += event.cost || 0;
+  }
+  state.blockStudy = Math.max(0,block.until-state.now-lost);
+  state.focusStudy += state.blockStudy;
+  state.study += state.blockStudy;
+  state.unreadCost = 0;
+  state.sliceStart = state.now;
+  state.now = block.until;
+  if (state.step === blocks.length) {
+    state.stage = "timer";
+    state.tab = "timer";
+  }
+}
+function consume(minutes) {
+  if (state.stage === "focus") state.unreadCost += minutes;
+  else if (state.stage === "timer") {
+    const later = Math.min(TOTAL,state.now+minutes);
+    for (const event of events) {
+      if (event.at > state.now && event.at <= later && state.filters[event.channel]) state.held.add(event.id);
+    }
+    state.sliceStart = state.now;
+    state.now = later;
+  }
+}
+function toggle(channel) {
+  state.filters[channel] = !state.filters[channel];
+  if (state.filters[channel]) return;
+  const pending = held(channel);
+  if (!pending.length) return;
+  for (const event of pending) state.held.delete(event.id);
+  consume(4);
+}
+function read(id) {
+  const event = eventById(id);
+  if (!event || event.at > state.now || state.held.has(id)) return;
+  state.seen.add(id);
+  if (event.channel === "mail") state.mail = id;
+  else {
+    state.tab = "texts";
+    state.thread = id;
+  }
+}
+function act(action,value) {
+  switch (action) {
+    case "start": state.stage = "plan"; break;
+    case "device": if (value === "laptop" && state.device !== value) state.mail = null; state.device = value; break;
+    case "mail-focus": state.device = "phone"; state.tab = "focus"; break;
+    case "resume": state.device = "phone"; state.tab = activeApp(); state.thread = null; break;
+    case "nav": state.tab = value; if (value === "texts") state.thread = null; break;
+    case "choose-plan": state.plan = value; break;
+    case "save-plan":
+      if (!state.plan) return;
+      state.study = plans[state.plan].study;
+      state.now = 45;
+      state.stage = state.tab = "focus";
+      break;
+    case "toggle": toggle(value); break;
+    case "check-texts": toggle("texts"); state.tab = "texts"; state.thread = null; break;
+    case "work": work(); break;
+    case "open-text":
+    case "open-mail": read(value); break;
+    case "close-text": state.thread = null; break;
+    case "close-mail": state.mail = null; break;
+    case "reply": {
+      const [id,index] = value.split(":");
+      state.replies[id] = eventById(id).replies[Number(index)];
+      break;
+    }
+    case "watch": consume(5); state.watched = true; break;
+    case "help":
+      if (canHelp(value)) {
+        consume(commitments[value].minutes);
+        state.helped.add(value);
+      }
+      break;
+    case "study":
+    case "break": {
+      const elapsed = Math.min(10,TOTAL-state.now);
+      consume(elapsed);
+      if (action === "study") state.study += elapsed;
+      else state.breaks += elapsed;
+      break;
+    }
+    case "upload":
+      if (state.submitted === null && state.seen.has("chart") && state.now+uploadTime() <= DUE) {
+        consume(uploadTime());
+        state.submitted = state.now;
+      }
+      break;
+    case "finish": state.arrived = state.now+WALK; state.stage = "score"; break;
+    case "reaction": state.reaction = value; break;
+    case "restart": previous = results(); state = reset(); break;
+    case "reveal": state.stage = action; break;
+    case "lesson": state.lesson = Number(value); state.stage = "lesson"; break;
+    case "debrief-choice": chooseDebrief(...value.split(":")); break;
+    case "debrief-example": toggleDebriefExample(value); break;
+  }
+}
+app.addEventListener("click",event => {
+  const control = event.target.closest("button[data-action]");
+  if (!control || control.disabled) return;
+  const {action,value=""} = control.dataset;
+  act(action,value);
+  render(action,value);
+});
+
+const debriefGoals = {
+  start:{label:"Get started on time",action:"Put the first small action in a calendar block.",checks:["I start within ten minutes of the time I planned.","I finish the first small action I wrote down."]},
+  focus:{label:"Get fewer interruptions",action:"Mute the feed during one work block.",checks:["I finish the task before I check the feed.","I can get through a block without switching apps."]},
+  learn:{label:"Remember what I studied",action:"Set aside a study block and end it by practicing from memory.",checks:["I explain one idea with my notes closed.","I solve a new problem without looking at the example."]},
+  people:{label:"Make time for people",action:"Put a plan with someone on the calendar.",checks:["I keep the plan I made with someone.","I leave enough time to help without rushing."]}
+};
+const debriefBoundaries = {
+  messages:["Important messages","Keep important messages available."],
+  breaks:["A real break","Leave time for a break when I need it."],
+  lunch:["Time with friends","Protect time for lunch or a walk with a friend."]
+};
+
+function debriefMoments() {
+  const person = [...state.helped].map(id=>commitments[id].done)[0];
+  return {
+    deadlines:{title:"Class deadlines",detail:(state.submitted !== null ? "Slide uploaded." : "Slide deadline missed.") + " " + (state.arrived <= QUIZ ? "Quiz on time." : "Late to the quiz."),goal:"start"},
+    people:{title:"Time for people",detail:person || (state.plan === "lunch" ? "You had lunch with Sam." : "You skipped lunch with Sam."),goal:"people"},
+    learning:{title:"What you learned",detail:state.study + " minutes logged. What could you explain without your notes?",goal:"learn"}
+  };
+}
+function debriefLink(label,url) {
+  return '<a href="' + url + '" target="_blank" rel="noopener">' + html(label) + '</a>';
+}
+function slideNotes(research,source,art,app) {
+  return '<div class="slide-notes"><details><summary>Study details</summary><p>' + html(research) + '</p><p>' + debriefLink(...source)
+    + (app ? ' · ' + debriefLink(...app) : '') + '</p></details>'
+    + '<details><summary>Graphic brief</summary><figure class="lesson-picture"><figcaption>' + html(art) + '</figcaption></figure></details></div>';
+}
+function slideChoice(label,field,value,selected=false,detail="") {
+  const content = '<strong>' + html(label) + '</strong>' + (detail ? '<span>' + html(detail) + '</span>' : '');
+  return cta(content,"debrief-choice",field + ":" + value,{
+    style:"secondary debrief-moment",attrs:selected ? ' aria-current="true"' : ""
+  });
+}
+function debriefOpening() {
+  const cards = Object.entries(debriefMoments()).map(([key,moment])=>
+    slideChoice(moment.title,"moment",key,state.debrief.moment === key,moment.detail)).join("");
+  return {title:"What mattered in your afternoon?",lead:"Pick one to carry into your next study session.",body:'<div class="debrief-moments" role="group" aria-label="Choose a moment">' + cards + '</div>'};
+}
+function debriefCalendar() {
+  const specific = state.debrief.calendar === "specific";
+  return {
+    title:"What’s your first move?",
+    lead:state.plan === "lunch" ? "You saved time for lunch. Try giving a study block a clear first move too." : "You reserved time to work. Try giving a study block a clear first move.",
+    body:'<div class="debrief-calendar" id="debrief-calendar-example"><span class="debrief-caption">Example calendar · 1:00–1:30</span><strong>'
+      + (specific ? "Try two practice questions with notes closed" : "Study") + '</strong></div><div class="actions">'
+      + cta(specific ? "Show the original" : "Make it specific","debrief-example","calendar",{attrs:' aria-describedby="debrief-calendar-example"'})
+      + '</div><p class="slide-takeaway">In one college course, advance scheduling helped on the first quiz. The early boost faded.</p>',
+    notes:slideNotes("In a randomized study, students prompted to schedule when they’d watch lectures did roughly a point better on the first 15-point quiz. The first-quiz analysis included 145 students. The study found no clear improvement in final course grades.",
+      ["Baker and colleagues, 2019","https://doi.org/10.1007/s11162-018-9521-3"],
+      "Two versions of the same calendar entry. One says “Study.” The other names the first two practice questions.",
+      ["Google Calendar","https://support.google.com/calendar/answer/72143?hl=en"])
+  };
+}
+function debriefBlocker() {
+  const all = state.debrief.blocker === "all";
+  const cards = [["Video recap","Held"],["Maya’s chart",all ? "Held" : "Delivered"]]
+    .map(([message,status])=>'<li><strong>' + message + '</strong><span class="debrief-notice" data-status="' + status + '">' + status + '</span></li>').join("");
+  const chart = state.heldInFocus.has("chart") ? "In your game, Focus held Maya’s chart." : "In your game, Maya’s chart came through during Focus.";
+  return {
+    title:"What should get through?",
+    lead:chart,
+    body:'<ul class="debrief-alerts" id="debrief-alerts-example">' + cards + '</ul><div class="actions">'
+      + cta(all ? "Mute only the feed" : "Mute both alerts","debrief-example","blocker",{attrs:' aria-describedby="debrief-alerts-example"'})
+      + '</div><p class="slide-takeaway">Blocking phone internet helped attention a little in one trial. About one in four participants stuck with the block for most of the two weeks.</p>',
+    notes:slideNotes("Of 467 people who agreed to try the block, 119 kept it active for at least 10 of 14 days. The trial blocked all phone internet while calls and texts still worked. It tested a broader change than muting a feed or a chat.",
+      ["Castelo and colleagues, 2025","https://pmc.ncbi.nlm.nih.gov/articles/PMC11834938/"],
+      "Two notifications. A video recap and Maya’s chart. Show the feed muted with Maya’s message still visible.",
+      ["Freedom","https://support.freedom.to/en/articles/4385673-how-to-get-started-with-freedom"])
+  };
+}
+function debriefTimer() {
+  return {
+    title:"Same 30 minutes",
+    lead:"The timer gives these two students the same result.",
+    body:'<div class="debrief-study-pair"><div><strong>30 min</strong><p>Reread the passage</p></div><div><strong>30 min</strong><p>Practice recalling the passage</p></div></div>',
+    notes:'<div class="slide-notes"><details><summary>Graphic brief</summary><figure class="lesson-picture"><figcaption>Two study desks with matching timers. One person rereads their notes. The other closes the notes and practices from memory.</figcaption></figure></details></div>'
+  };
+}
+function debriefRecall() {
+  return {
+    title:"What stuck a week later?",
+    lead:"In one experiment, students who practiced remembering recalled more after a week.",
+    body:'<div class="debrief-recall-chart"><div><span>Repeated rereading</span><span><i style="width:40%"></i></span><strong>40%</strong></div>'
+      + '<div><span>Repeated recall practice</span><span><i style="width:61%"></i></span><strong>61%</strong></div></div>'
+      + '<p class="slide-takeaway">Your timer logged ' + state.study + ' minutes. A check with your notes closed would tell you what stuck.</p>',
+    notes:slideNotes("These percentages show how much of a passage each group remembered a week later. In the same experiment, the rereading group remembered more on a test five minutes later. The two 30-minute timers were an illustration.",
+      ["Roediger and Karpicke, 2006","https://psychnet.wustl.edu/memory/wp-content/uploads/2018/04/Roediger-Karpicke-2006_PsychSci.pdf"],
+      "Two bars showing 40% and 61% recalled after one week.",
+      ["Toggl timer","https://docs.toggl.com/time-tracking-in-toggl-2-0"])
+  };
+}
+function debriefGoal() {
+  const options = Object.entries(debriefGoals).map(([key,goal])=>slideChoice(goal.label,"goal",key,state.debrief.goal === key)).join("");
+  const moment = debriefMoments()[state.debrief.moment];
+  return {
+    title:"Give the app one job",
+    lead:"You picked “" + moment.title + ".” What would you want help with next time?",
+    body:'<div class="debrief-moments" role="group" aria-label="Choose what the app should help with">' + options + '</div>'
+  };
+}
+function debriefCheck() {
+  const checks = debriefGoals[state.debrief.goal].checks;
+  return {
+    title:"How would you know it helped?",
+    lead:"Pick something you could notice next time.",
+    body:'<div class="debrief-moments" role="group" aria-label="Choose a sign that the tool helped">'
+      + checks.map((check,index)=>slideChoice(check,"check",String(index),state.debrief.check === String(index))).join("") + '</div>'
+  };
+}
+function debriefProtect() {
+  const options = Object.entries(debriefBoundaries).map(([key,[label]])=>
+    slideChoice(label,"protect",key,state.debrief.protect === key)).join("");
+  return {
+    title:"What do you want to make room for?",
+    lead:"Your grade counted study minutes. Pick one thing you want to protect alongside study.",
+    body:'<div class="debrief-moments" role="group" aria-label="Choose what to protect">' + options + '</div>',
+    notes:slideNotes("In an experiment with 176 university students, those who chose when to pause reported more energy and focus than students on a fixed break schedule. The study found no clear difference in reading comprehension.",
+      ["Göksu, Wiradhany and de Bruin, 2026","https://pmc.ncbi.nlm.nih.gov/articles/PMC13405840/"],
+      "Two schedules for the same afternoon. One is packed with study blocks. The other leaves a gap for a break, lunch, or time with a friend.")
+  };
+}
+function debriefClosing() {
+  const goal = debriefGoals[state.debrief.goal];
+  const check = goal.checks[Number(state.debrief.check)];
+  const [,protect] = debriefBoundaries[state.debrief.protect];
+  return {
+    title:"Your plan for next time",
+    lead:"Tracking your habits with numbers is one form of quantified self. Use those numbers for a goal you chose.",
+    body:'<ul class="debrief-personal-plan"><li><strong>Try</strong><span>' + html(goal.action) + '</span></li>'
+      + '<li><strong>Check</strong><span>' + html(check) + '</span></li><li><strong>Protect</strong><span>' + html(protect) + '</span></li></ul>'
+      + '<p class="lesson-question">What would make this a good afternoon, even if the app gave it a low grade?</p>'
+  };
+}
+function lesson() {
+  const slides = [
+    [debriefOpening],[debriefCalendar,"Next · App blockers"],[debriefBlocker,"Next · Study timers"],
+    [debriefTimer,"See what stuck"],[debriefRecall,"Choose a goal"],[debriefGoal],
+    [debriefCheck],[debriefProtect],[debriefClosing,"Replay the afternoon"]
+  ];
+  const number = state.lesson + 1;
+  const [build,forward] = slides[number];
+  const slide = build();
+  const back = number ? cta("Back","lesson",state.lesson-1) : cta("Back to results","reveal");
+  const next = !forward ? "" : number === slides.length-1
+    ? cta(forward,"restart","",{style:"cta"})
+    : cta(forward,"lesson",state.lesson+1,{style:"cta"});
+  return '<section class="reader lesson-page lesson-slide"><header><p class="lesson-progress">Debrief · ' + (number+1) + ' of ' + slides.length + '</p>'
+    + '<h1 data-focus tabindex="-1">' + html(slide.title) + '</h1>' + (slide.lead ? '<p class="deck">' + html(slide.lead) + '</p>' : '') + '</header>'
+    + '<div class="slide-content">' + slide.body + '</div><nav class="actions lesson-nav" aria-label="Debrief navigation">' + back + next + '</nav>' + (slide.notes || "") + '</section>';
+}
+function chooseDebrief(field,value) {
+  if (field === "moment") {
+    if (state.debrief.moment !== value) {
+      state.debrief.goal = debriefMoments()[value].goal;
+      state.debrief.check = "";
+    }
+    state.lesson = 0;
+  } else if (field === "goal") {
+    if (state.debrief.goal !== value) state.debrief.check = "";
+    state.lesson = 5;
+  } else if (field === "check") state.lesson = 6;
+  else if (field === "protect") state.lesson = 7;
+  state.debrief[field] = value;
+}
+function toggleDebriefExample(example) {
+  const [first,second] = example === "calendar" ? ["basic","specific"] : ["all","feed"];
+  state.debrief[example] = state.debrief[example] === first ? second : first;
+}
+
+render();
+
+</script>
+</body>
+</html>
