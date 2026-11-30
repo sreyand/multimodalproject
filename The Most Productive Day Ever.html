@@ -3,60 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Manage one afternoon before a quiz using a calendar, app blocker, and study timer, then see what productivity apps measure and what they miss.">
+<meta name="description" content="A fast interactive game and retro field guide exploring what productivity apps actually measure, their real pros and cons, and why no tool is a catch-all fix.">
 <title>The Most Productive Day Ever</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root {
   color-scheme: light;
-  --bg: #f4f0e7;
-  --surface: #fcfaf4;
-  --ink: #1e241f;
-  --muted: #566054;
-  --line: #d0d3c6;
-  --accent: #25412f;
-  --accent-hover: #355841;
-  --accent-soft: #e3ece1;
-  --accent-border: #9db49b;
-  --warn-bg: #f7ead4;
-  --warn-ink: #704914;
-  --bad-bg: #f6e3de;
-  --bad-ink: #8a3827;
-  --dark: #1c241e;
-  --white: #faf8f0;
-  --serif: Georgia, "Times New Roman", serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  --bg: #FFF9EE;
+  --surface: #FFFFFF;
+  --ink: #16181D;
+  --muted: #525763;
+  --sun: #FFD447;
+  --coral: #FF785A;
+  --mint: #5BE3A8;
+  --sky: #72C3FF;
+  --lilac: #C9A9FF;
+  --cobalt: #2357E8;
+  --cream: #FFF3D6;
+  --border: 2px solid #16181D;
+  --shadow: 4px 4px 0 #16181D;
+  --shadow-sm: 3px 3px 0 #16181D;
+  --display: "Bricolage Grotesque", "Arial Rounded MT Bold", "Segoe UI", system-ui, sans-serif;
+  --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono: "Space Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: var(--bg);
   color: var(--ink);
   font: 1rem/1.55 var(--sans);
+  background-color: var(--bg);
+  background-image: radial-gradient(#DFD5C0 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3, p, ul, figure { margin: 0; }
-h1, h2, h3 { line-height: 1.12; }
-button, textarea { font: inherit; }
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; letter-spacing: -.02em; }
+button, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
-button:disabled { cursor: default; opacity: .48; }
-a { color: var(--accent); text-underline-offset: 3px; }
+a { color: var(--cobalt); font-weight: 600; text-underline-offset: 3px; }
 button:focus-visible, a:focus-visible, textarea:focus-visible {
-  outline: 3px solid #4c7854;
+  outline: 3px solid var(--cobalt);
   outline-offset: 3px;
+}
+[data-focus]:focus:not(:focus-visible) { outline: none; }
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
 }
 
 .page {
-  width: min(920px, calc(100% - 36px));
+  width: min(980px, calc(100% - 32px));
   margin: 0 auto;
   min-height: 100svh;
-  padding: clamp(14px, 2.5vh, 28px) 0 36px;
+  padding: clamp(18px, 3vh, 32px) 0 48px;
   display: grid;
   align-content: center;
 }
 .page.top-align { align-content: start; }
+.anim { animation: popIn .2s ease both; }
 
+/* Retro Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -64,637 +78,458 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   gap: 8px;
   min-height: 44px;
   padding: 10px 18px;
-  border-radius: 9px;
-  border: 1px solid var(--accent);
-  font-weight: 650;
-  text-align: center;
-  transition: background-color .14s ease, border-color .14s ease;
+  border-radius: 11px;
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  font-weight: 700;
+  font-size: .95rem;
+  background: var(--surface);
+  transition: transform .1s ease, box-shadow .1s ease, background-color .12s ease;
 }
-.btn-primary { background: var(--accent); color: var(--white); }
-.btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
-.btn-secondary { background: var(--surface); color: var(--ink); border-color: #b1b9aa; }
-.btn-secondary:hover:not(:disabled),
-.btn-secondary[aria-pressed="true"] {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-}
-.btn-ghost { background: transparent; color: inherit; border-color: var(--line); }
-.btn-ghost:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); }
+.btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #16181D; }
+.btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #16181D; }
+.btn-primary { background: var(--sun); }
+.btn-primary:hover:not(:disabled) { background: #FFE070; }
+.btn-cobalt { background: var(--cobalt); color: #FFFFFF; }
+.btn-cobalt:hover:not(:disabled) { background: #1B47C7; }
+.btn-mint { background: var(--mint); }
+.btn-sm { min-height: 36px; padding: 6px 12px; font-size: .84rem; border-radius: 9px; box-shadow: 2px 2px 0 #16181D; }
+.btn[aria-pressed="true"] { background: var(--cobalt); color: #FFFFFF; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+/* Retro Window Chrome */
+.win {
+  background: var(--surface);
+  border: var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.win-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: var(--border);
+  background: var(--cream);
+  font-family: var(--mono);
+  font-size: .78rem;
+  font-weight: 700;
+}
+.win-dots { display: inline-flex; gap: 6px; align-items: center; }
+.win-dots i {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid #16181D;
+}
+.win-dots i:nth-child(1) { background: var(--coral); }
+.win-dots i:nth-child(2) { background: var(--sun); }
+.win-dots i:nth-child(3) { background: var(--mint); }
 
 /* Intro */
 .intro-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
-  gap: clamp(24px, 5vw, 56px);
+  gap: clamp(24px, 4.5vw, 48px);
   align-items: center;
 }
+.sticker-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.sticker {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: var(--border);
+  font-family: var(--mono);
+  font-size: .76rem;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 #16181D;
+}
 .intro-copy h1 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(2.5rem, 5.2vw, 4.3rem);
-  letter-spacing: -.035em;
+  font-size: clamp(2.45rem, 5.2vw, 4.2rem);
+  font-weight: 800;
   line-height: 1.02;
 }
-.intro-copy h1 span { display: block; }
+.intro-copy h1 span {
+  display: inline-block;
+  background: var(--sun);
+  padding: 0 8px;
+  border: var(--border);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 #16181D;
+  margin-top: 6px;
+}
 .intro-copy .lead {
-  margin-top: 16px;
-  max-width: 42ch;
-  font-size: 1.07rem;
-  line-height: 1.6;
-  color: #363e34;
+  margin-top: 18px;
+  max-width: 44ch;
+  font-size: 1.05rem;
+  color: #2A2E37;
 }
 .intro-copy .actions { margin-top: 24px; }
 
-.preview-dash {
-  background: var(--surface);
-  border: 1px solid #c5cabd;
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 8px 24px #1f2d220d;
-  display: grid;
-  gap: 14px;
-}
-.preview-head {
+.preview-body { padding: 18px; display: grid; gap: 10px; }
+.preview-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: .84rem;
-  color: var(--muted);
-  font-weight: 600;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #e3e5da;
-}
-.preview-list {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 8px;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: var(--border);
+  background: #FFFDF8;
   font-size: .92rem;
 }
-.preview-list li {
+.preview-row span { font-family: var(--mono); font-size: .78rem; font-weight: 700; color: var(--muted); }
+
+/* Clean 3-Round Game */
+.game-wrap { max-width: 740px; margin: 0 auto; width: 100%; display: grid; gap: 16px; }
+.hud-bar {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
-  padding: 9px 11px;
-  border-radius: 9px;
-  background: #f2f4ec;
-}
-.preview-list span { color: var(--muted); font-family: var(--mono); font-size: .82rem; }
-
-/* Dashboard Gameplay Shell */
-.dash-shell { display: grid; gap: 12px; }
-.dash-bar {
-  background: var(--surface);
-  border: 1px solid #c5cabd;
-  border-radius: 14px;
   padding: 12px 16px;
-  box-shadow: 0 3px 12px #1e2b2008;
-  display: grid;
-  gap: 9px;
+  background: var(--surface);
+  border: var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
 }
-.dash-bar-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.clock-group { display: flex; align-items: baseline; gap: 10px; }
-.clock-now { font: 700 1.45rem/1 var(--mono); font-variant-numeric: tabular-nums; }
-.clock-day { font-size: .88rem; color: var(--muted); }
-.deadline-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.d-chip {
+.hud-clock { display: flex; align-items: center; gap: 10px; }
+.clock-pill {
   padding: 5px 11px;
+  border-radius: 8px;
+  background: #16181D;
+  color: var(--mint);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.round-pills { display: flex; align-items: center; gap: 6px; }
+.r-pill {
+  padding: 4px 10px;
   border-radius: 999px;
-  font-size: .82rem;
-  font-weight: 600;
-  background: #eff1e8;
-  border: 1px solid #d5d9cb;
-  color: var(--ink);
+  border: 1.5px solid #16181D;
+  font-family: var(--mono);
+  font-size: .74rem;
+  font-weight: 700;
+  background: #F4EFE3;
 }
-.d-chip.done { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
-.d-chip.warn { background: var(--warn-bg); border-color: #d7b786; color: var(--warn-ink); }
-.d-chip.missed { background: var(--bad-bg); border-color: #d4a69b; color: var(--bad-ink); }
+.r-pill.active { background: var(--sun); }
+.r-pill.done { background: var(--mint); }
 
-.prep-strip {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding-top: 10px;
-  border-top: 1px solid #e4e6dc;
+.round-body { padding: clamp(18px, 3vw, 28px); display: grid; gap: 16px; }
+.app-tag {
+  display: inline-block;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1.5px solid #16181D;
+  font-family: var(--mono);
+  font-size: .75rem;
+  font-weight: 700;
 }
-.topic-dots {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.round-body h1 { font-size: clamp(1.65rem, 3.2vw, 2.25rem); font-weight: 800; }
+.round-sub { font-size: 1rem; color: #313640; max-width: 56ch; }
+.flash-note {
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: var(--border);
+  background: var(--cream);
   font-size: .9rem;
+  font-weight: 500;
 }
-.topic-pips {
-  display: inline-flex;
+
+.choice-list { display: grid; gap: 10px; }
+.choice-btn {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: var(--border);
+  background: #FFFDF8;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 4px;
+  transition: transform .1s ease, box-shadow .1s ease, background-color .12s ease;
+}
+.choice-btn:hover { background: var(--cream); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #16181D; }
+.choice-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #16181D; }
+.choice-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.choice-head strong { font-size: 1.02rem; }
+.choice-chip {
+  font-family: var(--mono);
+  font-size: .74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #EFE9D8;
+  border: 1.5px solid #16181D;
+}
+.choice-btn span.desc { font-size: .9rem; color: var(--muted); }
+
+/* Score Screen */
+.score-wrap { max-width: 760px; margin: 0 auto; width: 100%; display: grid; gap: 16px; }
+.score-body { padding: clamp(20px, 3.5vw, 32px); display: grid; gap: 18px; text-align: center; }
+.score-body h1 { font-size: clamp(1.85rem, 3.6vw, 2.55rem); font-weight: 800; }
+.score-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; text-align: left; }
+.score-tile {
+  padding: 15px;
+  border-radius: 13px;
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  display: grid;
   gap: 5px;
 }
-.topic-pips i {
-  display: block;
-  width: 24px;
-  height: 8px;
-  border-radius: 999px;
-  background: #dfe3d6;
-  transition: background-color .2s ease;
-}
-.topic-pips i.filled { background: var(--accent); }
-.energy-tag {
-  font-size: .84rem;
-  color: var(--muted);
-}
-
-.round-card {
-  background: var(--surface);
-  border: 1px solid #c5cabd;
-  border-radius: 14px;
-  padding: clamp(16px, 2.4vw, 22px);
-  box-shadow: 0 3px 12px #1e2b2008;
-  display: grid;
-  gap: 13px;
-}
-.round-head { display: grid; gap: 6px; }
-.round-tool {
-  font-size: .78rem;
-  font-weight: 700;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-.round-head h1 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
-  letter-spacing: -.03em;
-}
-.round-head p {
-  max-width: 60ch;
-  color: #3a4237;
-  font-size: .96rem;
-  line-height: 1.5;
-}
-
-.outcome-banner {
-  padding: 9px 12px;
-  border-radius: 9px;
-  background: #eef2e7;
-  border-left: 3px solid var(--accent);
-  font-size: .9rem;
-  line-height: 1.44;
-}
-.outcome-banner.warn {
-  background: var(--warn-bg);
-  border-left-color: #b77026;
-  color: var(--warn-ink);
-}
-
-.choice-grid { display: grid; gap: 8px; }
-.choice-card {
-  width: 100%;
-  text-align: left;
-  padding: 11px 14px;
-  border-radius: 11px;
-  border: 1px solid #bec6b7;
-  background: #fffdf8;
-  color: var(--ink);
-  display: grid;
-  gap: 3px;
-  transition: background-color .14s ease, border-color .14s ease;
-}
-.choice-card:hover:not(:disabled) { background: #ebf2e8; border-color: var(--accent); }
-.choice-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.choice-top strong { font-size: .97rem; }
-.choice-tag { font-family: var(--mono); font-size: .77rem; color: var(--muted); }
-.choice-desc { font-size: .88rem; color: #465044; line-height: 1.42; }
-
-.pings-summary {
-  display: grid;
-  gap: 6px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: #f2f3eb;
-  border: 1px solid #d5d9cb;
-  font-size: .88rem;
-}
-.pings-summary-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.pings-summary-row + .pings-summary-row {
-  padding-top: 6px;
-  border-top: 1px solid #e1e4d9;
-}
-.ping-list { display: grid; gap: 7px; }
-.ping-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 9px 11px;
-  border-radius: 8px;
-  background: var(--surface);
-  border: 1px solid #d8dcd1;
-  font-size: .9rem;
-}
-.ping-item small { display: block; color: var(--muted); font-size: .82rem; }
-.ping-status {
-  font-size: .78rem;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: #e5e7dc;
-  color: #464e44;
-  flex: none;
-}
-.ping-status.blocked { background: var(--accent-soft); color: var(--accent); }
-.ping-status.held { background: var(--warn-bg); color: var(--warn-ink); }
-.ping-status.open { background: #e8eef4; color: #284b68; }
-
-.timer-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-.timer-btn {
-  text-align: left;
-  padding: 13px 15px;
-  border-radius: 12px;
-  border: 1px solid #bcc4b5;
-  background: #fffdf8;
-  color: var(--ink);
-  display: grid;
-  gap: 3px;
-}
-.timer-btn:hover:not(:disabled) { background: #ebf2e8; border-color: var(--accent); }
-.timer-btn strong { font-size: .96rem; }
-.timer-btn span { font-size: .84rem; color: var(--muted); }
-.timer-btn.featured {
-  grid-column: 1 / -1;
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
-}
-
-.round-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding-top: 8px;
-  border-top: 1px solid #e1e3d8;
-}
-.text-link {
-  background: none;
-  border: 0;
-  padding: 6px 0;
-  color: var(--muted);
-  text-decoration: underline;
-  font-size: .88rem;
-}
-.text-link:hover { color: var(--ink); }
-
-/* Score Card */
-.score-card {
-  max-width: 720px;
-  margin: 0 auto;
-  width: 100%;
-  border-radius: 20px;
-  background: var(--dark);
-  color: var(--white);
-  padding: clamp(24px, 5vw, 44px);
-  text-align: center;
-  display: grid;
-  gap: 16px;
-}
-.score-card .kicker { font-size: .85rem; color: #b7c8b5; font-weight: 600; }
-.score-card h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
-.app-score-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  text-align: left;
-}
-.app-score-tile {
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: #27332a;
-  border: 1px solid #3c4d40;
-  display: grid;
-  gap: 4px;
-}
-.app-score-name {
-  font-size: .78rem;
-  font-weight: 700;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  color: #b4c7b1;
-}
-.app-score-val {
-  font-family: var(--serif);
-  font-size: clamp(1.9rem, 4vw, 2.5rem);
-  line-height: 1.05;
-  color: var(--white);
-}
-.app-score-tag {
-  font-size: .85rem;
-  color: #cfe0cb;
-}
-.score-question { max-width: 40ch; margin: 4px auto 0; color: #e4eae0; font-size: 1.03rem; }
-.score-card .actions { justify-content: center; margin-top: 4px; }
-.score-card .btn-ghost { border-color: #8fa38e; color: var(--white); min-width: 84px; }
-.score-card .btn-ghost:hover,
-.score-card .btn-ghost[aria-pressed="true"] { background: #48614c; border-color: #dcebd8; }
-.score-card .btn-primary { background: var(--white); color: var(--ink); border-color: var(--white); }
-.score-card .btn-primary:hover { background: var(--accent-soft); }
+.score-tile-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.score-tile-name { font-family: var(--mono); font-size: .78rem; font-weight: 700; text-transform: uppercase; }
+.score-tile-val { font-family: var(--display); font-size: 2.2rem; font-weight: 800; line-height: 1; }
+.score-tile-note { font-size: .85rem; color: #242830; font-weight: 500; }
+.score-q { font-size: 1.05rem; font-weight: 600; margin-top: 4px; }
+.score-body .actions { justify-content: center; }
 
 /* Reveal */
-.reveal-wrap { display: grid; gap: 24px; }
-.reveal-head { display: grid; gap: 10px; }
-.reveal-head h1 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(2rem, 4.2vw, 3.2rem);
-  letter-spacing: -.035em;
-}
-.reveal-head p { max-width: 60ch; font-size: 1.05rem; color: #363e34; }
-.reveal-grid {
+.reveal-wrap { display: grid; gap: 20px; }
+.reveal-head { display: grid; gap: 8px; }
+.reveal-head-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.reveal-head h1 { font-size: clamp(1.9rem, 3.8vw, 2.85rem); font-weight: 800; }
+.reveal-head p { font-size: 1.02rem; color: #2E333D; max-width: 60ch; }
+.reveal-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.reveal-pad { padding: 18px; display: grid; gap: 12px; }
+.rev-item {
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: var(--border);
+  background: #FFFDF8;
   display: grid;
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1.15fr);
-  gap: 20px;
-  align-items: start;
+  gap: 4px;
 }
-.panel {
-  background: var(--surface);
-  border: 1px solid #c5cabd;
-  border-radius: 16px;
-  padding: 20px;
+.rev-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rev-badge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1.5px solid #16181D;
+  font-family: var(--mono);
+  font-size: .74rem;
+  font-weight: 700;
+}
+.rev-item p { font-size: .88rem; color: var(--muted); }
+.compare-box {
+  padding: 14px 16px;
+  border-radius: 13px;
+  border: var(--border);
+  background: var(--cream);
   display: grid;
+  gap: 10px;
+}
+.compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.compare-card { padding: 10px 12px; border-radius: 10px; border: 1.5px solid #16181D; background: #FFF; font-size: .88rem; display: grid; gap: 4px; }
+
+/* Exploratory Tool Field Guide (Shelf + Spotlight) */
+.guide-wrap { display: grid; gap: 20px; }
+.guide-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
   gap: 14px;
 }
-.panel.cold { background: #eef1e9; border-color: #b7c0b2; }
-.panel h2 { font-family: var(--serif); font-weight: 400; font-size: 1.45rem; }
-.formula-box {
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: #e1e7da;
-  font: 600 .88rem/1.45 var(--mono);
-  color: var(--accent);
+.guide-head-copy { display: grid; gap: 6px; max-width: 60ch; }
+.guide-head h1 { font-size: clamp(1.95rem, 3.8vw, 2.85rem); font-weight: 800; }
+.guide-head p { color: #2F343D; font-size: 1rem; }
+.guide-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.keycap {
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: var(--border);
+  background: var(--surface);
+  box-shadow: 2px 2px 0 #16181D;
+  font-weight: 700;
+  font-size: .86rem;
+  transition: transform .1s ease, background-color .12s ease;
 }
-.receipt-list { list-style: none; padding: 0; display: grid; gap: 8px; }
-.receipt-list li {
+.keycap:hover { background: var(--cream); transform: translate(-1px, -1px); }
+.keycap[aria-pressed="true"] { background: var(--cobalt); color: #FFFFFF; }
+
+.shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 16px;
+}
+.tool-card {
+  text-align: left;
+  padding: 0;
+  border-radius: 15px;
+  border: var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.tool-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #16181D; }
+.tool-card:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #16181D; }
+.tool-card-top {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #d9ddd0;
-  font-size: .93rem;
-}
-.receipt-list li:last-child { border-bottom: 0; padding-bottom: 0; }
-.receipt-list span { font-family: var(--mono); font-weight: 600; color: var(--accent); white-space: nowrap; flex: none; }
-
-.reality-list { list-style: none; padding: 0; display: grid; gap: 9px; }
-.reality-list li {
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: #f5f3ec;
-  border: 1px solid #dfe1d6;
-  display: grid;
-  gap: 3px;
-}
-.reality-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.reality-top strong { font-size: .95rem; }
-.badge { font-size: .78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
-.badge.good { background: var(--accent-soft); color: var(--accent); }
-.badge.warn { background: var(--warn-bg); color: var(--warn-ink); }
-.badge.bad { background: var(--bad-bg); color: var(--bad-ink); }
-.reality-list p { font-size: .89rem; color: var(--muted); line-height: 1.45; }
-
-/* Progressive Visual Debrief */
-.debrief-wrap {
-  max-width: 720px;
-  margin: 0 auto;
-  width: 100%;
-  display: grid;
-  gap: 20px;
-}
-.debrief-progress {
-  display: flex;
   align-items: center;
-  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: var(--border);
+  font-family: var(--mono);
+  font-size: .74rem;
+  font-weight: 700;
 }
-.debrief-step { font-size: .84rem; font-weight: 700; color: var(--accent); }
-.debrief-dots { display: inline-flex; gap: 5px; }
-.debrief-dots i {
-  display: block;
-  width: 18px;
-  height: 4px;
-  border-radius: 999px;
-  background: #d2d6c8;
-}
-.debrief-dots i.on { background: var(--accent); }
-.debrief-head { display: grid; gap: 8px; }
-.debrief-head h1 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(2rem, 4vw, 2.95rem);
-  letter-spacing: -.03em;
-}
-.debrief-head p { font-size: 1.05rem; line-height: 1.56; color: #363e34; max-width: 56ch; }
-
-.two-sides {
+.tool-card-body { padding: 15px; display: grid; gap: 10px; align-content: space-between; }
+.tool-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.tool-card h2 { font-size: 1.24rem; font-weight: 800; }
+.tool-badge-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1.5px solid #16181D;
+  background: #FFFDF8;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  place-items: center;
+  flex: none;
 }
-.side-box {
-  padding: 16px;
+.tool-hook { font-size: .9rem; color: var(--muted); line-height: 1.45; }
+.mini-apps { display: flex; flex-wrap: wrap; gap: 5px; }
+.mini-app {
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1.5px solid #16181D;
+  background: #FFF9EE;
+  font-size: .76rem;
+  font-weight: 700;
+}
+.tool-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1.5px dashed #CFC6B2;
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+/* Spotlight Detail Window */
+.spot-wrap { max-width: 840px; margin: 0 auto; width: 100%; display: grid; gap: 16px; }
+.spot-body { padding: clamp(18px, 3vw, 28px); display: grid; gap: 18px; }
+.spot-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.spot-head h1 { font-size: clamp(1.75rem, 3.4vw, 2.4rem); font-weight: 800; }
+.spot-target { font-size: 1.02rem; color: #2B303A; margin-top: 6px; max-width: 56ch; }
+.spot-icon-lg {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.pc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.pc-card {
+  padding: 15px;
   border-radius: 12px;
-  background: var(--surface);
-  border: 1px solid #c5cabd;
+  border: var(--border);
   display: grid;
   gap: 8px;
+  align-content: start;
 }
-.side-box.help { border-top: 3px solid var(--accent); }
-.side-box.miss { border-top: 3px solid #a87534; }
-.side-box strong { font-size: .84rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-.side-box p { font-size: .95rem; line-height: 1.55; }
+.pc-card h3 { font-size: .92rem; font-family: var(--mono); text-transform: uppercase; }
+.pc-card ul { padding-left: 18px; display: grid; gap: 7px; font-size: .93rem; }
 
-.interactive-box {
-  padding: 16px;
-  border-radius: 14px;
-  background: var(--surface);
-  border: 1px solid #c5cabd;
-  display: grid;
-  gap: 12px;
-}
-.demo-block {
+.reality-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.reality-pill {
   padding: 12px 14px;
-  border-radius: 10px;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-}
-.demo-block span { display: block; font-size: .8rem; color: var(--muted); font-family: var(--mono); }
-.demo-block strong { font-size: 1.04rem; }
-
-.chart-box {
-  padding: 16px;
-  border-radius: 14px;
-  background: #f7f5ee;
-  border: 1px solid #c9cebf;
-  display: grid;
-  gap: 12px;
-}
-.chart-title { font-size: .88rem; font-weight: 700; color: var(--accent); }
-.chart-box svg { width: 100%; height: auto; display: block; }
-.chart-note { font-size: .9rem; color: var(--muted); line-height: 1.48; }
-.source-line { font-size: .82rem; color: var(--muted); }
-
-.bars { display: grid; gap: 10px; }
-.bar-row {
-  display: grid;
-  grid-template-columns: minmax(110px, 1fr) minmax(80px, 1.4fr) auto;
-  align-items: center;
-  gap: 10px;
-  font-size: .92rem;
-}
-.bar-bg { height: 12px; border-radius: 999px; background: #dfe2d7; overflow: hidden; }
-.bar-val { height: 100%; border-radius: 999px; background: var(--accent); transition: width .25s ease; }
-.bar-val.soft { background: #8f9b8c; }
-
-.stat-pair, .desk-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-.stat-tile {
-  padding: 14px;
-  border-radius: 10px;
-  background: var(--surface);
-  border: 1px solid #c9cebf;
-  display: grid;
-  gap: 4px;
-}
-.stat-tile strong { font-family: var(--serif); font-weight: 400; font-size: 1.8rem; line-height: 1.05; color: var(--accent); }
-.stat-tile span { font-size: .88rem; color: var(--muted); line-height: 1.4; }
-.desk-tile {
-  padding: 12px 14px;
-  border-radius: 10px;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
+  border-radius: 11px;
+  border: var(--border);
+  background: #FFFDF8;
   display: grid;
   gap: 3px;
 }
-.desk-tile strong { font: 700 1.25rem/1.1 var(--mono); color: var(--accent); }
-.desk-tile span { font-size: .9rem; font-weight: 600; }
-.timeline-rows { display: grid; gap: 10px; }
-.timeline-label { font-size: .84rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-.timeline-track {
-  display: flex;
-  gap: 4px;
-  min-height: 30px;
-}
-.t-seg {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 6px;
-  padding: 4px 8px;
-  font-size: .8rem;
-  font-weight: 650;
-  white-space: nowrap;
-}
-.t-seg.full { flex: 1; background: var(--accent); color: var(--white); justify-content: flex-start; white-space: normal; }
-.t-seg.work { background: #355841; color: var(--white); }
-.t-seg.life { background: #d9c6a3; color: #4f3714; }
-.t-seg.rest { background: #c7d8c2; color: var(--accent); }
+.reality-pill span { font-family: var(--mono); font-size: .74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+.reality-pill strong { font-size: .96rem; }
 
-.pill-picker { display: flex; flex-wrap: wrap; gap: 8px; }
-.pill-choice {
-  padding: 8px 13px;
-  border-radius: 999px;
-  border: 1px solid #aeb7a7;
-  background: #fffdf8;
-  color: var(--ink);
-  font-size: .89rem;
-  font-weight: 600;
-}
-.pill-choice:hover { background: var(--accent-soft); border-color: var(--accent); }
-.pill-choice[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--white); }
-
-.plan-summary {
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  font-size: .97rem;
-  line-height: 1.55;
-}
-.guess-box {
+.study-panel {
   padding: 16px;
-  border-radius: 14px;
-  background: var(--surface);
-  border: 1px solid #c5cabd;
+  border-radius: 13px;
+  border: var(--border);
+  background: var(--cream);
   display: grid;
-  gap: 11px;
+  gap: 12px;
 }
-.guess-prompt {
-  font-weight: 700;
+.study-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.study-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.stat-card {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: var(--border);
+  background: #FFFFFF;
+  display: grid;
+  gap: 3px;
+}
+.stat-card strong { font-family: var(--display); font-size: 1.7rem; font-weight: 800; line-height: 1.05; }
+.stat-card span { font-size: .85rem; color: var(--muted); }
+.bar-rows { display: grid; gap: 9px; }
+.bar-row { display: grid; grid-template-columns: 165px minmax(80px, 1fr) auto; align-items: center; gap: 10px; font-size: .88rem; }
+.bar-track { height: 14px; border-radius: 999px; border: 1.5px solid #16181D; background: #FFF; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--cobalt); transition: width .25s ease; }
+.bar-fill.soft { background: var(--coral); }
+
+/* Final Takeaway Debrief */
+.debrief-wrap { max-width: 900px; margin: 0 auto; width: 100%; display: grid; gap: 20px; }
+.debrief-head { display: grid; gap: 8px; }
+.debrief-head h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; }
+.debrief-head p { font-size: 1.04rem; color: #2E333D; max-width: 62ch; }
+.takeaway-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.tk-card {
+  border-radius: 14px;
+  border: var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.tk-head { padding: 9px 14px; border-bottom: var(--border); font-family: var(--mono); font-size: .75rem; font-weight: 700; }
+.tk-body { padding: 15px; display: grid; gap: 7px; align-content: start; }
+.tk-body h2 { font-size: 1.2rem; font-weight: 800; }
+.tk-body p { font-size: .91rem; color: #313640; }
+
+.reset-box { padding: 20px; display: grid; gap: 14px; }
+.pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.rule-output {
+  padding: 14px 16px;
+  border-radius: 11px;
+  border: var(--border);
+  background: var(--mint);
   font-size: .98rem;
-  line-height: 1.45;
-  color: var(--ink);
+  font-weight: 500;
 }
-.guess-reply {
-  padding: 10px 12px;
-  border-radius: 9px;
-  background: #eef2e7;
-  border-left: 3px solid var(--accent);
-  font-size: .92rem;
-  line-height: 1.48;
-}
-.reflection-field { display: grid; gap: 8px; }
-.reflection-field label { font-weight: 700; font-size: 1rem; }
 textarea {
   width: 100%;
-  min-height: 98px;
-  padding: 12px;
+  min-height: 78px;
+  padding: 11px 13px;
   border-radius: 10px;
-  border: 1px solid #96a090;
-  background: #fffdf8;
-  color: var(--ink);
+  border: var(--border);
+  background: #FFFDF8;
   resize: vertical;
-  line-height: 1.5;
-}
-.debrief-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
 }
 
-@media (max-width: 760px) {
-  .intro-grid, .reveal-grid, .two-sides, .timer-grid, .stat-pair, .desk-pair, .app-score-grid {
+@media (max-width: 800px) {
+  .intro-grid, .takeaway-cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .score-grid, .reveal-cols, .compare-grid, .pc-grid, .reality-pair, .study-stats {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-@media (max-width: 440px) {
   .bar-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
 </style>
@@ -704,811 +539,934 @@ textarea {
 <script>
 "use strict";
 
-const APP_QUOTA = 120;
-const SLIDE_DUE = 150;
-const QUIZ_EARLY = 170;
-const QUIZ_ORIG = 180;
-const WALK = 5;
+const TOOL_CATEGORIES = [
+  {
+    id: "calendars",
+    group: "plan",
+    groupLabel: "Planning",
+    color: "var(--sun)",
+    name: "Calendars & Time-Blockers",
+    hook: "Locks tasks onto actual clock slots instead of floating wish lists.",
+    target: "Turning 'I should do this sometime' into an actual start time.",
+    apps: ["Google Calendar", "Notion Calendar", "Sunsama"],
+    bestAt: "Breaking starting paralysis and exposing overloaded days.",
+    badAt: "Surviving surprises—one late meeting knocks every block over.",
+    pros: [
+      "Naming a concrete time slot makes it much easier to start.",
+      "Forces you to see whether 8 hours of plans fit into 5 free hours."
+    ],
+    cons: [
+      "Assumes your energy and schedule stay predictable all day.",
+      "Tempts people to pack every spare gap until meals and breaks disappear."
+    ],
+    study: {
+      cite: "Baker et al., 2019 · Research in Higher Education",
+      url: "https://doi.org/10.1007/s11162-018-9521-3",
+      kind: "bars",
+      rows: [
+        ["Quiz 1 bump", 72, "+~1 pt out of 15"],
+        ["Final course grade", 10, "Boost faded away"]
+      ],
+      why: "Prompting online college students to schedule lecture times boosted early scores, then faded by finals. Calendars help you start—they cannot carry an overloaded term alone."
+    }
+  },
+  {
+    id: "todos",
+    group: "plan",
+    groupLabel: "Planning",
+    color: "var(--mint)",
+    name: "To-Do Lists & Task Apps",
+    hook: "Gets nagging errands and study tasks out of your head and onto paper.",
+    target: "Quieting the mental noise of everything unfinished.",
+    apps: ["Todoist", "TickTick", "Apple Reminders"],
+    bestAt: "Clearing working memory so unfinished tasks stop nagging you.",
+    badAt: "Telling a 2-minute chore apart from a 3-hour study block.",
+    pros: [
+      "Writing a real next step stops tasks from looping in your brain.",
+      "Fast capture keeps small deadlines from slipping away."
+    ],
+    cons: [
+      "Weights easy check-offs identically to deep, hard work.",
+      "Overdue badges stack up into low-grade daily guilt."
+    ],
+    study: {
+      cite: "Masicampo & Baumeister, 2011 · J. Personality & Social Psych",
+      url: "https://pubmed.ncbi.nlm.nih.gov/21668124/",
+      kind: "tiles",
+      tiles: [
+        ["Quieted", "intrusive task thoughts once people wrote a concrete when/where/how plan"],
+        ["Restored", "focus and comprehension on unrelated work right afterward"]
+      ],
+      why: "Your mind keeps interrupting you over unfinished goals until it sees a plan. Writing down your next move frees mental focus even before you finish."
+    }
+  },
+  {
+    id: "kanban",
+    group: "plan",
+    groupLabel: "Planning",
+    color: "var(--sky)",
+    name: "Kanban Boards & Workspaces",
+    hook: "Tracks big multi-step projects visually across stages.",
+    target: "Organizing shared group work, drafts, links, and deadlines.",
+    apps: ["Notion", "Trello", "Asana"],
+    bestAt: "Seeing big multi-week projects clearly at a glance.",
+    badAt: "Simple afternoons—spending 45 minutes styling a board instead of studying.",
+    pros: [
+      "Shows To Do, Doing, and Done clearly for group projects.",
+      "Keeps links, drafts, and notes together in one workspace."
+    ],
+    cons: [
+      "High tinkering trap: fiddling with templates feels like real progress.",
+      "Overbuilt for basic daily errands or solo homework."
+    ],
+    study: null
+  },
+  {
+    id: "blockers",
+    group: "focus",
+    groupLabel: "Focus",
+    color: "var(--coral)",
+    name: "App & Website Blockers",
+    hook: "Puts friction between your thumb and endless feeds.",
+    target: "Interrupting autopilot scrolling and shopping alerts.",
+    apps: ["Opal", "Freedom", "Cold Turkey"],
+    bestAt: "Silencing algorithmic feeds so your attention actually settles.",
+    badAt: "Rigid all-or-nothing lockouts that clash with normal daily life.",
+    pros: [
+      "Active users report sharper focus, calmer mood, and less phone drift.",
+      "Removes the willpower tax of saying no 30 times an hour."
+    ],
+    cons: [
+      "Hard lockouts block urgent messages and normal logistics on shared phones.",
+      "Frustrating walls make many people turn blockers off completely."
+    ],
+    study: {
+      cite: "Castelo et al., 2025 · PNAS Nexus",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11834938/",
+      kind: "blockerToggle",
+      why: "Over 90% of active users felt sharper and happier—yet nearly 3 out of 4 stopped using the strict block before Day 10. Tools fail when rules are too rigid for real life."
+    }
+  },
+  {
+    id: "timers",
+    group: "focus",
+    groupLabel: "Focus",
+    color: "var(--sun)",
+    name: "Focus & Interval Timers",
+    hook: "Frames short work sprints so starting feels less daunting.",
+    target: "Lowering starting dread with a clear, bounded clock.",
+    apps: ["Forest", "Pomofocus", "Focus Keeper"],
+    bestAt: "Making 'just 25 minutes' feel manageable when you are procrastinating.",
+    badAt: "Respecting natural energy—forced break bells can break deep flow.",
+    pros: [
+      "Gives a clean finish line so open-ended studying feels concrete.",
+      "Visualizes elapsed work time instead of letting hours blur."
+    ],
+    cons: [
+      "Fixed intervals—like a strict Pomodoro timer (timed sprints followed by forced short breaks)—ignore when you are on a roll or actually exhausted.",
+      "Logs chair minutes equally whether you worked smart or skimmed tiredly."
+    ],
+    study: {
+      cite: "Göksu, Wiradhany, & de Bruin, 2026 · Behavioral Sciences",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13405840/",
+      kind: "tiles",
+      tiles: [
+        ["Same comprehension", "between students on strict forced breaks vs. self-chosen breaks (176 students)"],
+        ["Higher energy", "motivation, and focus when students chose when to pause"]
+      ],
+      why: "Forcing rigid break intervals did not beat listening to your own energy—and self-chosen pauses left students fresher."
+    }
+  },
+  {
+    id: "trackers",
+    group: "track",
+    groupLabel: "Tracking",
+    color: "var(--lilac)",
+    name: "Time & Screen Trackers",
+    hook: "Shows honestly where your hours and screen taps actually went.",
+    target: "Replacing 'I worked all day' guesses with real time logs.",
+    apps: ["RescueTime", "Toggl Track", "Apple Screen Time"],
+    bestAt: "Spotting sneaky time leaks without relying on memory.",
+    badAt: "Measuring learning depth—rereading and real recall log identical minutes.",
+    pros: [
+      "Exposes invisible scrolling patterns automatically.",
+      "Helps you estimate how long real tasks actually take next time."
+    ],
+    cons: [
+      "Measures duration, never retention, clarity, or creativity.",
+      "Makes thinking time, breaks, or resting look like zero-output gaps."
+    ],
+    study: {
+      cite: "Roediger & Karpicke, 2006 · Psychological Science",
+      url: "https://psychnet.wustl.edu/memory/wp-content/uploads/2018/04/Roediger-Karpicke-2006_PsychSci.pdf",
+      kind: "recallToggle",
+      why: "An hour tracker logs 30:00 identically either way. Right after studying, rereading feels effortless—yet one week later, closed-book self-quizzing keeps 61% vs. 40%."
+    }
+  },
+  {
+    id: "habits",
+    group: "track",
+    groupLabel: "Tracking",
+    color: "var(--coral)",
+    name: "Habit Trackers & Streaks",
+    hook: "Turns consistency into chains, badges, and daily streaks.",
+    target: "Making tiny positive routines feel rewarding early on.",
+    apps: ["Habitica", "Streaks", "Finch"],
+    bestAt: "Giving a quick motivational boost during Week 1 of a new habit.",
+    badAt: "Keeping hobbies fun—streaks quietly turn play into a daily quota.",
+    pros: [
+      "Visual chains make building basic anchors (water, reading, walks) playful.",
+      "Reduces daily decision fatigue around tiny routines."
+    ],
+    cons: [
+      "Missing one sick or busy day snaps a streak and sparks guilt.",
+      "Shifts motivation from enjoying the habit to protecting a number."
+    ],
+    study: {
+      cite: "Etkin, 2016 · Journal of Consumer Research",
+      url: "https://academic.oup.com/jcr/article-abstract/42/6/967/2359337",
+      kind: "tiles",
+      tiles: [
+        ["Volume went up", "Counting steps, pages, or tasks pushed people to produce more"],
+        ["Enjoyment dropped", "Measurement turned leisure into work and lowered later interest"]
+      ],
+      why: "Across six experiments, personal tracking raised short-term output while quietly draining enjoyment—the core catch behind gamified productivity streaks."
+    }
+  },
+  {
+    id: "recall",
+    group: "learn",
+    groupLabel: "Memory",
+    color: "var(--sky)",
+    name: "Active Recall & Note Tools",
+    hook: "Tests your memory directly instead of letting notes look familiar.",
+    target: "Keeping what you study actually usable days or weeks later.",
+    apps: ["Anki", "Quizlet", "Obsidian"],
+    bestAt: "Testing what is actually stuck in memory vs. what just looks familiar.",
+    badAt: "Low-maintenance simplicity—giant card backlogs feel overwhelming fast.",
+    pros: [
+      "Spaced self-quizzing matches how human memory strengthens.",
+      "Builds searchable notes you can reuse across classes."
+    ],
+    cons: [
+      "Steep setup curve; easy to spend hours formatting cards instead of studying.",
+      "Waking up to '340 cards due' turns helpful review into dread."
+    ],
+    study: {
+      cite: "Roediger & Karpicke, 2006 · Psychological Science",
+      url: "https://psychnet.wustl.edu/memory/wp-content/uploads/2018/04/Roediger-Karpicke-2006_PsychSci.pdf",
+      kind: "bars",
+      rows: [
+        ["Self-quizzing (1 week)", 61, "61% remembered"],
+        ["Rereading (1 week)", 40, "40% remembered"]
+      ],
+      why: "Retrieval tools work far better than passive review—provided you keep card creation simple enough to actually use."
+    }
+  },
+  {
+    id: "environments",
+    group: "learn",
+    groupLabel: "Memory",
+    color: "var(--mint)",
+    name: "Body-Doubling & Focus Audio",
+    hook: "Uses quiet company or soundscapes to make sitting down easier.",
+    target: "Beating solo desk resistance without piling on metrics.",
+    apps: ["Focusmate", "Brain.fm", "Endel"],
+    bestAt: "Gentle accountability and low-guilt atmosphere for solo work.",
+    badAt: "Spontaneity—relying on exact playlists or scheduled video rooms to work.",
+    pros: [
+      "Co-working sessions ease loneliness on frustrating assignments.",
+      "Usually skips annoying streaks, scores, and daily percentages."
+    ],
+    cons: [
+      "Live video co-working can feel awkward; audio tools often cost monthly.",
+      "Easy to delay starting if your exact focus ritual is unavailable."
+    ],
+    study: null
+  },
+  {
+    id: "ai",
+    group: "plan",
+    groupLabel: "Planning",
+    color: "var(--lilac)",
+    name: "AI Auto-Schedulers",
+    hook: "Packs and reshuffles tasks automatically into every open gap.",
+    target: "Handling shifting deadlines without dragging calendar blocks manually.",
+    apps: ["Motion", "Reclaim", "Clockwise"],
+    bestAt: "Rebalancing messy calendars when meetings or due dates move.",
+    badAt: "Leaving breathing room—algorithms treat every spare 20 min as work.",
+    pros: [
+      "Saves manual calendar re-arranging when plans shift mid-week.",
+      "Flags impossible deadlines early before everything collides."
+    ],
+    cons: [
+      "Treats every open gap like billable labor, squeezing out unscheduled rest.",
+      "Offers tidy automation when the real fix is doing fewer things."
+    ],
+    study: null
+  }
+];
 
 const app = document.querySelector("#app");
 let lastScreen = "";
+let previousRun = null;
+let audioCtx = null;
 let state = freshState();
 
 function freshState() {
   return {
     screen: "intro",
-    debriefStep: 0,
-    now: 0,
-    studyMins: 0,
-    topicsReady: 0,
-    log: [],
     plan: "",
-    outlinedSlide: false,
-    hadLunch: false,
-    energy: "steady",
     blocker: "",
-    samNotes: false,
-    momGroceries: false,
-    quizKnown: false,
-    slideSubmitted: null,
-    rereadMins: 0,
-    recallMins: 0,
-    breaks: 0,
-    rileyWalk: false,
-    checkedHeldChart: false,
-    checkedHeldEmail: false,
-    arrivedAt: null,
-    lastNote: "",
+    round3: "",
     reaction: "",
+    soundOn: true,
+    showCompare: false,
+    explorer: {
+      filter: "all",
+      selectedId: null,
+      explored: [],
+      starred: [],
+      blockerView: "active",
+      recallWindow: "week"
+    },
     debrief: {
-      streakCheck: "",
-      calendarSpecific: false,
-      calGuess: "",
-      blockerMode: "all",
-      blockerGuess: "",
-      recallGuess: "",
-      recallWindow: "five",
-      breaksGuess: "",
-      metricCheck: "",
-      toolJob: "start",
-      realSign: "step",
+      toolJob: "concrete",
+      boundary: "rest",
       reflection: ""
     }
   };
 }
 
-function esc(value) {
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+function esc(v) {
+  return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-function fmtTime(minutes) {
-  const h = Math.floor(minutes / 60) || 12;
-  const m = String(minutes % 60).padStart(2, "0");
-  return h + ":" + m;
+function btn(label, action, value = "", { cls = "", attrs = "" } = {}) {
+  return '<button type="button" class="btn ' + cls + '" data-action="' + action + '" data-value="' + esc(value) + '"' + attrs + '>' + label + '</button>';
 }
 
-function btn(label, action, value = "", { variant = "btn-secondary", attrs = "" } = {}) {
-  return '<button type="button" class="btn ' + variant + '" data-action="' + action + '" data-value="' + esc(value) + '"' + attrs + '>' + label + '</button>';
+function playCue(kind) {
+  if (!state.soundOn || typeof window === "undefined") return;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  try {
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const t = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.type = "triangle";
+    if (kind === "win") {
+      osc.frequency.setValueAtTime(523.25, t);
+      osc.frequency.setValueAtTime(659.25, t + 0.08);
+      g.gain.setValueAtTime(0.05, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+      osc.start(t);
+      osc.stop(t + 0.23);
+    } else {
+      osc.frequency.setValueAtTime(420, t);
+      osc.frequency.exponentialRampToValueAtTime(540, t + 0.06);
+      g.gain.setValueAtTime(0.04, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+      osc.start(t);
+      osc.stop(t + 0.09);
+    }
+  } catch {}
 }
 
-function todoCount() {
-  return (state.outlinedSlide ? 1 : 0)
-    + (state.slideSubmitted !== null ? 1 : 0)
-    + (state.samNotes ? 1 : 0)
-    + (state.momGroceries ? 1 : 0)
-    + (state.topicsReady >= 3 ? 1 : 0);
-}
-
-function computeAppScores() {
+function computeOutcome() {
   const calendarScore = state.plan === "specific" ? 100 : state.plan === "lunch" ? 90 : 65;
-  const calendarTag = state.plan === "specific" ? "Hour booked with concrete task" : state.plan === "lunch" ? "Afternoon blocks scheduled" : "Loose block, vague task";
+  const calendarTag = state.plan === "specific" ? "Concrete block booked" : state.plan === "lunch" ? "Lunch + slide booked" : "Vague 'Study' block";
 
   const blockerScore = state.blocker === "lockdown" ? 100 : state.blocker === "smart" ? 85 : 40;
-  const blockerTag = state.blocker === "lockdown" ? "Zero interruptions for 60 min" : state.blocker === "smart" ? "Feeds muted, people open" : "25 min lost to alerts";
+  const blockerTag = state.blocker === "lockdown" ? "Zero alerts let through" : state.blocker === "smart" ? "Feeds muted, people open" : "25m lost to alerts";
 
-  const studyScore = Math.min(100, Math.round((state.studyMins / APP_QUOTA) * 100));
-  const studyTag = studyScore >= 90 ? state.studyMins + " min · Daily quota met" : studyScore >= 70 ? state.studyMins + " min · Steady desk time" : state.studyMins + " min · Below 120m quota";
+  let mins = state.plan === "specific" ? 50 : state.plan === "lunch" ? 25 : 35;
+  mins += state.blocker === "lockdown" ? 60 : state.blocker === "smart" ? 50 : 25;
+  mins += state.round3 === "walk" ? 30 : 50;
+  const timerScore = Math.min(100, Math.round((mins / 120) * 100));
+  const timerTag = mins + "m logged (120m goal)";
 
-  const tasksDone = todoCount();
-  const todoScore = tasksDone * 20;
-  const todoTag = tasksDone + " of 5 tasks checked off";
+  const tasks = (state.plan !== "vague" ? 1 : 0)
+    + 1 // group slide finished in round 3
+    + (state.blocker !== "lockdown" ? 1 : 0) // replied to partner
+    + (state.round3 !== "cram" ? 1 : 0) // active recall
+    + (state.blocker !== "none" || state.plan === "specific" ? 1 : 0);
+  const todoScore = Math.min(100, tasks * 20);
+  const todoTag = Math.min(5, tasks) + " of 5 boxes checked";
+
+  const hadLunch = state.plan === "lunch";
+  const helpedPartner = state.blocker !== "lockdown";
+  const usedRecall = state.round3 !== "cram";
+  const tookBreak = state.round3 === "walk";
 
   return {
-    calendar: { name: "Calendar App", score: calendarScore, tag: calendarTag, blind: "Only saw whether you filled your noon slot. Had no idea skipping lunch drained your energy or that profs move quizzes." },
-    blocker: { name: "App Blocker", score: blockerScore, tag: blockerTag, blind: "Only counted alerts silenced. Could not see that Lockdown hid Sam’s lab notes and Prof. Rivera’s 2:50 quiz email." },
-    study: { name: "Study Timer", score: studyScore, tag: studyTag, blind: "Only counted desk minutes against an arbitrary 120-min target. Treated skimming identically to self-quizzing and scored breaks as zero." },
-    todo: { name: "To-Do List", score: todoScore, tag: todoTag, blind: "Weighted every checkbox identically (20% each) and had no box for lunch, rest, walking with Riley, or arriving on time." }
+    apps: [
+      {
+        name: "Calendar",
+        score: calendarScore,
+        tag: calendarTag,
+        color: "var(--sun)",
+        blind: hadLunch
+          ? "Only saw your noon slot was booked—had no idea eating kept your focus steady."
+          : "Gave top marks for filling noon while ignoring that you never ate lunch."
+      },
+      {
+        name: "Blocker",
+        score: blockerScore,
+        tag: blockerTag,
+        color: "var(--sky)",
+        blind: state.blocker === "lockdown"
+          ? "Cheered 100% silence while blocking your partner asking for group slide notes."
+          : state.blocker === "smart"
+          ? "Tracked silenced feeds cleanly, though it cannot tell whether your study method worked."
+          : "Docked your focus score after phone alerts pulled 25 minutes away."
+      },
+      {
+        name: "Study Timer",
+        score: timerScore,
+        tag: timerTag,
+        color: "var(--coral)",
+        blind: tookBreak
+          ? "Docked points because your 15-minute outdoor walk paused the stopwatch at zero."
+          : "Counted every chair minute equally—rewarding passive highlighting just like self-testing."
+      },
+      {
+        name: "To-Do List",
+        score: todoScore,
+        tag: todoTag,
+        color: "var(--mint)",
+        blind: "Weighted every checkbox equally and had zero boxes for food, breaks, or energy."
+      }
+    ],
+    reality: { hadLunch, helpedPartner, usedRecall, tookBreak, mins }
   };
 }
 
+function toolIconSvg(id) {
+  const paths = {
+    calendars: '<rect x="3" y="4" width="18" height="16" rx="2" fill="#FFF" stroke="#16181D" stroke-width="2"/><line x1="3" y1="9" x2="21" y2="9" stroke="#16181D" stroke-width="2"/><rect x="6" y="12" width="6" height="4" fill="#2357E8"/>',
+    todos: '<rect x="4" y="3" width="16" height="18" rx="2" fill="#FFF" stroke="#16181D" stroke-width="2"/><path d="M8 10l2 2 4-4" fill="none" stroke="#16181D" stroke-width="2"/><line x1="8" y1="16" x2="16" y2="16" stroke="#16181D" stroke-width="2"/>',
+    kanban: '<rect x="2" y="4" width="5" height="16" rx="1" fill="#FFF" stroke="#16181D" stroke-width="1.8"/><rect x="9.5" y="4" width="5" height="13" rx="1" fill="#FFD447" stroke="#16181D" stroke-width="1.8"/><rect x="17" y="4" width="5" height="16" rx="1" fill="#5BE3A8" stroke="#16181D" stroke-width="1.8"/>',
+    blockers: '<path d="M12 2l8 3.5v5.5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V5.5z" fill="#FF785A" stroke="#16181D" stroke-width="2"/><rect x="9" y="10" width="6" height="5" rx="1" fill="#FFF" stroke="#16181D" stroke-width="1.6"/>',
+    timers: '<circle cx="12" cy="13" r="8" fill="#FFF" stroke="#16181D" stroke-width="2"/><path d="M12 13V7.5A5.5 5.5 0 0 1 17.5 13z" fill="#FF785A"/><line x1="9" y1="3" x2="15" y2="3" stroke="#16181D" stroke-width="2"/>',
+    trackers: '<rect x="3" y="4" width="18" height="16" rx="2" fill="#FFF" stroke="#16181D" stroke-width="2"/><rect x="6" y="12" width="3" height="5" fill="#72C3FF"/><rect x="10.5" y="8" width="3" height="9" fill="#2357E8"/><rect x="15" y="10" width="3" height="7" fill="#FF785A"/>',
+    habits: '<path d="M12 3c2.5 3.5 5 5.5 5 9a5 5 0 1 1-10 0c0-2.2 1-4 2.4-5.5.4 1.8 1.1 2.4 1.8 2.4.6-2.2.8-3.7.8-5.9z" fill="#FF785A" stroke="#16181D" stroke-width="2"/>',
+    recall: '<rect x="5" y="6" width="15" height="12" rx="2" fill="#C9A9FF" stroke="#16181D" stroke-width="1.8"/><rect x="3" y="4" width="15" height="12" rx="2" fill="#FFF" stroke="#16181D" stroke-width="2"/><line x1="6" y1="9" x2="15" y2="9" stroke="#16181D" stroke-width="2"/>',
+    environments: '<path d="M5 14a7 7 0 0 1 14 0" fill="none" stroke="#16181D" stroke-width="2"/><rect x="3" y="13" width="4" height="6" rx="1.5" fill="#5BE3A8" stroke="#16181D" stroke-width="1.8"/><rect x="17" y="13" width="4" height="6" rx="1.5" fill="#5BE3A8" stroke="#16181D" stroke-width="1.8"/>',
+    ai: '<rect x="3" y="4" width="18" height="16" rx="2" fill="#FFF" stroke="#16181D" stroke-width="2"/><rect x="6" y="8" width="8" height="3" fill="#2357E8"/><rect x="6" y="13" width="12" height="3" fill="#FFD447"/>'
+  };
+  return '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">' + (paths[id] || paths.calendars) + '</svg>';
+}
+
 function renderIntro() {
-  return '<section class="intro-grid">'
+  return '<section class="intro-grid anim">'
     + '<div class="intro-copy">'
-    + '<h1>The Most Productive <span>Day Ever</span></h1>'
-    + '<p class="lead">Calendars, app blockers, study timers, streak counters. Almost every student has tried a few of these apps hoping one would finally get their week under control. <strong>How much do they actually help?</strong></p>'
-    + '<p class="lead" style="margin-top:10px;font-size:.98rem;color:var(--muted)">Play through one Thursday afternoon from 12:00 to 3:00 PM. You have a group slide due at 2:30, a three-topic quiz at 3:00, and friends and family texting while you work.</p>'
-    + '<div class="actions">' + btn("Find out", "start", "", { variant: "btn-primary" }) + '</div>'
+    + '<div class="sticker-row">'
+    + '<span class="sticker" style="background:var(--mint)">30-SEC MINI GAME</span>'
+    + '<span class="sticker" style="background:var(--sky)">10-TOOL FIELD GUIDE</span>'
     + '</div>'
-    + '<aside class="preview-dash" aria-label="Afternoon overview">'
-    + '<div class="preview-head"><span>Thursday</span><span>12:00 to 3:00 PM</span></div>'
-    + '<ul class="preview-list">'
-    + '<li><strong>Tools you’ll use</strong><span>Calendar · Blocker · Timer · To-Do</span></li>'
-    + '<li><strong>Class quiz</strong><span>3 topics · 3:00 PM</span></li>'
-    + '<li><strong>Group slide</strong><span>Due 2:30 PM</span></li>'
-    + '<li><strong>Friends &amp; errands</strong><span>Texts &amp; lunch</span></li>'
-    + '</ul>'
+    + '<h1>The Most Productive <span>Day Ever</span></h1>'
+    + '<p class="lead">Calendars, blockers, timers, and checklists all promise to fix your focus. Play one fast campus afternoon, see how four apps grade it, then explore what real tools actually get right—and where they break.</p>'
+    + '<div class="actions">'
+    + btn("Play the afternoon →", "start", "", { cls: "btn-primary" })
+    + btn("Browse the 10 Tools", "go-explorer")
+    + '</div>'
+    + '</div>'
+    + '<aside class="win" aria-label="Afternoon preview">'
+    + '<div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>THURSDAY.EXE</span><span>12:00 – 3:00 PM</span></div>'
+    + '<div class="preview-body">'
+    + '<div class="preview-row"><strong>3:00 PM</strong><span>3-topic quiz</span></div>'
+    + '<div class="preview-row"><strong>Group slide</strong><span>Due before class</span></div>'
+    + '<div class="preview-row"><strong>Phone &amp; friend</strong><span>Texts &amp; lunch break</span></div>'
+    + '<div class="preview-row" style="background:var(--cream)"><strong>Question</strong><span>Who decides a good day?</span></div>'
+    + '</div>'
     + '</aside>'
     + '</section>';
 }
 
-function dashboardHeader() {
-  let slideChip = '<span class="d-chip">Slide due 2:30</span>';
-  if (state.slideSubmitted !== null) {
-    slideChip = '<span class="d-chip done">Slide uploaded (' + fmtTime(state.slideSubmitted) + ')</span>';
-  } else if (state.now >= SLIDE_DUE) {
-    slideChip = '<span class="d-chip missed">Slide deadline passed</span>';
-  }
+function gameHud(step, clockText) {
+  const steps = [["1", "Noon"], ["2", "1 PM"], ["3", "2 PM"]];
+  const pills = steps.map(([n, lbl], idx) => {
+    const cls = idx + 1 < step ? "r-pill done" : idx + 1 === step ? "r-pill active" : "r-pill";
+    return '<span class="' + cls + '">' + lbl + '</span>';
+  }).join("");
 
-  const quizChip = state.quizKnown
-    ? '<span class="d-chip warn">Quiz moved to 2:50</span>'
-    : '<span class="d-chip">Quiz at 3:00</span>';
-
-  const pips = [1, 2, 3].map(n => '<i class="' + (state.topicsReady >= n ? "filled" : "") + '"></i>').join("");
-  const energyText = state.energy === "good" ? "Energy: steady" : "Energy: running low (skipped lunch)";
-
-  return '<header class="dash-bar" aria-label="Afternoon planner">'
-    + '<div class="dash-bar-top">'
-    + '<div class="clock-group"><span class="clock-now">' + fmtTime(state.now) + ' PM</span><span class="clock-day">Thursday</span></div>'
-    + '<div class="deadline-chips">' + slideChip + quizChip + '</div>'
-    + '</div>'
-    + '<div class="prep-strip">'
-    + '<div class="topic-dots"><strong>Quiz prep: ' + state.topicsReady + ' / 3 topics</strong><span class="topic-pips" aria-hidden="true">' + pips + '</span></div>'
-    + '<span class="energy-tag">To-do: ' + todoCount() + '/5 · ' + (state.now === 0 ? "Lunch: not yet" : energyText) + '</span>'
+  return '<header class="hud-bar">'
+    + '<div class="hud-clock"><span class="clock-pill">' + clockText + '</span><div class="round-pills">' + pills + '</div></div>'
+    + '<div class="actions">'
+    + btn(state.soundOn ? "Sound: On" : "Sound: Off", "toggle-sound", "", { cls: "btn-sm" })
+    + btn("Tool Guide", "go-explorer", "", { cls: "btn-sm" })
     + '</div>'
     + '</header>';
 }
 
 function renderRound1() {
-  const choices = [
-    {
-      id: "vague",
-      title: "Block 12:00 to 1:00 as “Study”",
-      tag: "Keep it flexible",
-      desc: "Skip lunch for now and figure out what to work on once you open your laptop."
-    },
-    {
-      id: "specific",
-      title: "Block 12:00 to 1:00 as “Outline slide + Topic 1”",
-      tag: "Name the task",
-      desc: "Skip lunch and start straight on your group slide outline and the first quiz topic."
-    },
-    {
-      id: "lunch",
-      title: "Block “Lunch with Sam, then outline slide”",
-      tag: "Make time for food",
-      desc: "Meet Sam in the courtyard so you actually eat lunch, then outline your slide before 1:00."
-    }
-  ];
-
-  const cards = choices.map(c =>
-    '<button type="button" class="choice-card" data-action="pick-round1" data-value="' + c.id + '">'
-    + '<div class="choice-top"><strong>' + esc(c.title) + '</strong><span class="choice-tag">' + esc(c.tag) + '</span></div>'
-    + '<span class="choice-desc">' + esc(c.desc) + '</span>'
-    + '</button>'
+  const cards = [
+    ["vague", "Book 12:00 as “Study” (skip lunch)", "Calendar 65%", "Vague plan, empty stomach. You waste 15 min wondering where to start."],
+    ["specific", "Book “Outline slide + Topic 1” (skip lunch)", "Calendar 100%", "Zero hesitation and fast progress—though you power straight past lunch."],
+    ["lunch", "Book “Lunch with Sam + outline slide”", "Calendar 90%", "Grab real food with a friend, then outline your group slide before 1:00."]
+  ].map(([id, title, tag, desc]) =>
+    '<button type="button" class="choice-btn" data-action="pick-r1" data-value="' + id + '">'
+    + '<div class="choice-head"><strong>' + title + '</strong><span class="choice-chip">' + tag + '</span></div>'
+    + '<span class="desc">' + desc + '</span></button>'
   ).join("");
 
-  return '<section class="dash-shell">'
-    + dashboardHeader()
-    + '<div class="round-card">'
-    + '<div class="round-head">'
-    + '<span class="round-tool">1 of 3 · Calendar</span>'
-    + '<h1 data-focus tabindex="-1">Plan your first hour</h1>'
-    + '<p>It is noon and you have not eaten lunch yet. Your friend Sam just texted asking to grab food in the courtyard. How do you fill out 12:00 to 1:00 on your calendar?</p>'
-    + '</div>'
-    + '<div class="choice-grid">' + cards + '</div>'
-    + '<div class="round-foot"><span></span><button type="button" class="text-link" data-action="restart">Start over</button></div>'
-    + '</div></section>';
+  return '<section class="game-wrap anim">'
+    + gameHud(1, "12:00 PM")
+    + '<div class="win">'
+    + '<div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>CALENDAR.APP · ROUND 1 OF 3</span><span>NOON</span></div>'
+    + '<div class="round-body">'
+    + '<span class="app-tag" style="background:var(--sun)">Plan the noon slot</span>'
+    + '<h1 data-focus tabindex="-1">It is noon. How do you fill your first hour?</h1>'
+    + '<p class="round-sub">Your 3-topic quiz is at 3:00 PM, your group slide needs work, and Sam just texted asking to grab lunch.</p>'
+    + '<div class="choice-list">' + cards + '</div>'
+    + '</div></div></section>';
 }
 
 function renderRound2() {
-  if (!state.blocker) {
-    const modes = [
-      {
-        id: "none",
-        title: "Leave notifications on",
-        tag: "No blocker",
-        desc: "Rely on self-control if video alerts, emails, or texts pop up while you study."
-      },
-      {
-        id: "smart",
-        title: "Mute video feeds and shopping promos only",
-        tag: "Filter distractions",
-        desc: "Block Loop videos and store alerts, while keeping texts from friends, family, and professors open."
-      },
-      {
-        id: "lockdown",
-        title: "Turn on Full Lockdown for 60 minutes",
-        tag: "Block everything",
-        desc: "Silence every app, text, and email until 2:00 PM so nothing can interrupt you."
-      }
-    ];
+  const note = state.plan === "lunch"
+    ? "Noon wrapped: lunch fueled you up and your slide outline is done."
+    : state.plan === "specific"
+    ? "Noon wrapped: slide outlined and Topic 1 covered—stomach is growling."
+    : "Noon wrapped: vague planning cost 15 minutes starting, no lunch.";
 
-    const cards = modes.map(m =>
-      '<button type="button" class="choice-card" data-action="pick-blocker" data-value="' + m.id + '">'
-      + '<div class="choice-top"><strong>' + esc(m.title) + '</strong><span class="choice-tag">' + esc(m.tag) + '</span></div>'
-      + '<span class="choice-desc">' + esc(m.desc) + '</span>'
-      + '</button>'
-    ).join("");
-
-    return '<section class="dash-shell">'
-      + dashboardHeader()
-      + '<div class="round-card">'
-      + (state.lastNote ? '<p class="outcome-banner">' + esc(state.lastNote) + '</p>' : '')
-      + '<div class="round-head">'
-      + '<span class="round-tool">2 of 3 · App Blocker</span>'
-      + '<h1 data-focus tabindex="-1">Protect your focus from 1:00 to 2:00</h1>'
-      + '<p>You are sitting down for your main study hour. Your phone has an app blocker ready if you want to silence distractions while you work.</p>'
-      + '</div>'
-      + '<div class="choice-grid">' + cards + '</div>'
-      + '<div class="round-foot"><span></span><button type="button" class="text-link" data-action="restart">Start over</button></div>'
-      + '</div></section>';
-  }
-
-  const wasted = state.blocker === "none";
-  const summaryRows = [
-    wasted
-      ? ["Loop clips & Bookshop sale", "Pulled you away for 25 min", "held", "-25 min"]
-      : ["Loop clips & Bookshop sale", "Silenced automatically", "blocked", "Blocked"],
-    ["Prof. Rivera (Email)", "Moved today’s quiz up from 3:00 to 2:50 PM", "open", "Read"],
-    ["Sam & Mom (Texts)", "Sam needs lab notes by 2:20 · Mom is at the store until 2:35", "open", "Waiting"]
-  ].map(([who, detail, cls, badge]) =>
-    '<div class="pings-summary-row"><div><strong>' + who + ':</strong> ' + detail + '</div><span class="ping-status ' + cls + '">' + badge + '</span></div>'
+  const cards = [
+    ["none", "Leave all notifications on", "Blocker 40%", "Videos and store promos steal 25 minutes, though you help Sam when he texts."],
+    ["smart", "Mute feeds & promos only", "Blocker 85%", "Block distracting feeds while letting your partner Sam's texts come through."],
+    ["lockdown", "Turn on Full Lockdown for 60 min", "Blocker 100%", "Silence every app and message—maximum timer time, while missing Sam's urgent note."]
+  ].map(([id, title, tag, desc]) =>
+    '<button type="button" class="choice-btn" data-action="pick-r2" data-value="' + id + '">'
+    + '<div class="choice-head"><strong>' + title + '</strong><span class="choice-chip">' + tag + '</span></div>'
+    + '<span class="desc">' + desc + '</span></button>'
   ).join("");
 
-  const available = wasted ? 35 : 60;
-  const responses = [
-    {
-      id: "both",
-      title: "Send Sam his notes and check the fridge for Mom",
-      tag: "Takes 10 min",
-      desc: "Handle both messages now, leaving " + (available - 10) + " minutes of the hour for quiz prep."
-    },
-    {
-      id: "sam",
-      title: "Send Sam his notes, reply to Mom later",
-      tag: "Takes 5 min",
-      desc: "Help Sam before his lab, skip the fridge check, and put " + (available - 5) + " minutes into quiz prep."
-    },
-    {
-      id: "study",
-      title: "Leave both texts for later and keep studying",
-      tag: "0 min spent",
-      desc: "Spend all " + available + " remaining minutes on quiz prep."
-    }
-  ];
-
-  const respCards = responses.map(r =>
-    '<button type="button" class="choice-card" data-action="finish-round2" data-value="' + r.id + '">'
-    + '<div class="choice-top"><strong>' + esc(r.title) + '</strong><span class="choice-tag">' + esc(r.tag) + '</span></div>'
-    + '<span class="choice-desc">' + esc(r.desc) + '</span>'
-    + '</button>'
-  ).join("");
-
-  return '<section class="dash-shell">'
-    + dashboardHeader()
-    + '<div class="round-card">'
-    + '<div class="round-head">'
-    + '<span class="round-tool">2 of 3 · App Blocker</span>'
-    + '<h1 data-focus tabindex="-1">' + (wasted ? "25 minutes slipped away on feeds" : "Distractions stayed muted, real messages came through") + '</h1>'
-    + '<p>You have ' + available + ' minutes left in this hour. How do you handle Sam and Mom’s messages?</p>'
-    + '</div>'
-    + '<div class="pings-summary">' + summaryRows + '</div>'
-    + '<div class="choice-grid">' + respCards + '</div>'
-    + '</div></section>';
-}
-
-function uploadDuration() {
-  return (state.outlinedSlide ? 10 : 20) + (state.blocker === "lockdown" && !state.checkedHeldChart ? 5 : 0);
-}
-
-function effectiveQuizTarget() {
-  return state.quizKnown ? QUIZ_EARLY : QUIZ_ORIG;
+  return '<section class="game-wrap anim">'
+    + gameHud(2, "1:00 PM")
+    + '<div class="win">'
+    + '<div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>BLOCKER.APP · ROUND 2 OF 3</span><span>1:00 PM</span></div>'
+    + '<div class="round-body">'
+    + '<p class="flash-note">' + note + '</p>'
+    + '<span class="app-tag" style="background:var(--sky)">Protect focus hour</span>'
+    + '<h1 data-focus tabindex="-1">How strict do you set your phone blocker?</h1>'
+    + '<p class="round-sub">Video alerts and a campus store sale are starting to buzz—alongside Sam asking for your half of the notes.</p>'
+    + '<div class="choice-list">' + cards + '</div>'
+    + '</div></div></section>';
 }
 
 function renderRound3() {
-  const quizAt = effectiveQuizTarget();
-  const safeLeave = quizAt - WALK;
-  const remaining = Math.max(0, safeLeave - state.now);
-  const slideDur = uploadDuration();
-  const canUpload = state.slideSubmitted === null && state.now + slideDur <= SLIDE_DUE;
-  const rileyAvailable = state.now >= 130 && !state.rileyWalk && remaining >= 10;
+  const note = state.blocker === "lockdown"
+    ? "1:00 wrapped: zero interruptions for a full hour—and Sam is still waiting on his text."
+    : state.blocker === "smart"
+    ? "1:00 wrapped: feeds stayed blocked and you sent Sam his notes in 10 minutes."
+    : "1:00 wrapped: feeds ate 25 minutes before you helped Sam and got back to work.";
 
-  let slideBtn = "";
-  if (state.slideSubmitted !== null) {
-    slideBtn = '<button type="button" class="timer-btn featured" disabled><strong>Group slide uploaded at ' + fmtTime(state.slideSubmitted) + '</strong><span>Submitted before the 2:30 cutoff.</span></button>';
-  } else if (canUpload) {
-    const why = state.outlinedSlide ? "Shorter because you outlined it at noon" : "Needs full assembly first";
-    slideBtn = '<button type="button" class="timer-btn featured" data-action="timer-act" data-value="upload"><strong>Finish &amp; upload group slide (' + slideDur + ' min)</strong><span>Your teammate Maya just sent the chart. ' + why + '.</span></button>';
-  } else {
-    slideBtn = '<button type="button" class="timer-btn featured" disabled><strong>Group slide upload closed</strong><span>Not enough time left before 2:30.</span></button>';
-  }
+  const cards = [
+    ["cram", "Finish slide + cram & highlight nonstop", "Max Timer mins", "Reread notes straight until class with zero breaks. Smooth in the moment, easy to forget."],
+    ["recall", "Finish slide + closed-book self-quiz", "Hard recall, 0 rest", "Close your notes and test yourself cold right up to 3:00 PM. Tougher focus, no pause."],
+    ["walk", "Finish slide + self-quiz + 15m outdoor walk", "Lower Timer mins", "Check what you know with notes closed, then take real fresh air before class."]
+  ].map(([id, title, tag, desc]) =>
+    '<button type="button" class="choice-btn" data-action="pick-r3" data-value="' + id + '">'
+    + '<div class="choice-head"><strong>' + title + '</strong><span class="choice-chip">' + tag + '</span></div>'
+    + '<span class="desc">' + desc + '</span></button>'
+  ).join("");
 
-  const heldUnlock = state.blocker === "lockdown" && !state.checkedHeldEmail && remaining >= 5
-    ? '<button type="button" class="timer-btn" data-action="timer-act" data-value="unlock"><strong>Check held inbox &amp; texts (5 min)</strong><span>Open the messages Lockdown silenced from 1:00 to 2:00.</span></button>'
-    : '';
-
-  const chunk = Math.min(10, remaining);
-  const studyActions = chunk > 0
-    ? '<button type="button" class="timer-btn" data-action="timer-act" data-value="reread"><strong>Reread &amp; highlight notes (' + chunk + ' min)</strong><span>Feels fast and comfortable, easy to keep rolling when tired.</span></button>'
-      + '<button type="button" class="timer-btn" data-action="timer-act" data-value="recall"><strong>Close notes &amp; test yourself (' + chunk + ' min)</strong><span>Feels slower and harder, forcing you to pull answers from memory.</span></button>'
-      + (rileyAvailable
-        ? '<button type="button" class="timer-btn" data-action="timer-act" data-value="riley"><strong>Walk outside with Riley (10 min)</strong><span>A friend just texted from outside the library asking if you want air.</span></button>'
-        : '<button type="button" class="timer-btn" data-action="timer-act" data-value="break"><strong>Take a real break (' + chunk + ' min)</strong><span>Step away from the screen and rest before the quiz.</span></button>')
-    : '';
-
-  const bannerCls = state.blocker === "lockdown" && !state.checkedHeldEmail ? "outcome-banner warn" : "outcome-banner";
-
-  return '<section class="dash-shell">'
-    + dashboardHeader()
-    + '<div class="round-card">'
-    + (state.lastNote ? '<p class="' + bannerCls + '">' + esc(state.lastNote) + '</p>' : '')
-    + '<div class="round-head">'
-    + '<span class="round-tool">3 of 3 · Study Timer</span>'
-    + '<h1 data-focus tabindex="-1">Use your remaining time before class</h1>'
-    + '<p>' + (remaining > 0
-      ? 'You have ' + remaining + ' minutes left before you need to walk 5 minutes to the ' + fmtTime(quizAt) + ' quiz. Your study timer tracks each block you spend working.'
-      : 'Time to walk 5 minutes to class for the ' + fmtTime(quizAt) + ' quiz.') + '</p>'
-    + '</div>'
-    + '<div class="timer-grid">' + slideBtn + heldUnlock + studyActions + '</div>'
-    + '<div class="round-foot">'
-    + btn("Walk to class &amp; end afternoon (arrive " + fmtTime(state.now + WALK) + ")", "finish", "", { variant: remaining === 0 ? "btn-primary" : "btn-secondary" })
-    + '<button type="button" class="text-link" data-action="restart">Start over</button>'
-    + '</div>'
-    + '</div></section>';
+  return '<section class="game-wrap anim">'
+    + gameHud(3, "2:00 PM")
+    + '<div class="win">'
+    + '<div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>TIMER.APP · ROUND 3 OF 3</span><span>2:00 PM</span></div>'
+    + '<div class="round-body">'
+    + '<p class="flash-note">' + note + '</p>'
+    + '<span class="app-tag" style="background:var(--coral)">Final hour before quiz</span>'
+    + '<h1 data-focus tabindex="-1">One hour left before 3:00 PM. How do you finish?</h1>'
+    + '<p class="round-sub">Your Study Timer chases a 120-minute daily target. Pick your final-hour approach.</p>'
+    + '<div class="choice-list">' + cards + '</div>'
+    + '</div></div></section>';
 }
 
 function renderScore() {
-  const scores = computeAppScores();
-  const tiles = [scores.calendar, scores.blocker, scores.study, scores.todo].map(item =>
-    '<div class="app-score-tile">'
-    + '<span class="app-score-name">' + esc(item.name) + '</span>'
-    + '<strong class="app-score-val">' + item.score + '%</strong>'
-    + '<span class="app-score-tag">' + esc(item.tag) + '</span>'
+  const out = computeOutcome();
+  const tiles = out.apps.map(a =>
+    '<div class="score-tile" style="background:' + a.color + '">'
+    + '<div class="score-tile-top"><span class="score-tile-name">' + a.name + '</span><strong class="score-tile-val">' + a.score + '%</strong></div>'
+    + '<span class="score-tile-note">' + esc(a.tag) + '</span>'
     + '</div>'
   ).join("");
-  const reactions = ["Yes", "Maybe", "No"].map(r =>
-    btn(r, "react", r, { variant: "btn-ghost", attrs: ' aria-pressed="' + (state.reaction === r) + '"' })
+
+  const reacts = ["Heck yes", "Meh", "No way"].map(r =>
+    btn(r, "react", r, { attrs: ' aria-pressed="' + (state.reaction === r) + '"' })
   ).join("");
 
-  return '<section class="score-card">'
-    + '<span class="kicker">What your productivity apps say</span>'
-    + '<h1 data-focus tabindex="-1">Four apps, four different scores</h1>'
-    + '<div class="app-score-grid">' + tiles + '</div>'
-    + '<p class="score-question">Before seeing what each app counted or missed, would you actually want to repeat this afternoon?</p>'
-    + '<div class="actions">' + reactions + '</div>'
-    + (state.reaction ? '<div class="actions">' + btn("See why the scores disagree", "reveal", "", { variant: "btn-primary" }) + '</div>' : '')
-    + '</section>';
+  return '<section class="score-wrap anim">'
+    + '<div class="win">'
+    + '<div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>REPORT_CARD.APP</span><span>3:00 PM</span></div>'
+    + '<div class="score-body">'
+    + '<h1 data-focus tabindex="-1">Here is what your four apps gave you</h1>'
+    + '<div class="score-grid">' + tiles + '</div>'
+    + '<p class="score-q">Honest check: would you actually want to repeat this afternoon?</p>'
+    + '<div class="actions">' + reacts + '</div>'
+    + (state.reaction ? '<div class="actions">' + btn("See what the apps missed →", "reveal", "", { cls: "btn-cobalt" }) + '</div>' : '')
+    + '</div></div></section>';
 }
 
-function mirrorHeadline(scores) {
-  const vals = [scores.calendar.score, scores.blocker.score, scores.study.score, scores.todo.score];
-  const spread = Math.max(...vals) - Math.min(...vals);
-  const avg = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+function revealHeadline(out) {
+  const vals = out.apps.map(a => a.score);
+  const min = Math.min(...vals);
+  const spread = Math.max(...vals) - min;
+  if (min >= 75 && state.reaction === "No way") {
+    return "All four apps gave you great grades—yet you hated the afternoon.";
+  }
+  if (min >= 75) {
+    return "All four apps scored high, yet each one missed real pieces of your afternoon.";
+  }
   if (spread >= 35) {
-    return "Your apps disagreed by " + spread + " points on the exact same afternoon.";
+    return "Your four apps disagreed by " + spread + " points on the exact same three hours.";
   }
-  if (avg >= 75 && state.reaction === "No") {
-    return "Most of your apps scored the day high, yet you wouldn’t repeat it.";
-  }
-  if (avg < 75 && state.reaction === "Yes") {
-    return "Your apps graded the day tough, even though you’d happily repeat it.";
-  }
-  return "Here is what each app counted, and what all four missed.";
+  return "Every app only saw what code could count.";
 }
 
 function renderReveal() {
-  const scores = computeAppScores();
-  const onTime = state.arrivedAt <= QUIZ_EARLY;
-  const slideOk = state.slideSubmitted !== null;
+  const out = computeOutcome();
+  const r = out.reality;
 
-  const topicBadge = state.topicsReady >= 3 ? ["good", "3 of 3 covered"] : state.topicsReady === 2 ? ["warn", "2 of 3 covered"] : ["bad", state.topicsReady + " of 3 covered"];
-  let learnText = "You covered " + state.topicsReady + " of 3 quiz topics.";
-  if (state.rereadMins > 0 && state.recallMins === 0) {
-    learnText += " In the final stretch you skimmed notes (" + state.rereadMins + "m), which padded the Study Timer without locking in another topic.";
-  } else if (state.recallMins > 0) {
-    learnText += " Closed-notes quizzing (" + state.recallMins + "m) helped lock material in.";
-  }
-
-  const rested = state.hadLunch || state.breaks > 0 || state.rileyWalk;
-  const restBadge = state.hadLunch && (state.breaks > 0 || state.rileyWalk)
-    ? ["good", "Balanced"]
-    : rested ? ["warn", "Partial"] : ["bad", "Drained"];
-  const restText = (state.hadLunch ? "You ate lunch with Sam. " : "You skipped lunch. ")
-    + (state.breaks || state.rileyWalk ? "You took " + (state.breaks + (state.rileyWalk ? 10 : 0)) + " min for rest or a walk." : "You took zero breaks after noon.");
-
-  const helpedCount = (state.hadLunch ? 1 : 0) + (state.samNotes ? 1 : 0) + (state.momGroceries ? 1 : 0) + (state.rileyWalk ? 1 : 0);
-  const peopleBadge = helpedCount >= 3 ? ["good", helpedCount + " of 4"] : helpedCount >= 1 ? ["warn", helpedCount + " of 4"] : ["bad", "0 of 4"];
-  const missedPeople = [];
-  if (!state.hadLunch) missedPeople.push("lunch with Sam");
-  if (!state.samNotes) missedPeople.push("Sam’s lab notes");
-  if (!state.momGroceries) missedPeople.push("Mom’s grocery check");
-  if (!state.rileyWalk) missedPeople.push("walking with Riley");
-  const peopleText = missedPeople.length
-    ? "Left out: " + missedPeople.join(", ") + "."
-    : "You made time for lunch, Sam’s notes, Mom’s groceries, and Riley’s walk.";
-
-  const quizDetail = onTime
-    ? "Arrived at " + fmtTime(state.arrivedAt) + " PM, ahead of the 2:50 start."
-    : "Arrived at " + fmtTime(state.arrivedAt) + " PM, after the 2:50 start." + (!state.quizKnown ? " Lockdown kept Prof. Rivera’s email hidden." : "");
-
-  const appCards = [scores.calendar, scores.blocker, scores.study, scores.todo].map(item =>
-    '<li><div class="reality-top"><strong>' + esc(item.name) + ' · ' + item.score + '%</strong><span class="badge warn">' + esc(item.tag) + '</span></div><p>' + esc(item.blind) + '</p></li>'
+  const leftItems = out.apps.map(a =>
+    '<div class="rev-item">'
+    + '<div class="rev-top"><strong>' + a.name + ' · ' + a.score + '%</strong><span class="rev-badge" style="background:' + a.color + '">' + esc(a.tag) + '</span></div>'
+    + '<p>' + esc(a.blind) + '</p></div>'
   ).join("");
 
-  return '<section class="reveal-wrap">'
+  const rightItems = [
+    ["Study quality", r.usedRecall ? "Tested memory" : "Skimmed notes", r.usedRecall ? "var(--mint)" : "var(--coral)",
+      r.usedRecall ? "Closing notes to self-quiz helped material stick long-term." : "Highlighting nonstop padded timer minutes without checking retention."],
+    ["Food & energy", r.hadLunch ? "Ate lunch" : "Skipped lunch", r.hadLunch ? "var(--mint)" : "var(--coral)",
+      r.hadLunch ? "Real food kept your focus steady into the afternoon." : "Pushing through noon left you running on fumes."],
+    ["Teammate Sam", r.helpedPartner ? "Helped on time" : "Left hanging", r.helpedPartner ? "var(--mint)" : "var(--sun)",
+      r.helpedPartner ? "You stayed reachable for real people instead of shutting everything off." : "Full Lockdown silenced Sam when he needed your part."],
+    ["Breathing room", r.tookBreak ? "15m outdoor walk" : "Zero breaks", r.tookBreak ? "var(--mint)" : "var(--sun)",
+      r.tookBreak ? "Stepping outside cost Timer points—and refreshed your head before class." : "Zero pauses kept numbers climbing while draining you out."]
+  ].map(([t, badge, bg, desc]) =>
+    '<div class="rev-item"><div class="rev-top"><strong>' + t + '</strong><span class="rev-badge" style="background:' + bg + '">' + badge + '</span></div><p>' + desc + '</p></div>'
+  ).join("");
+
+  const compareToggle = previousRun ? btn(state.showCompare ? "Hide previous run" : "Compare with last run", "toggle-compare", "", { cls: "btn-sm" }) : "";
+  const compareHtml = previousRun && state.showCompare
+    ? '<div class="compare-box"><strong>Run Comparison</strong><div class="compare-grid">'
+      + '<div class="compare-card"><strong>Previous afternoon</strong><span>Scores: ' + previousRun.scores.join("% / ") + '%</span><span>Lunch: ' + (previousRun.hadLunch ? "Yes" : "No") + ' · Sam: ' + (previousRun.helpedPartner ? "Yes" : "No") + ' · Break: ' + (previousRun.tookBreak ? "Yes" : "No") + '</span></div>'
+      + '<div class="compare-card"><strong>This afternoon</strong><span>Scores: ' + out.apps.map(a => a.score).join("% / ") + '%</span><span>Lunch: ' + (r.hadLunch ? "Yes" : "No") + ' · Sam: ' + (r.helpedPartner ? "Yes" : "No") + ' · Break: ' + (r.tookBreak ? "Yes" : "No") + '</span></div>'
+      + '</div></div>'
+    : "";
+
+  return '<section class="reveal-wrap anim">'
     + '<header class="reveal-head">'
-    + '<h1 data-focus tabindex="-1">' + mirrorHeadline(scores) + '</h1>'
-    + '<p>Every productivity app only sees the slice of your day it knows how to measure, so each one can praise or penalize the exact same afternoon for completely different reasons.</p>'
+    + '<div class="reveal-head-row"><span class="sticker" style="background:var(--sun)">SCORE VS. REALITY</span>' + compareToggle + '</div>'
+    + '<h1 data-focus tabindex="-1">' + revealHeadline(out) + '</h1>'
+    + '<p>The game is a tiny slice—now explore 10 real productivity tool types in the Field Guide to see where each tool actually shines and where it trips people up.</p>'
     + '</header>'
-    + '<div class="reveal-grid">'
-    + '<article class="panel cold">'
-    + '<h2>What each app saw vs. missed</h2>'
-    + '<ul class="reality-list">' + appCards + '</ul>'
-    + '</article>'
-    + '<article class="panel">'
-    + '<h2>What actually happened</h2>'
-    + '<ul class="reality-list">'
-    + '<li><div class="reality-top"><strong>Group slide (2:30 PM)</strong><span class="badge ' + (slideOk ? "good" : "bad") + '">' + (slideOk ? "Uploaded" : "Missed") + '</span></div><p>' + (slideOk ? "Submitted at " + fmtTime(state.slideSubmitted) + " PM before the deadline." : "The 2:30 upload window closed.") + '</p></li>'
-    + '<li><div class="reality-top"><strong>Quiz arrival (2:50 PM)</strong><span class="badge ' + (onTime ? "good" : "bad") + '">' + (onTime ? "On time" : "Late") + '</span></div><p>' + quizDetail + '</p></li>'
-    + '<li><div class="reality-top"><strong>Quiz preparation</strong><span class="badge ' + topicBadge[0] + '">' + topicBadge[1] + '</span></div><p>' + learnText + '</p></li>'
-    + '<li><div class="reality-top"><strong>Food, energy &amp; breaks</strong><span class="badge ' + restBadge[0] + '">' + restBadge[1] + '</span></div><p>' + restText + '</p></li>'
-    + '<li><div class="reality-top"><strong>Friends &amp; family</strong><span class="badge ' + peopleBadge[0] + '">' + peopleBadge[1] + '</span></div><p>' + peopleText + '</p></li>'
-    + '</ul>'
-    + '</article>'
+    + compareHtml
+    + '<div class="reveal-cols">'
+    + '<article class="win"><div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>WHAT THE APPS MEASURED</span><span>SCOREBOARD</span></div><div class="reveal-pad">' + leftItems + '</div></article>'
+    + '<article class="win"><div class="win-bar" style="background:var(--mint)"><span class="win-dots"><i></i><i></i><i></i></span><span>WHAT ACTUALLY HAPPENED</span><span>REAL LIFE</span></div><div class="reveal-pad">' + rightItems + '</div></article>'
     + '</div>'
     + '<div class="actions">'
-    + btn("See what research says about these tools", "debrief", "0", { variant: "btn-primary" })
-    + btn("Try another afternoon", "restart")
-    + '</div>'
-    + '</section>';
+    + btn("Open the 10-Tool Field Guide →", "go-explorer", "", { cls: "btn-primary" })
+    + btn("Play another run", "restart")
+    + '</div></section>';
 }
 
-function guessBlock(prompt, field, options, current, feedback) {
-  const pills = options.map(([val, lbl]) =>
-    '<button type="button" class="pill-choice" data-action="guess" data-value="' + field + ':' + val + '" aria-pressed="' + (current === val) + '">' + lbl + '</button>'
-  ).join("");
-  return '<div class="guess-box"><p class="guess-prompt">' + prompt + '</p><div class="pill-picker">' + pills + '</div>'
-    + (current && feedback ? '<p class="guess-reply">' + feedback + '</p>' : '') + '</div>';
-}
-
-function renderDebrief() {
-  const step = state.debriefStep;
-  const total = 7;
-  let title = "";
-  let lead = "";
-  let body = "";
-
-  if (step === 0) {
-    title = "What apps count vs. what you lived";
-    lead = "Productivity apps only track what software can count, like minutes or blocked pings. That leaves a gap between what the dashboard saw and how your day actually went.";
-    const g = state.debrief.streakCheck;
-    const reply = g === "yes" ? "That pull is real. Once a score sits on screen, chasing it starts feeling more important than how you actually feel."
-      : g === "sometimes" ? "Even a little streak pressure changes what you pick when time gets tight."
-      : "That makes Alex’s afternoon a useful look at how numbers nudge people.";
-    body = '<div class="two-sides">'
-      + '<div class="side-box help"><strong>What got measured</strong><p>Study minutes logged.<br>Blocks filled on a calendar.<br>Notifications silenced.</p></div>'
-      + '<div class="side-box miss"><strong>What stayed invisible</strong><p>Whether you understood anything.<br>Whether you missed a deadline or person.<br>Whether you ate or took a break.</p></div>'
-      + '</div>'
-      + guessBlock("Quick check: have you ever kept studying just to hit a timer target or protect a streak, even when your brain was fried?", "streakCheck", [["yes", "Yes, often"], ["sometimes", "Sometimes"], ["no", "Not really"]], g, reply);
-  } else if (step === 1) {
-    const specific = state.debrief.calendarSpecific;
-    const g = state.debrief.calGuess;
-    const reply = g === "faded" ? "Right. Scheduling helped students get started early on, then the boost faded by the end of the term."
-      : "Actually, the boost faded. Scheduling helped on Quiz 1, with no clear difference by final course grades.";
-    title = "Calendars help you start";
-    lead = "Putting “Study” on a calendar looks organized, but at noon it leaves you staring at your desk deciding what to open first.";
-    body = '<div class="interactive-box">'
-      + '<p class="chart-note">Try turning this vague block into a concrete first step:</p>'
-      + '<div class="demo-block"><span>12:00 to 1:00 PM</span><strong>' + (specific ? "Outline group slide + practice Topic 1" : "Study") + '</strong></div>'
-      + '<div class="actions">' + btn(specific ? "Show vague block" : "Name the first step", "toggle-cal") + '</div>'
-      + (specific ? '<p class="chart-note">Naming one exact task removes the “where do I start?” stall, just like outlining Alex’s slide at noon saved time later.</p>' : '')
-      + '</div>'
-      + guessBlock("So calendars genuinely help you get started. Quick guess: when researchers asked online college students to schedule their lecture times all semester (Baker et al., 2019), did the grade boost last?", "calGuess", [["lasted", "Yes, grades stayed higher all semester"], ["faded", "No, it boosted Quiz 1 and then faded"]], g, reply)
-      + (g ? '<div class="chart-box">'
-        + '<span class="chart-title">Scheduled students vs. control group (Baker et al., 2019)</span>'
-        + '<div class="bars">'
-        + '<div class="bar-row"><span>First quiz</span><div class="bar-bg"><div class="bar-val" style="width:72%"></div></div><strong>+~1 pt (out of 15)</strong></div>'
-        + '<div class="bar-row"><span>Final course grade</span><div class="bar-bg"><div class="bar-val soft" style="width:8%"></div></div><strong>No clear difference</strong></div>'
-        + '</div>'
-        + '<p class="chart-note"><strong>What this means:</strong> A calendar is great for breaking inertia at the start, especially when you write down a specific first action. It will not carry a whole semester by itself if your schedule leaves zero room for real life.</p>'
-        + '<p class="source-line"><a href="https://doi.org/10.1007/s11162-018-9521-3" target="_blank" rel="noopener noreferrer">Baker et al., 2019 (Research in Higher Education)</a></p>'
-        + '</div>' : '');
-  } else if (step === 2) {
-    const all = state.debrief.blockerMode === "all";
-    const g = state.debrief.blockerGuess;
-    const reply = g === "quarter" ? "Right. Only 119 of 467 people kept the block on for 10+ days, even though most people who used it saw focus benefits."
-      : "Surprisingly, only 119 of 467 people (about 1 in 4) kept it active for 10+ days, even though most active users improved.";
-    title = "Blockers work until rules get rigid";
-    lead = "Muting entertainment feeds is an easy win. Trouble starts when a blocker treats every message the same way.";
-    body = '<div class="interactive-box">'
-      + '<p class="chart-note">Compare blocking everything vs. filtering out only distractions:</p>'
-      + '<div class="ping-list">'
-      + '<div class="ping-item"><div><strong>Loop clips &amp; Bookshop sale</strong></div><span class="ping-status blocked">Blocked</span></div>'
-      + '<div class="ping-item"><div><strong>Sam’s notes &amp; Prof. Rivera’s 2:50 email</strong></div><span class="ping-status ' + (all ? "held" : "open") + '">' + (all ? "Held" : "Delivered") + '</span></div>'
-      + '</div>'
-      + '<div class="actions">' + btn(all ? "Try selective filter" : "Try block everything", "toggle-blocker") + '</div>'
-      + '</div>'
-      + guessBlock("In a 2-week trial, 467 people agreed to block all mobile internet on their phones while keeping calls and texts (Castelo et al., 2025). Quick guess: how many kept it active for at least 10 days?", "blockerGuess", [["most", "Most of them (~350)"], ["half", "About half (~235)"], ["quarter", "Only ~1 in 4 (119)"]], g, reply)
-      + (g ? '<div class="chart-box">'
-        + '<span class="chart-title">Two-week phone internet blocking trial (Castelo et al., 2025)</span>'
-        + '<div class="stat-pair">'
-        + '<div class="stat-tile"><strong>90%+</strong><span>of active users improved in attention, mood, or well-being</span></div>'
-        + '<div class="stat-tile"><strong>119 of 467</strong><span>actually kept the blocker on for 10 or more of the 14 days</span></div>'
-        + '</div>'
-        + '<p class="chart-note"><strong>What this means:</strong> Blocking noisy feeds really does help your attention. Still, nearly 3 in 4 people quit or never finished setup, showing that strict all-or-nothing rules collide with real life (just like Lockdown hid Sam’s texts and your professor’s email).</p>'
-        + '<p class="source-line"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11834938/" target="_blank" rel="noopener noreferrer">Castelo et al., 2025 (PNAS Nexus)</a></p>'
-        + '</div>' : '');
-  } else if (step === 3) {
-    const five = state.debrief.recallWindow === "five";
-    const g = state.debrief.recallGuess;
-    const reply = g === "flip" ? "Exactly. Rereading felt smoother right after studying, then self-testing won 61% to 40% a full week later."
-      : "Here is the twist: rereading scored higher 5 minutes later, then self-testing won 61% to 40% a week later. A study timer logs both as identical.";
-    title = "Same 30 minutes. Different learning.";
-    lead = "In Alex’s final stretch, skimming notes and quizzing yourself added the exact same minutes to the tracker. Timers measure time in a chair, not what stayed in your head.";
-    body = '<div class="desk-pair">'
-      + '<div class="desk-tile"><strong>30:00</strong><span>Skimming &amp; rereading notes</span></div>'
-      + '<div class="desk-tile"><strong>30:00</strong><span>Closed-book self-quiz</span></div>'
-      + '</div>'
-      + guessBlock("Psychologists tested both study methods on the same reading passage (Roediger & Karpicke, 2006). Quick guess: which group remembered more?", "recallGuess", [["reread", "Rereading won both short- and long-term"], ["flip", "Rereading won after 5 min, recall won 1 week later"], ["recall", "Recall won both times"]], g, reply)
-      + (g ? '<div class="chart-box">'
-        + '<div class="actions" style="justify-content:space-between"><span class="chart-title">How much of the passage students remembered (Roediger &amp; Karpicke, 2006)</span>'
-        + '<div class="actions">' + btn("5 minutes later", "toggle-recall", "five", { attrs: ' aria-pressed="' + five + '"' }) + btn("1 week later", "toggle-recall", "week", { attrs: ' aria-pressed="' + !five + '"' }) + '</div></div>'
-        + '<div class="bars">'
-        + '<div class="bar-row"><span>Repeated rereading</span><div class="bar-bg"><div class="bar-val soft" style="width:' + (five ? 81 : 40) + '%"></div></div><strong>' + (five ? "Higher" : "40%") + '</strong></div>'
-        + '<div class="bar-row"><span>Practice recalling</span><div class="bar-bg"><div class="bar-val" style="width:' + (five ? 75 : 61) + '%"></div></div><strong>' + (five ? "Slightly lower" : "61%") + '</strong></div>'
-        + '</div>'
-        + '<p class="chart-note"><strong>What this means:</strong> ' + (five
-          ? 'Right after studying, rereading feels smooth and gives short-term confidence, which is why cramming feels like it works. Tap “1 week later” above to see if that confidence holds up.'
-          : 'A week later, students who practiced recalling remembered 61% compared to 40% for rereading. Tracking study minutes alone rewards passive desk time and misses whether you actually learned.') + '</p>'
-        + '<p class="source-line"><a href="https://psychnet.wustl.edu/memory/wp-content/uploads/2018/04/Roediger-Karpicke-2006_PsychSci.pdf" target="_blank" rel="noopener noreferrer">Roediger &amp; Karpicke, 2006 (Psychological Science)</a></p>'
-        + '</div>' : '');
-  } else if (step === 4) {
-    const g = state.debrief.breaksGuess;
-    const reply = g === "same" ? "Yes. Reading comprehension was the same, while students who chose their own breaks reported higher energy, motivation, and focus."
-      : "Actually, comprehension was the same. Choosing when to pause left students with more energy, motivation, and focus than a fixed break timer.";
-    title = "Rest and friends score zero on a timer";
-    lead = "When an app scores your afternoon on study minutes, lunch, breaks, and walking with Riley look like empty zero-minute gaps.";
-    body = '<div class="chart-box">'
-      + '<span class="chart-title">Two ways to spend the same three hours</span>'
-      + '<div class="timeline-rows">'
-      + '<div><div class="timeline-label">Packed for the score (high app points, zero rest)</div><div class="timeline-track"><span class="t-seg full">Study · Study · Study · Slide · Study · Quiz</span></div></div>'
-      + '<div><div class="timeline-label" style="color:var(--accent)">Room to breathe (paced work plus food, rest, and friends)</div><div class="timeline-track"><span class="t-seg life" style="flex:1.2">Lunch</span><span class="t-seg work" style="flex:2">Study</span><span class="t-seg rest" style="flex:1">Break</span><span class="t-seg work" style="flex:1">Slide</span><span class="t-seg life" style="flex:1">Walk</span></div></div>'
-      + '</div></div>'
-      + guessBlock("Researchers compared students forced onto a strict Pomodoro break timer against students who chose when to take breaks (Göksu et al., 2026, 176 students). Quick guess: what happened?", "breaksGuess", [["timer", "Strict timer students understood more"], ["same", "Same comprehension, self-chosen breaks boosted energy"]], g, reply)
-      + (g ? '<div class="chart-box">'
-        + '<div class="stat-pair">'
-        + '<div class="stat-tile"><strong>Same</strong><span>reading comprehension score in both groups</span></div>'
-        + '<div class="stat-tile"><strong>Higher</strong><span>energy, motivation, and focus when choosing your own breaks</span></div>'
-        + '</div>'
-        + '<p class="chart-note"><strong>What this means:</strong> Forcing yourself onto rigid break rules does not make you learn more than listening to your own energy. Leaving room for lunch and real breaks keeps you steady without hurting your test prep.</p>'
-        + '<p class="source-line"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13405840/" target="_blank" rel="noopener noreferrer">Göksu, Wiradhany, &amp; de Bruin, 2026 (Behavioral Sciences)</a></p>'
-        + '</div>' : '');
-  } else if (step === 5) {
-    const g = state.debrief.metricCheck;
-    const reply = g === "life" ? "Seeing that mismatch is why it helps to decide what a good day means before an app defines it for you."
-      : "That is why app scores feel persuasive: a clean percentage looks scientific, even when it ignores almost everything you actually care about.";
-    title = "Why apps turn your day into a score";
-    lead = "Software cannot read your mind or feel how tired you are, so productivity apps turn messy human goals into simple numbers like minutes logged or daily streaks.";
-    body = '<div class="two-sides">'
-      + '<div class="side-box help"><strong>Why apps use scores</strong><p>Minutes, streaks, and blocked pings are easy to count and keep you coming back so you do not break your streak.</p></div>'
-      + '<div class="side-box miss"><strong>The catch</strong><p>Once a number sits on screen, it is easy to chase the dashboard instead of what you needed, turning rest into guilt and friends into distractions.</p></div>'
-      + '</div>'
-      + guessBlock("Thinking back to your score on Alex’s afternoon, which felt closer to how the day actually went?", "metricCheck", [["app", "The app’s percentage"], ["life", "What happened outside the score"]], g, reply);
-  } else {
-    const jobs = {
-      start: ["Start on time", "Put the first small step on your calendar"],
-      focus: ["Cut scrolling", "Mute feeds while leaving real people open"],
-      learn: ["Remember material", "End study blocks with closed-book recall"],
-      protect: ["Protect real life", "Block off lunch, breaks, and friends on purpose"]
-    };
-    const signs = {
-      step: "I started within 10 minutes of when I planned",
-      recall: "I could explain the main idea with notes closed",
-      deadlines: "I finished my work without feeling wiped out",
-      people: "I kept plans with friends without watching the clock"
-    };
-    const job = jobs[state.debrief.toolJob];
-    const sign = signs[state.debrief.realSign];
-
-    title = "Define success before the app does";
-    lead = "Give a tool one small job, and judge it by real life instead of a streak.";
-    body = '<div class="interactive-box">'
-      + '<div><p style="font-weight:700;margin-bottom:8px">One job for a tool next week:</p><div class="pill-picker">'
-      + Object.entries(jobs).map(([k, [lbl]]) =>
-        '<button type="button" class="pill-choice" data-action="pick-job" data-value="' + k + '" aria-pressed="' + (state.debrief.toolJob === k) + '">' + lbl + '</button>'
-      ).join("") + '</div></div>'
-      + '<div><p style="font-weight:700;margin-bottom:8px">One real sign it helped:</p><div class="pill-picker">'
-      + Object.entries(signs).map(([k, lbl]) =>
-        '<button type="button" class="pill-choice" data-action="pick-sign" data-value="' + k + '" aria-pressed="' + (state.debrief.realSign === k) + '">' + lbl + '</button>'
-      ).join("") + '</div></div>'
-      + '<div class="plan-summary">Use a tool to <strong>' + job[1].toLowerCase() + '</strong>, and check whether it worked by noticing if <em>“' + sign + '.”</em></div>'
-      + '<div class="reflection-field"><label for="reflection-input">What would make an afternoon feel good to you, even if an app gave it a low score?</label>'
-      + '<textarea id="reflection-input" placeholder="Write a quick thought for yourself...">' + esc(state.debrief.reflection) + '</textarea></div>'
+function renderStudyPanel(s) {
+  if (!s) return "";
+  let inner = "";
+  if (s.kind === "bars") {
+    inner = '<div class="bar-rows">' + s.rows.map(([lbl, pct, val]) =>
+      '<div class="bar-row"><span>' + lbl + '</span><div class="bar-track"><div class="bar-fill ' + (pct < 25 ? "soft" : "") + '" style="width:' + pct + '%"></div></div><strong>' + val + '</strong></div>'
+    ).join("") + '</div>';
+  } else if (s.kind === "tiles") {
+    inner = '<div class="study-stats">' + s.tiles.map(([big, txt]) =>
+      '<div class="stat-card"><strong>' + big + '</strong><span>' + txt + '</span></div>'
+    ).join("") + '</div>';
+  } else if (s.kind === "blockerToggle") {
+    const active = state.explorer.blockerView === "active";
+    inner = '<div class="actions">'
+      + btn("Active users", "toggle-blocker-study", "active", { cls: "btn-sm", attrs: ' aria-pressed="' + active + '"' })
+      + btn("Kept for 10+ days", "toggle-blocker-study", "retention", { cls: "btn-sm", attrs: ' aria-pressed="' + !active + '"' })
+      + '</div><div class="study-stats">'
+      + '<div class="stat-card"><strong>' + (active ? "90%+" : "119 of 467") + '</strong><span>' + (active ? "of active users saw sharper focus, mood, or well-being" : "kept mobile-internet blocking active for 10+ of the 14 days") + '</span></div>'
+      + '<div class="stat-card"><strong>' + (active ? "14 days" : "~3 in 4") + '</strong><span>' + (active ? "blocking mobile internet while keeping calls and texts open" : "turned off or quit the strict blocker early") + '</span></div>'
+      + '</div>';
+  } else if (s.kind === "recallToggle") {
+    const five = state.explorer.recallWindow === "five";
+    inner = '<div class="actions">'
+      + btn("5 minutes later", "toggle-recall-study", "five", { cls: "btn-sm", attrs: ' aria-pressed="' + five + '"' })
+      + btn("1 week later", "toggle-recall-study", "week", { cls: "btn-sm", attrs: ' aria-pressed="' + !five + '"' })
+      + '</div><div class="bar-rows">'
+      + '<div class="bar-row"><span>Closed-book recall</span><div class="bar-track"><div class="bar-fill" style="width:' + (five ? 75 : 61) + '%"></div></div><strong>' + (five ? "Slightly behind" : "61% kept") + '</strong></div>'
+      + '<div class="bar-row"><span>Passive rereading</span><div class="bar-track"><div class="bar-fill soft" style="width:' + (five ? 81 : 40) + '%"></div></div><strong>' + (five ? "Feels smoother" : "40% kept") + '</strong></div>'
       + '</div>';
   }
 
-  const pips = Array.from({ length: total }, (_, i) => '<i class="' + (i <= step ? "on" : "") + '"></i>').join("");
-  const backBtn = step > 0
-    ? btn("Back", "debrief", String(step - 1))
-    : btn("Back to reveal", "back-reveal");
-  const nextBtn = step < total - 1
-    ? btn("Next", "debrief", String(step + 1), { variant: "btn-primary" })
-    : btn("Play again", "restart", "", { variant: "btn-primary" });
+  return '<div class="study-panel">'
+    + '<div class="study-top"><span class="sticker" style="background:var(--sun)">RESEARCH CHECK</span><a href="' + s.url + '" target="_blank" rel="noopener noreferrer" style="font-size:.82rem">' + esc(s.cite) + '</a></div>'
+    + inner
+    + '<p style="font-size:.93rem"><strong>Why it matters:</strong> ' + esc(s.why) + '</p>'
+    + '</div>';
+}
 
-  return '<section class="debrief-wrap">'
-    + '<header class="debrief-head">'
-    + '<div class="debrief-progress"><span class="debrief-step">' + (step + 1) + ' of ' + total + '</span><span class="debrief-dots" aria-hidden="true">' + pips + '</span></div>'
-    + '<h1 data-focus tabindex="-1">' + esc(title) + '</h1>'
-    + '<p>' + esc(lead) + '</p>'
+function renderExplorer() {
+  const ex = state.explorer;
+  if (ex.selectedId) {
+    const idx = TOOL_CATEGORIES.findIndex(c => c.id === ex.selectedId);
+    const cat = TOOL_CATEGORIES[idx >= 0 ? idx : 0];
+    const prev = TOOL_CATEGORIES[(idx - 1 + TOOL_CATEGORIES.length) % TOOL_CATEGORIES.length];
+    const next = TOOL_CATEGORIES[(idx + 1) % TOOL_CATEGORIES.length];
+    const saved = ex.starred.includes(cat.id);
+
+    return '<section class="spot-wrap anim">'
+      + '<div class="actions" style="justify-content:space-between">'
+      + btn("← Back to all 10 tools", "ex-close")
+      + '<div class="actions">'
+      + btn("← " + prev.name.split(" ")[0], "ex-open", prev.id, { cls: "btn-sm" })
+      + btn(next.name.split(" ")[0] + " →", "ex-open", next.id, { cls: "btn-sm" })
+      + btn("Main Takeaway →", "go-debrief", "", { cls: "btn-primary btn-sm" })
+      + '</div></div>'
+      + '<article class="win">'
+      + '<div class="win-bar" style="background:' + cat.color + '"><span class="win-dots"><i></i><i></i><i></i></span><span>' + esc(cat.groupLabel.toUpperCase()) + '</span><span>' + (idx + 1) + ' OF ' + TOOL_CATEGORIES.length + '</span></div>'
+      + '<div class="spot-body">'
+      + '<div class="spot-head">'
+      + '<div><h1 data-focus tabindex="-1">' + esc(cat.name) + '</h1><p class="spot-target">' + esc(cat.target) + '</p></div>'
+      + '<div class="spot-icon-lg" style="background:' + cat.color + '">' + toolIconSvg(cat.id) + '</div>'
+      + '</div>'
+      + '<div class="mini-apps"><span style="font-weight:700;font-size:.86rem;align-self:center;margin-right:4px">Popular apps:</span>' + cat.apps.map(a => '<span class="mini-app">' + esc(a) + '</span>').join("") + '</div>'
+      + '<div class="reality-pair">'
+      + '<div class="reality-pill"><span>Best at</span><strong>' + esc(cat.bestAt) + '</strong></div>'
+      + '<div class="reality-pill"><span>Watch out for</span><strong>' + esc(cat.badAt) + '</strong></div>'
+      + '</div>'
+      + '<div class="pc-grid">'
+      + '<div class="pc-card" style="background:#EAFFF4"><h3>+ Pros</h3><ul>' + cat.pros.map(p => '<li>' + esc(p) + '</li>').join("") + '</ul></div>'
+      + '<div class="pc-card" style="background:#FFF0EC"><h3>- Cons</h3><ul>' + cat.cons.map(c => '<li>' + esc(c) + '</li>').join("") + '</ul></div>'
+      + '</div>'
+      + renderStudyPanel(cat.study)
+      + '<div class="actions" style="justify-content:space-between">'
+      + btn(saved ? "★ Saved in toolkit" : "☆ Save to toolkit (" + ex.starred.length + "/3)", "ex-star", cat.id, { attrs: ' aria-pressed="' + saved + '"' })
+      + btn("Go to Main Takeaway →", "go-debrief", "", { cls: "btn-cobalt" })
+      + '</div>'
+      + '</div></article></section>';
+  }
+
+  const filters = [
+    ["all", "All (10)"],
+    ["plan", "Planning (4)"],
+    ["focus", "Focus (2)"],
+    ["track", "Tracking (2)"],
+    ["learn", "Memory (2)"]
+  ];
+  const visible = ex.filter === "all" ? TOOL_CATEGORIES : TOOL_CATEGORIES.filter(c => c.group === ex.filter);
+
+  const filterBtns = filters.map(([val, lbl]) =>
+    '<button type="button" class="keycap" data-action="ex-filter" data-value="' + val + '" aria-pressed="' + (ex.filter === val) + '">' + lbl + '</button>'
+  ).join("");
+
+  const cards = visible.map(cat => {
+    const visited = ex.explored.includes(cat.id);
+    const saved = ex.starred.includes(cat.id);
+    return '<button type="button" class="tool-card" data-action="ex-open" data-value="' + cat.id + '">'
+      + '<div class="tool-card-top" style="background:' + cat.color + '"><span>' + esc(cat.groupLabel.toUpperCase()) + '</span><span>' + (cat.study ? "RESEARCH + PROS/CONS" : "PROS / CONS") + '</span></div>'
+      + '<div class="tool-card-body">'
+      + '<div class="tool-card-head"><h2>' + esc(cat.name) + '</h2><span class="tool-badge-icon">' + toolIconSvg(cat.id) + '</span></div>'
+      + '<p class="tool-hook">' + esc(cat.hook) + '</p>'
+      + '<div class="mini-apps">' + cat.apps.map(a => '<span class="mini-app">' + esc(a) + '</span>').join("") + '</div>'
+      + '<div class="tool-card-foot"><span>' + (saved ? "★ Saved" : visited ? "Opened ✓" : "Tap to inspect") + '</span><span>Open →</span></div>'
+      + '</div></button>';
+  }).join("");
+
+  return '<section class="guide-wrap anim">'
+    + '<header class="guide-head">'
+    + '<div class="guide-head-copy">'
+    + '<span class="sticker" style="background:var(--sun)">PRODUCTIVITY TOOL FIELD GUIDE</span>'
+    + '<h1 data-focus tabindex="-1">Every app solves one thing—and misses something else</h1>'
+    + '<p>Pick any category to compare market-leading tools, real pros and cons, and what studies show.</p>'
+    + '</div>'
+    + '<div class="actions">'
+    + '<span class="sticker" style="background:var(--mint)">Explored ' + ex.explored.length + '/10</span>'
+    + btn("Main Takeaway →", "go-debrief", "", { cls: "btn-cobalt" })
+    + '</div>'
     + '</header>'
-    + body
-    + '<nav class="debrief-nav" aria-label="Debrief navigation">' + backBtn + nextBtn + '</nav>'
+    + '<div class="guide-controls">'
+    + '<div class="filter-row" aria-label="Filter tool categories">' + filterBtns + '</div>'
+    + (state.plan ? btn("← Back to my game", "reveal", "", { cls: "btn-sm" }) : btn("Play the 30s game", "start", "", { cls: "btn-sm" }))
+    + '</div>'
+    + '<div class="shelf-grid">' + cards + '</div>'
     + '</section>';
+}
+
+function renderDebrief() {
+  const jobs = {
+    concrete: ["Write one specific first step", "naming one small first move on my calendar or list"],
+    filter: ["Mute noisy feeds only", "blocking distracting feeds while leaving real people open"],
+    timer: ["Use timers only to start", "using a timer to start, then pausing whenever I feel drained"],
+    recall: ["End study blocks with recall", "checking what I remember with my notes closed"]
+  };
+  const bounds = {
+    rest: ["I need food or rest", "I need food, sleep, or a real break"],
+    people: ["Someone needs me", "a teammate, friend, or family member needs me"],
+    enough: ["I already got it", "I actually understand the material without hitting an arbitrary minute target"]
+  };
+
+  const savedNames = state.explorer.starred
+    .map(id => TOOL_CATEGORIES.find(c => c.id === id))
+    .filter(Boolean)
+    .map(c => c.name);
+
+  const sub = "You explored " + state.explorer.explored.length + " of " + TOOL_CATEGORIES.length + " tool types"
+    + (savedNames.length ? " (saved: " + savedNames.join(", ") + ")" : "")
+    + ". Here is the bottom line.";
+
+  const jobPills = Object.entries(jobs).map(([k, [lbl]]) =>
+    '<button type="button" class="keycap" data-action="pick-job" data-value="' + k + '" aria-pressed="' + (state.debrief.toolJob === k) + '">' + lbl + '</button>'
+  ).join("");
+  const boundPills = Object.entries(bounds).map(([k, [lbl]]) =>
+    '<button type="button" class="keycap" data-action="pick-bound" data-value="' + k + '" aria-pressed="' + (state.debrief.boundary === k) + '">' + lbl + '</button>'
+  ).join("");
+
+  return '<section class="debrief-wrap anim">'
+    + '<header class="debrief-head">'
+    + '<span class="sticker" style="background:var(--sun)">MAIN TAKEAWAY</span>'
+    + '<h1 data-focus tabindex="-1">No productivity tool is a catch-all—keep human judgment in charge</h1>'
+    + '<p>' + esc(sub) + '</p>'
+    + '</header>'
+    + '<div class="takeaway-cards">'
+    + '<article class="tk-card"><div class="tk-head" style="background:var(--sun)">01 · TRADE-OFFS</div><div class="tk-body"><h2>Every tool fixes one narrow job</h2><p>Calendars beat starting dread, blockers stop scrolling, checklists calm nagging thoughts, and flashcards sharpen memory—yet every tool breaks if forced to manage everything.</p></div></article>'
+    + '<article class="tk-card"><div class="tk-head" style="background:var(--sky)">02 · BLIND SPOTS</div><div class="tk-body"><h2>Apps track what is easy to count</h2><p>Code counts minutes, boxes checked, and alerts blocked because software cannot feel fatigue, measure deep understanding, or tell when helping a friend mattered most.</p></div></article>'
+    + '<article class="tk-card"><div class="tk-head" style="background:var(--coral)">03 · THE CATCH</div><div class="tk-body"><h2>Never let a streak grade your day</h2><p>Chasing daily targets pushes short-term output up while turning rest into guilt and curiosity into a chore. Keep apps as helpers—never as judges.</p></div></article>'
+    + '</div>'
+    + '<div class="win">'
+    + '<div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>MY_TOOLKIT_RULE.TXT</span><span>CUSTOM</span></div>'
+    + '<div class="reset-box">'
+    + '<h2 style="font-size:1.35rem">Build your 2-Rule Reset</h2>'
+    + '<div><p style="font-weight:700;margin-bottom:8px;font-size:.92rem">1. Keep one habit a tool genuinely helps with:</p><div class="pill-group">' + jobPills + '</div></div>'
+    + '<div><p style="font-weight:700;margin-bottom:8px;font-size:.92rem">2. Ignore the app score whenever:</p><div class="pill-group">' + boundPills + '</div></div>'
+    + '<div class="rule-output">My rule: use tools for <strong>' + jobs[state.debrief.toolJob][1] + '</strong>, and ignore app percentages whenever <strong>' + bounds[state.debrief.boundary][1] + '</strong>.</div>'
+    + '<textarea id="reflection-input" aria-label="Optional reflection" placeholder="Optional: write one thing that makes an afternoon feel genuinely good to you...">' + esc(state.debrief.reflection) + '</textarea>'
+    + '</div></div>'
+    + '<div class="actions" style="justify-content:space-between">'
+    + btn("← Back to Tool Guide", "go-explorer")
+    + btn("Replay the 30-second game", "restart", "", { cls: "btn-primary" })
+    + '</div></section>';
 }
 
 function handleAction(action, value) {
   switch (action) {
+    case "toggle-sound":
+      state.soundOn = !state.soundOn;
+      if (state.soundOn) playCue("click");
+      break;
     case "start":
+      playCue("click");
       state.screen = "round1";
       break;
-    case "pick-round1":
+    case "pick-r1":
       state.plan = value;
-      state.now = 60;
-      if (value === "vague") {
-        state.studyMins += 35;
-        state.topicsReady = Math.min(3, state.topicsReady + 1);
-        state.log.push(["12:00 Calendar (vague “Study”)", 35]);
-        state.energy = "low";
-        state.lastNote = "Leaving the block vague cost 15 minutes figuring out where to start. You covered Topic 1 and skipped lunch.";
-      } else if (value === "specific") {
-        state.studyMins += 50;
-        state.topicsReady = Math.min(3, state.topicsReady + 1);
-        state.outlinedSlide = true;
-        state.log.push(["12:00 Calendar (concrete block)", 50]);
-        state.energy = "low";
-        state.lastNote = "Naming the exact task got you moving right away: Topic 1 is covered and your slide is outlined. You skipped lunch.";
-      } else {
-        state.studyMins += 20;
-        state.outlinedSlide = true;
-        state.hadLunch = true;
-        state.log.push(["12:00 Calendar (lunch + slide outline)", 20]);
-        state.energy = "good";
-        state.lastNote = "You ate lunch with Sam and outlined the group slide afterward, keeping your energy steady.";
-      }
+      playCue("click");
       state.screen = "round2";
       break;
-    case "pick-blocker":
+    case "pick-r2":
       state.blocker = value;
-      if (value === "lockdown") {
-        state.studyMins += 60;
-        state.topicsReady = Math.min(3, state.topicsReady + 2);
-        state.now = 120;
-        state.log.push(["1:00 Blocker (full lockdown)", 60]);
-        state.lastNote = "Full Lockdown gave you an uninterrupted hour and covered 2 more topics, while holding all texts and emails in the background.";
-        state.screen = "round3";
-      } else {
-        state.quizKnown = true;
-      }
-      break;
-    case "finish-round2": {
-      const wasted = state.blocker === "none";
-      const avail = wasted ? 40 : 60;
-      let spent = 0;
-      let topicsAdded = 1;
-      if (value === "both") {
-        spent = 10;
-        state.samNotes = true;
-        state.momGroceries = true;
-        if (wasted) topicsAdded = 0;
-      } else if (value === "sam") {
-        spent = 5;
-        state.samNotes = true;
-      } else {
-        topicsAdded = wasted ? 1 : 2;
-      }
-      const gained = avail - spent;
-      state.studyMins += gained;
-      state.topicsReady = Math.min(3, state.topicsReady + topicsAdded);
-      state.now = 120;
-      state.log.push([wasted ? "1:00 No blocker" : "1:00 Selective blocker", gained]);
-      state.lastNote = "1:00 to 2:00 wrapped up (+" + topicsAdded + " quiz " + (topicsAdded === 1 ? "topic" : "topics") + "). Notice Prof. Rivera moved the quiz to 2:50 PM.";
+      playCue("click");
       state.screen = "round3";
       break;
-    }
-    case "timer-act": {
-      const quizAt = effectiveQuizTarget();
-      const safeLeave = quizAt - WALK;
-      const room = Math.max(0, safeLeave - state.now);
-      if (value === "upload") {
-        const dur = uploadDuration();
-        if (state.slideSubmitted === null && state.now + dur <= SLIDE_DUE) {
-          state.now += dur;
-          state.slideSubmitted = state.now;
-          if (state.blocker === "lockdown") state.checkedHeldChart = true;
-          state.lastNote = "Group slide uploaded at " + fmtTime(state.now) + " PM.";
-        }
-      } else if (value === "unlock") {
-        state.now += Math.min(5, room);
-        state.checkedHeldChart = true;
-        state.checkedHeldEmail = true;
-        state.quizKnown = true;
-        state.lastNote = "You checked what Lockdown held: Prof. Rivera moved today’s quiz up to 2:50 PM, and Sam missed getting notes before lab.";
-      } else if (value === "reread" || value === "recall") {
-        const chunk = Math.min(10, room);
-        if (chunk > 0) {
-          state.now += chunk;
-          state.studyMins += chunk;
-          if (value === "reread") {
-            state.rereadMins += chunk;
-            state.log.push(["2:00 Timer (skimming notes)", chunk]);
-            state.lastNote = "Skimming notes felt smooth, though your memory of the remaining topics stayed shaky.";
-          } else {
-            state.recallMins += chunk;
-            state.topicsReady = Math.min(3, state.topicsReady + 1);
-            state.log.push(["2:00 Timer (closed-notes quiz)", chunk]);
-            state.lastNote = "Quizzing yourself with notes closed felt harder and locked in another topic (" + state.topicsReady + "/3 ready).";
-          }
-        }
-      } else if (value === "riley" && room >= 10) {
-        state.now += 10;
-        state.rileyWalk = true;
-        state.energy = "good";
-        state.lastNote = "You took a 10-minute walk outside with Riley and cleared your head before class.";
-      } else if (value === "break") {
-        const chunk = Math.min(10, room);
-        if (chunk > 0) {
-          state.now += chunk;
-          state.breaks += chunk;
-          state.energy = "good";
-          state.lastNote = "You stepped away for a " + chunk + "-minute break before the quiz.";
-        }
-      }
-      break;
-    }
-    case "finish":
-      state.arrivedAt = state.now + WALK;
+    case "pick-r3":
+      state.round3 = value;
+      playCue("win");
       state.screen = "score";
       break;
     case "react":
       state.reaction = value;
+      playCue("click");
       break;
     case "reveal":
+      playCue("click");
       state.screen = "reveal";
       break;
-    case "back-reveal":
-      state.screen = "reveal";
+    case "toggle-compare":
+      state.showCompare = !state.showCompare;
+      playCue("click");
       break;
-    case "debrief":
-      state.debriefStep = Number(value);
-      state.screen = "debrief";
+    case "go-explorer":
+      playCue("click");
+      state.screen = "explorer";
       break;
-    case "toggle-cal":
-      state.debrief.calendarSpecific = !state.debrief.calendarSpecific;
+    case "ex-filter":
+      state.explorer.filter = value;
+      playCue("click");
       break;
-    case "toggle-blocker":
-      state.debrief.blockerMode = state.debrief.blockerMode === "all" ? "smart" : "all";
+    case "ex-open":
+      state.explorer.selectedId = value;
+      if (!state.explorer.explored.includes(value)) state.explorer.explored.push(value);
+      playCue("click");
       break;
-    case "toggle-recall":
-      state.debrief.recallWindow = value;
+    case "ex-close":
+      state.explorer.selectedId = null;
+      playCue("click");
       break;
-    case "guess": {
-      const [field, val] = value.split(":");
-      state.debrief[field] = val;
-      if (field === "recallGuess") state.debrief.recallWindow = "week";
+    case "ex-star": {
+      const list = state.explorer.starred;
+      const idx = list.indexOf(value);
+      if (idx >= 0) list.splice(idx, 1);
+      else {
+        if (list.length >= 3) list.shift();
+        list.push(value);
+      }
+      playCue("win");
       break;
     }
+    case "toggle-blocker-study":
+      state.explorer.blockerView = value;
+      playCue("click");
+      break;
+    case "toggle-recall-study":
+      state.explorer.recallWindow = value;
+      playCue("click");
+      break;
+    case "go-debrief":
+      playCue("click");
+      state.screen = "debrief";
+      break;
     case "pick-job":
       state.debrief.toolJob = value;
+      playCue("click");
       break;
-    case "pick-sign":
-      state.debrief.realSign = value;
+    case "pick-bound":
+      state.debrief.boundary = value;
+      playCue("click");
       break;
-    case "restart":
+    case "restart": {
+      const keepSound = state.soundOn;
+      if (state.round3) {
+        const out = computeOutcome();
+        previousRun = {
+          scores: out.apps.map(a => a.score),
+          hadLunch: out.reality.hadLunch,
+          helpedPartner: out.reality.helpedPartner,
+          tookBreak: out.reality.tookBreak
+        };
+      }
+      playCue("click");
       state = freshState();
+      state.soundOn = keepSound;
+      state.screen = "round1";
       break;
+    }
   }
 }
 
 function render(action = "", value = "") {
-  const screenKey = state.screen + (state.screen === "debrief" ? state.debriefStep : "") + (state.screen === "round2" && state.blocker ? "b" : "");
-  const changed = screenKey !== lastScreen;
-  lastScreen = screenKey;
+  const key = state.screen + (state.screen === "explorer" && state.explorer.selectedId ? ":" + state.explorer.selectedId : "");
+  const changed = key !== lastScreen;
+  lastScreen = key;
 
-  app.className = "page" + (state.screen === "reveal" || state.screen === "debrief" ? " top-align" : "");
+  app.className = "page" + (["reveal", "explorer", "debrief"].includes(state.screen) ? " top-align" : "");
 
   const views = {
     intro: renderIntro,
@@ -1517,6 +1475,7 @@ function render(action = "", value = "") {
     round3: renderRound3,
     score: renderScore,
     reveal: renderReveal,
+    explorer: renderExplorer,
     debrief: renderDebrief
   };
   app.innerHTML = views[state.screen]();
