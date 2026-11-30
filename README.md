@@ -70,6 +70,11 @@ Update the existing game logic in [`The Most Productive Day Ever.html`](./The%20
     - Adapt `mirrorHeadline(scores)` based on **average score vs. gut reaction** first (e.g., if `min >= 75`: `"All four apps scored your afternoon high—yet look at what stayed outside the score"`).
 - **Current issue 3:** Keep `"you"` consistent everywhere—remove unintroduced references to `"Alex"` (lines `1181`, `1198`, `1241`, `1290`).
 
+### 3.5 Streamline Clunky Gameplay & Fix Continuity Quirks
+- **Drop the contrived `2:50 PM` quiz twist:** Keep the quiz consistently at **3:00 PM** (`QUIZ_ORIG`) instead of having Prof. Rivera randomly email mid-afternoon to move an exam up 10 minutes (lines `946`, `1408`, `1429`). Replace that gotcha with a grounded, visible peer dependency—for example, your teammate **Sam** needs your slide piece/notes before **2:00 PM**, so `Full Lockdown` creates a natural coordination miss without inventing unrealistic schedule changes.
+- **Eliminate repetitive `+10 min` clicking in Round 3:** Currently lines `1024–1031` force players to click `10 min` blocks 4–5 times just to burn down the clock from `2:00` to `2:55`. Replace repetitive micro-clicks with **1 clear final-hour plan** (or a visual time-allocation selector, e.g., *"Finish slide + closed-book quiz + 10m break"* vs. *"Push straight through skimming notes to chase the 120m quota"*).
+- **Keep setting & characters consistent on campus:** Remove the out-of-place `"Check the fridge for Mom"` task (line `947`, which clashes with being at the library in line `1029`) and remove Maya's unintroduced surprise chart drop (line `1015`)—introduce every obligation clearly in Round 1.
+
 ---
 
 ## 4. Part B — Implementation Guide: Exploratory Productivity Tool Dashboard
@@ -288,7 +293,34 @@ A single, uncluttered page that answers **"What should I actually take away from
 
 ---
 
-## 6. Styling & Code Conventions
+## 6. Visual Immersion, Atmosphere & Tactile UX Upgrades
+
+Elevate [`The Most Productive Day Ever.html`](./The%20Most%20Productive%20Day%20Ever.html) from a text questionnaire into an interactive editorial experience without adding external assets:
+
+### 6.1 Living Student Desk & Time-of-Day Atmosphere
+- **Dynamic daylight shift:** Gradually warm the ambient backdrop from crisp noon light (`12:00 PM`) to late-afternoon amber (`2:45 PM`) via CSS variables or subtle SVG sky/window accents.
+- **Responsive SVG desk scene:** Place a minimalist inline SVG desk illustration in the header/top bar that updates live:
+  - *Lunch eaten:* A coffee cup and plate sit beside the laptop; *skipped lunch:* an empty desk and dimming energy bar.
+  - *Full Lockdown:* The phone turns face-down under a lock shield while quiet unread badges stack underneath.
+  - *Real break / outdoor walk:* Subtle greenery/breeze motif and visibly restored energy state.
+
+### 6.2 Native App UI Mockups Per Round (Show, Don't Just Describe)
+- **Round 1 (Calendar Grid):** Render an interactive `12:00 – 1:00 PM` schedule slot that paints cleanly when hovering/choosing (`Study` grey block vs. `Outline slide + Topic 1` concrete block vs. `Lunch + Outline` split block).
+- **Round 2 (Live Phone Lockscreen):** Render a compact phone notification frame. Leaving alerts open animates `Loop video` and `Bookshop` pop-up toasts sliding onto the screen while the minute ticker visibly climbs (`1:05 → 1:18 → 1:25`) so the player *feels* the distraction leak rather than reading `"-25 min"`.
+- **Round 3 (Study Desk & Flashcard Preview):** Pair a tactile circular/bar timer with a live visual card contrasting smooth passive highlighting against effortful blank-card recall.
+
+### 6.3 Real-Time "App Nudge" Push Banners & Tactile Feedback
+- **Algorithmic nudges mid-game:** Trigger realistic app toast prompts during Rounds 2–3 (e.g., *"Study Timer: 40 min below your 120m daily quota — keep going!"* or *"Focus Streak: 100% Zero Interruptions active!"*) so the player experiences the psychological pull of metrics before reading about it.
+- **Sweeping clock & meter transitions:** Animate minute readouts, progress bars, and To-Do checkmarks smoothly across state updates instead of snapping abruptly.
+- **Optional Web Audio cues (with mute toggle):** Synthesize subtle, zero-dependency UI sounds via `AudioContext` (soft calendar snap, gentle alert ping vs. muffled Lockdown thud, sprint timer chime), toggleable via a corner speaker button.
+
+### 6.4 Explorer & Reveal Visual Craft
+- **Custom SVG UI thumbnails per category:** Give every card in the 10-category Exploratory Dashboard its own crisp mini-UI graphic (calendar week grid, 3-column Kanban board, streak flame counter, flashcard stack, blocked app shield).
+- **Tactile "Afternoon Receipt" & Run Comparison:** Style the final scorecard like a printed receipt vs. app report card, and optionally cache the player's previous run in memory so they can toggle **`Run 1 vs. Run 2`** side-by-side when replaying or presenting live in class.
+
+---
+
+## 7. Styling & Code Conventions
 
 Keep all styling inside the existing `<style>` block of [`The Most Productive Day Ever.html`](./The%20Most%20Productive%20Day%20Ever.html) using the established editorial design tokens:
 - **Palette:** `--bg: #f4f0e7`, `--surface: #fcfaf4`, `--ink: #1e241f`, `--muted: #566054`, `--line: #d0d3c6`, `--accent: #25412f`, `--accent-soft: #e3ece1`
@@ -301,7 +333,7 @@ Keep all styling inside the existing `<style>` block of [`The Most Productive Da
 
 ---
 
-## 7. Verification Checklist (After Implementing)
+## 8. Verification Checklist (After Implementing)
 
 Run both automated state checks and live browser visual checks after editing [`The Most Productive Day Ever.html`](./The%20Most%20Productive%20Day%20Ever.html):
 
@@ -309,9 +341,10 @@ Run both automated state checks and live browser visual checks after editing [`T
    - Verify every Round 1–3 choice combination produces valid timestamps, zero `NaN`/negative numbers, and exact `35` min math on Round 2 `none`.
    - Verify `To-do: X/5` task list updates match final `todoScore` (`X * 20%`).
    - Verify `Reveal` copy changes accurately between `"Skipped lunch + Lockdown"` runs and `"Lunch + Selective filter"` runs, and never mislabels high-scoring runs (`100 / 100 / 85 / 80`) as `"four completely different scores"`.
-2. **Exploratory Dashboard:**
+   - Confirm smooth 3-round progression without repetitive `+10 min` clicking or the `2:50 PM` quiz surprise.
+2. **Exploratory Dashboard & Immersion:**
    - All 4 filter pills filter cleanly and auto-select a valid visible category if the current one is hidden.
-   - All 10 categories render Pros, Cons, Market Leaders, Trade-Off Bars, and interactive Study toggles (Baker, Castelo, Roediger & Karpicke, Göksu, Etkin, Masicampo & Baumeister) with working external links.
-   - Toolkit save toggles (`starred`) reflect correctly on the Final Debrief page.
+   - All 10 categories render custom SVG thumbnails, Pros, Cons, Market Leaders, Trade-Off Bars, and interactive Study toggles (Baker, Castelo, Roediger & Karpicke, Göksu, Etkin, Masicampo & Baumeister) with working external links.
+   - Toolkit save toggles (`starred`) reflect correctly on the Final Debrief page, and the audio mute toggle + SVG desk/phone visuals render cleanly without errors.
 3. **Final Debrief & Responsive QA:**
    - Check desktop (`1280x800`) and mobile (`390x844`) layouts for zero clipping, zero horizontal scroll (`scrollWidth <= innerWidth`), and zero console errors.
