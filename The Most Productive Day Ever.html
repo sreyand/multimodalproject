@@ -2119,31 +2119,31 @@ function renderIntro() {
   return '<section class="intro-grid anim">'
     + '<div class="intro-copy">'
     + '<div class="sticker-row">'
-    + '<span class="sticker" style="background:var(--mint)">FULL-DAY BRANCHING STORY</span>'
-    + '<span class="sticker" style="background:var(--sky)">8:30 AM – 11:30 PM</span>'
+    + '<span class="sticker" style="background:var(--mint)">INTERACTIVE DAY SIM</span>'
+    + '<span class="sticker" style="background:var(--sky)">8:30 AM – NIGHT</span>'
     + '</div>'
     + '<h1>The Most Productive <span>Day Ever</span></h1>'
-    + '<p class="lead">Tuesday, 8:30 AM. Sit down with your laptop, your phone, and four everyday productivity tools (<strong>Calendar</strong>, <strong>To-Do List</strong>, <strong>Focus Mode</strong>, and a <strong>Study Timer</strong> chasing a 300-minute daily goal). Manage the day through real emails and texts—then see what actually happened vs. what your apps scored at night.</p>'
+    + '<p class="lead">It’s 8:30 AM on a rainy Tuesday. You’ve got a group presentation at 3:00 PM, a midterm first thing tomorrow morning, and a full productivity setup open on your desk—Calendar, To-Do List, Focus Mode, and a Study Timer. Live out the day across your laptop and phone and see where it takes you.</p>'
     + '<div class="actions">'
-    + btn("Open your laptop & start 8:30 AM →", "start", "", { cls: "btn-primary" })
+    + btn("Open your laptop (8:30 AM) →", "start", "", { cls: "btn-primary" })
     + btn("Browse the 10-Tool Guide", "go-explorer")
     + '</div>'
     + '</div>'
-    + '<aside class="win" aria-label="Tuesday cast and stakes">'
-    + '<div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>TUESDAY BRIEFING</span><span>NO STAT METERS</span></div>'
+    + '<aside class="win" aria-label="Morning desk note">'
+    + '<div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>TUESDAY.NOTES</span><span>8:30 AM</span></div>'
     + '<div class="cast-body">'
     + '<div class="anchors-strip">'
-    + '<div class="anchor-pill"><strong>3:00 PM Today</strong><span>Bio Lab Group 4 presentation</span></div>'
+    + '<div class="anchor-pill"><strong>3:00 PM Today</strong><span>Bio Lab presentation w/ Maya</span></div>'
     + '<div class="anchor-pill"><strong>9:00 AM Tomorrow</strong><span>Bio 204 midterm (Ch. 6-7)</span></div>'
     + '</div>'
-    + '<strong style="font-family:var(--mono);font-size:.75rem;text-transform:uppercase;color:var(--muted)">Who you will hear from today</strong>'
+    + '<strong style="font-family:var(--mono);font-size:.75rem;text-transform:uppercase;color:var(--muted)">On your radar today</strong>'
     + '<div class="cast-list">'
-    + '<div class="cast-row"><span class="cast-ava" style="background:var(--coral)">M</span><div><strong>Maya (Texts)</strong><p>Lab partner on slides 1-2; counting on your Section 3 before 3 PM.</p></div></div>'
-    + '<div class="cast-row"><span class="cast-ava" style="background:var(--mint)">S</span><div><strong>Sam (Texts)</strong><p>Roommate down the hall; asks you out for ramen lunch &amp; dinner.</p></div></div>'
-    + '<div class="cast-row"><span class="cast-ava" style="background:var(--sky)">D</span><div><strong>Devon (Texts)</strong><p>Classmate: sends funny clips by day, quizzes you on Ch. 6-7 by night.</p></div></div>'
-    + '<div class="cast-row"><span class="cast-ava" style="background:var(--sun)">E</span><div><strong>TA Marcus &amp; Elena (Mail)</strong><p>10 AM exam office-hour scope vs. urgent-looking club flyer.</p></div></div>'
+    + '<div class="cast-row"><span class="cast-ava" style="background:var(--coral)">M</span><div><strong>Maya Chen · Messages</strong><p>Lab partner for 3:00 PM; already finished slides 1-2.</p></div></div>'
+    + '<div class="cast-row"><span class="cast-ava" style="background:var(--mint)">S</span><div><strong>Sam · Messages</strong><p>Roommate down the hall who refuses to eat dinner alone.</p></div></div>'
+    + '<div class="cast-row"><span class="cast-ava" style="background:var(--sky)">D</span><div><strong>Devon · Messages</strong><p>Friend from Bio 204 lecture who texts way too much.</p></div></div>'
+    + '<div class="cast-row"><span class="cast-ava" style="background:var(--sun)">E</span><div><strong>Elena · Mail</strong><p>Design Club lead finalizing this week’s spring posters.</p></div></div>'
+    + '<div class="cast-row"><span class="cast-ava" style="background:var(--lilac)">T</span><div><strong>TA Marcus · Mail</strong><p>Bio 204 teaching assistant holding 10:00 AM office hours.</p></div></div>'
     + '</div>'
-    + '<p style="font-size:.82rem;color:var(--muted)">No visible energy bars or trust scores while playing—read the day through your apps, inbox, and texts.</p>'
     + '</div></aside>'
     + '</section>';
 }
@@ -2182,12 +2182,12 @@ function renderDesk() {
   let tourHtml = "";
   if (state.tourStep === 1) {
     tourHtml = '<div class="tour-tip">'
-      + '<span><strong>Tip 1 / 2 · Your Laptop:</strong> Switch apps in the bottom dock (Mail, Calendar, Slides, Notes, To-Do List). Choices live inside whichever app you open and update as time moves—while <strong>Study Timer</strong> tracks toward a 300m daily goal in the top bar.</span>'
-      + '<div class="actions">' + btn("Next: Phone →", "tour-next", "", { cls: "btn-sm btn-primary" }) + btn("Skip", "tour-skip", "", { cls: "btn-sm" }) + '</div>'
+      + '<span><strong>Laptop:</strong> Click icons in the bottom dock (Mail, Calendar, Slides, Notes, To-Do List) to open each app—what you can do updates automatically as the day moves forward.</span>'
+      + '<div class="actions">' + btn("Next →", "tour-next", "", { cls: "btn-sm btn-primary" }) + btn("Skip", "tour-skip", "", { cls: "btn-sm" }) + '</div>'
       + '</div>';
   } else if (state.tourStep === 2) {
     tourHtml = '<div class="tour-tip" style="background:var(--sky)">'
-      + '<span><strong>Tip 2 / 2 · Your Phone:</strong> Open Messages to read texts from Maya, Sam, and Devon—eligible texts give you an action button at the bottom of the phone. Flip <strong>Focus Mode (Do Not Disturb)</strong> ON to block distractions.</span>'
+      + '<span><strong>Phone:</strong> Open Messages to read and reply to friends—when a text ties to work on your laptop, a shortcut button appears at the bottom. Use <strong>Focus Mode</strong> anytime to silence pings.</span>'
       + '<div class="actions">' + btn("Got it ✓", "tour-skip", "", { cls: "btn-sm btn-primary" }) + '</div>'
       + '</div>';
   }
