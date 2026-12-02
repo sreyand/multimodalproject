@@ -1,175 +1,157 @@
-# The Most Productive Day Ever — Full Design & Implementation Plan
+# The Most Productive Day Ever
 
-An interactive web essay, simulation, and field guide exploring **how productivity trackers shape our choices, what real tools get right and wrong, and why no app is a catch-all fix for human life**.
+An interactive web essay, branching full-day desk simulation, and research-backed productivity tool field guide exploring **how productivity trackers shape our daily choices, what real tools get right and wrong, and why automated metrics cannot stand in for human judgment**.
 
-Target file: [`The Most Productive Day Ever.html`](./The%20Most%20Productive%20Day%20Ever.html) (single-file HTML/CSS/JS; uses Google Fonts with clean system fallbacks and zero build tooling).
-
----
-
-## 1. End-to-End Experience Arc
-
-1. **Stage 1 — Interactive Afternoon Simulation (`12:00 PM – 4:00 PM` · ~3–4 Minutes)**
-   - A hands-on, simulated campus workspace (**`THURSDAY.EXE`**) where you schedule blocks, manage live phone pop-ups, complete tactile study/slide tasks, and react to persuasive productivity-tracker nudges across four hours.
-   - Instead of a tiny 3-click quiz, players watch **4 live trackers** (`CAL.APP`, `SHIELD.APP`, `FOCUS.APP`, `CHECK.APP`) update in real time alongside an **unscored human desk scene** (hunger, fatigue, unread texts, clarity).
-2. **Stage 2 — Productivity Tool Field Guide (`explorer`)**
-   - A bright, retro OS card shelf covering **10 real categories of productivity apps (~30 market-leading tools)** with filterable categories (`All`, `Planning`, `Focus`, `Tracking`, `Memory`), tactile spotlight windows, Pros vs. Cons, and peer-reviewed studies where research genuinely applies.
-3. **Stage 3 — Final Takeaway Debrief (`debrief`)**
-   - One focused closing screen synthesizing the ethical catch behind quantified productivity and letting the reader build a personal **"2-Rule Reset."**
+Primary deliverable: [`The Most Productive Day Ever.html`](./The%20Most%20Productive%20Day%20Ever.html) (single-file vanilla HTML/CSS/JS application — zero build steps, zero dependencies).
 
 ---
 
-## 2. Design Language: "Peppy Retro OS"
+## 1. Repository Contents & Setup
 
-Move completely away from muted beige/editorial newspaper styling to a **modern, peppy, retro desktop throwback** (inspired by 90s HyperCard / classic Mac OS windows + clean neo-brutalist UI craft).
+| File | Purpose |
+| :--- | :--- |
+| [`The Most Productive Day Ever.html`](./The%20Most%20Productive%20Day%20Ever.html) | Complete application: Peppy Retro OS stylesheet, 10-tool dataset, simulation engine, dual-device workspace, ending reveal, field guide, and interactive debrief (~3,330 lines). |
+| [`README.md`](./README.md) | Project documentation, architecture reference, gameplay & scoring breakdown, and roadmap for improvements. |
+| [`.gitattributes`](./.gitattributes) | Git line-ending normalization (`* text=auto`). |
 
-### 2.1 Typography
-Load Google Fonts cleanly with reliable fallbacks:
-- **Display Headings (`--display`):** `Bricolage Grotesque` (weights `700`, `800`) — expressive, lively, modern-retro personality.
-- **Body & Controls (`--sans`):** `Plus Jakarta Sans` (weights `400–700`) — crisp, friendly, high readability.
-- **Clocks, App Titles & Stats (`--mono`):** `Space Mono` (weights `400`, `700`) — digital watch, window titlebars, percentages, and scorecard receipts.
+### Running Locally
+No package manager, bundler, or backend is required:
 
-### 2.2 Color Palette (High-Contrast WCAG AA)
-- **Canvas (`--bg`):** `#FFF9EE` warm butter paper with subtle 22px retro dot-grid (`radial-gradient(#DFD5C0 1.25px, transparent 1.25px)`).
-- **Card Surface (`--surface`):** `#FFFFFF` crisp white; soft warm card accent `#FFF3D6` (`--cream`).
-- **Ink & Borders (`--ink`):** `#16181D` deep charcoal-black with crisp **`2px solid #16181D`** frames.
-- **Playful Retro Accents:**
-  - **Sunburst Yellow (`--sun`):** `#FFD447` (Calendars, primary CTAs, stickers)
-  - **Peppy Coral (`--coral`):** `#FF785A` (Blockers, warnings, Cons, timer urgency)
-  - **Retro Mint (`--mint`):** `#5BE3A8` (Lists, Pros, real-life balance)
-  - **Sky Blue (`--sky`):** `#72C3FF` (Memory/workspaces, secondary highlights)
-  - **Soft Lilac (`--lilac`):** `#C9A9FF` (Trackers, AI planners)
-  - **Electric Cobalt (`--cobalt`):** `#2357E8` with `#FFFFFF` text (active filters, selected pills, confirm buttons)
-
-### 2.3 Tactile Component Grammar
-- **Retro Window Chrome (`.win` + `.win-bar`):** Every app card, game stage, and tool spotlight sits inside a rounded `16px` window with a colored titlebar, three classic dots (`coral / yellow / mint`), and monospace app name (`CAL.APP`, `PHONE.EXE`, `FOCUS.APP`).
-- **Offset Shadows & Physical Press:** Cards carry `4px 4px 0 #16181D` shadows (`3px 3px 0` on buttons); hovering lifts slightly (`-1px, -1px`), clicking physically depresses (`translate(2px, 2px)` with `1px 1px 0` shadow).
-- **Sticker Tags & Keycaps:** Category labels and progress counters look like collectible die-cut stickers and tactile keyboard keycaps (`aria-pressed` flips cleanly to Cobalt).
-- **Optional Synthesized Sound (`AudioContext`):** Crisp retro clicks, gentle notification pops, muffled lockdown thuds, and sprint chimes with a persistent Mute toggle (`Sound: On / Off`).
+1. **Direct file open:** Double-click `The Most Productive Day Ever.html` in your file explorer, or open it in any modern browser.
+2. **Local static server (recommended for clean reloads / browser testing):**
+   ```powershell
+   # From the repository root:
+   python -m http.server 18923
+   ```
+   Then visit `http://127.0.0.1:18923/The%20Most%20Productive%20Day%20Ever.html`.
+3. **External runtime dependency:** Loads `Bricolage Grotesque`, `Plus Jakarta Sans`, and `Space Mono` from Google Fonts (`https://fonts.googleapis.com`), with clean system fallbacks (`Segoe UI`, `system-ui`, `SFMono-Regular`, `Consolas`) when offline.
 
 ---
 
-## 3. Part A — Implementation Plan: The Immersive Simulated Afternoon (`12:00 PM – 4:00 PM`)
+## 2. Experience Flow & Scene Architecture
 
-Goal: Feel like playing an actual 3–4 minute afternoon inside four live productivity trackers—never a static multiple-choice test, and never repetitive 10-minute button grinding.
+The application renders a single `#app` root driven by `state.scene` and delegated button clicks (`button[data-action]`):
 
-### 3.1 Persistent Simulation Workspace (Top Dock + Desk Scene)
-Always visible during gameplay, cleanly segmented into two small strips:
-1. **Tracker Dock (4 live app gauges watching you):**
-   - `CAL.APP` (`Schedule %`)
-   - `SHIELD.APP` (`Focus Mode / Alert Score`)
-   - `FOCUS.APP` (`Logged Minutes / 150m Daily Goal`)
-   - `CHECK.APP` (`Completed Tasks / 6`)
-2. **Unscored Desk Status (Visual SVG props + subtle cues—NOT numeric percentages):**
-   - **Analog/Digital Watch:** Advances dynamically (`12:00 → 12:30 → 1:00 ... 4:00 PM`) alongside subtle daylight warmth shifts.
-   - **Lunch / Energy Prop:** Coffee mug & plate if fueled, empty plate & tired screen dim if skipped.
-   - **Phone Prop:** Buzzing unread badge dots vs. locked shield icon.
-
-### 3.2 Visible 6-Item Checklist (Transparent from 12:00 PM)
-Players see all 6 items tracked by `CHECK.APP` upfront so nothing feels hidden:
-1. `Outline group slide`
-2. `Reply to Sam's notes`
-3. `Upload slide by 2:30`
-4. `Cover Quiz Topics 1–3`
-5. `Self-test cold (no notes)`
-6. `Keep 5-day Focus streak (150m)` *(an intentionally tracker-driven box that pressures overwork!)*
-
-### 3.3 Hour-by-Hour Interactive Gameplay (~8–10 Crisp Decisions)
-
-#### **Hour 1 (`12:00 – 1:00 PM`) — `CAL.APP` Interactive Schedule Builder**
-- **UI:** A two-slot noon planner (`12:00–12:30` and `12:30–1:00`) where you place **2 thirty-minute blocks** (or one loose `60m "Study"` block) from quick clickable tiles:
-  - `Lunch with Sam (30m)`
-  - `Outline group slide (30m)`
-  - `Quiz Topic 1 prep (30m)`
-  - `Loose "Study" block (60m)`
-- **Simulation outcome:** Click **`Start Noon Hour →`** to watch the hour play out:
-  - Packing `Slide + Topic 1` gives `CAL.APP` `100%` and `+60m` focus, while leaving you hungry (`energy = "low"`, adding slight mental drag later).
-  - Putting `Lunch + Outline` gives `CAL.APP` `90%` (`+30m` focus), fuels your energy, and keeps Sam happy.
-  - Using a vague `60m "Study"` block stalls for 15 minutes (`+45m` actual focus, `CAL.APP` `65%`).
-
-#### **Hour 2 (`1:00 – 2:00 PM`) — `SHIELD.APP` + Live Phone Pop-Ups**
-- **Step 2A (Choose your Blocker Rule):** Pick **`No Blocker`**, **`Filter Feeds Only`**, or **`Full Lockdown (60m)`**.
-- **Step 2B (Playable `PHONE.EXE` Feed — only if not in Lockdown):**
-  - Two quick realistic pop-ups arrive mid-hour:
-    1. **1:15 PM (`Loop App`):** *"Trending 3-min clip — just one?"* -> Clicking **`Open app`** triggers a fast animated timer drain (`-20m` lost down the scroll hole, `SHIELD.APP` docks points); clicking **`Swipe away`** holds focus (`+0m` lost).
-    2. **1:35 PM (`Sam Text`):** *"Need your half of the lab notes before my 2:00 lab!"* -> Choose **`Send notes (-10m)`** (`CHECK.APP` ticks ✓) or **`Ignore for timer`**.
-  - **Under `Full Lockdown`:** The phone screen shows a glowing **`100% LOCKDOWN STREAK`** shield while an unanswered badge quietly ticks (`Sam · Held until 2:00`), letting you feel both the streak high and the social cost.
-
-#### **Hour 3 (`2:00 – 3:00 PM`) — `FOCUS.APP` Desk Sprint + Interactive Mini-Tasks**
-Split cleanly into two 30-minute interactive blocks (zero repetitive `+10m` spam):
-- **2:00 – 2:30 PM (`Group Slide Deadline`):**
-  - A compact **`SLIDE_DECK.APP`** card showing your missing pieces (`Outline`, `Partner Chart`). If you skipped lunch (`energy === "low"`), brain fog makes assembly take `25m` instead of `15m`—leaving less spare prep time before `2:30`! Click **`Assemble & Upload Slide`** to beat the `2:30` clock.
-- **2:30 – 3:00 PM (`Quiz Study Mini-Interaction`):**
-  - Choose **how** you study for the remaining block:
-    1. **`Highlighter Sprint (+30m)`:** Click once to skim notes smoothly—easy, fast, fills `FOCUS.APP` cleanly, adds zero real recall confidence.
-    2. **`Closed-Notes Recall (+30m)`:** Launches **2 quick 5-second interactive flashcard flips** right inside the desk window! Answering/flipping both lets the player *feel* why retrieval feels slower and harder than highlighting, while locking in Topics 2–3.
-    3. **`Quick Review + 15m Courtyard Walk (+15m)`:** Reviews briefly, then steps outside—visibly recharging your Desk Energy prop while `FOCUS.APP` stalls 15 minutes behind target.
-
-#### **Hour 4 (`3:00 – 4:00 PM`) — The Temptation Nudge ("Goodhart Moment")**
-- Just before class/wrap-up (`3:00 PM` study hall or final prep hour before a `4:00 PM` quiz):
-  - An urgent dark/yellow **`FOCUS.APP` Streak Alert** pops up:
-    > *"You're at 120 / 150 minutes! Keep studying straight to 4:00 PM or lose your 5-day Focus Streak!"*
-- **Final Choice:**
-  - **`Push straight to 4:00 PM (Protect Streak)`:** Hits `150/150m` (`FOCUS.APP 100%`, `CHECK.APP` ticks the streak box ✓), leaving you visibly wiped out.
-  - **`Stop at 3:35, grab snack & breathe`:** Breaks the app streak (`FOCUS.APP` docks you!), walks into the `4:00 PM` quiz calm, fed, and mentally sharp.
-
-### 3.4 End-of-Afternoon Report Card (`4:00 PM`) & Dual-Lens Reveal
-1. **Score Card Screen:** Displays the 4 colorful tracker gauges (`CAL.APP`, `SHIELD.APP`, `FOCUS.APP`, `CHECK.APP`) + neutral prompt: *"Would you want tomorrow afternoon to look like today?"* (`Heck yes` / `Meh` / `No way`).
-2. **Dynamic Reveal Screen:**
-   - Adapts headline accurately whether all 4 scores are high (`85%–100%`), low (`40%–65%`), or split—never assuming scores "disagreed" if they all cheered.
-   - Left Window (**What Trackers Saw**): Dynamic receipt copy per tracker reflecting actual choices (`hadLunch`, `blocker`, `recall`, `streakPush`).
-   - Right Window (**What Actually Happened**): Clear human reality badges (`Memory Retention`, `Energy & Food`, `Teammate Sam`, `Recovery`).
-   - Supports **`Compare with previous run`** when replayed so classes or players can test `"All-Streak Grind"` vs. `"Human Balance"` side-by-side.
+1. **`intro` (`renderIntro`)**
+   - Minimal centered title screen (`INTERACTIVE DAY SIM` · `8:30 AM - NIGHT`) with **Start →** (`go-blurb`) and **Browse the 10-Tool Guide** (`go-explorer`).
+2. **`blurb` (`renderBlurb`)**
+   - Sets up the central question inside `TUESDAY_830AM.TXT` (*"How much do productivity apps actually help?"*) and introduces your desk setup (`Calendar`, `To-Do List`, `Focus Mode`, `Study Timer`) before clicking **Open your laptop (8:30 AM) →** (`start`).
+3. **`desk` (`renderDesk`)**
+   - Opens with a blurred, centered 2-step onboarding modal (`tourStep`: `1` Laptop Dock → `2` Phone Apps & Focus Mode → `0` Dismissed).
+   - Main workspace features a live clock, urgent unread indicator, **Sound On/Off** Web Audio toggle, **Tool Field Guide** jump, **Start over** reset, desk ambience props (`Hot Coffee`, `Ramen`, `Dinner Out`, `Desk Takeout`, `TA Tips`), toast banner, and two interactive devices side-by-side: **MacBook** + **iPhone**.
+4. **`ending` (`renderEnding`) — Two-Beat Reveal**
+   - **Beat 1 (`helpVerdict === null`):** Blocks scores behind `TUESDAY_NIGHT_CHECKIN.TXT` and asks: *"Before checking the numbers — did these tools actually help today?"* (`Yes` / `Mixed` / `No`).
+   - **Beat 2 (`helpVerdict !== null`):** Responds with a tailored headline reacting to both your gut answer and actual performance, displaying **What Actually Happened** (5 real-life outcome cards) side-by-side against **What Your 4 Apps Graded** (4 percentage cards + optional `Compare with previous Tuesday`).
+5. **`explorer` (`renderExplorer`) — 10-Tool Field Guide**
+   - Filterable card shelf (`All (10)`, `Planning (4)`, `Focus (2)`, `Tracking (2)`, `Memory (2)`) with spotlight modal pages, peer-reviewed research panels, and a **Save to toolkit (up to 3)** bookmark state carried into the debrief.
+6. **`debrief` (`renderDebrief`) — Main Takeaway & 2-Rule Reset**
+   - Synthesizes `01 · Trade-Offs`, `02 · Blind Spots`, and `03 · The Catch`, followed by **`MY_TOOLKIT_RULE.TXT`**: two pill selectors generating a personalized rule sentence plus an optional reflection textarea.
 
 ---
 
-## 4. Part B — Productivity Tool Field Guide (`explorer`)
+## 3. Simulation Mechanics & Dual-Device Design
 
-Replaces repetitive sequential debrief pages with a colorful **Retro Cartridge Shelf + Spotlight Window**.
+The simulation models a single busy college Tuesday from **`8:30 AM` (`now = 0`)** to **`11:30 PM+` (`now >= 900`)**. Ambient sky warmth shifts across `morning`, `noon` (`12:00 PM+`), `sunset` (`4:30 PM+`), and `night` (`6:30 PM+`, automatically switching both the MacBook and iPhone into Dark Mode `.is-night`).
 
-### 4.1 Shelf & Spotlight UX
-- **Shelf Grid (`selectedId === null`):** Filterable keycap pills (`All 10`, `Planning 4`, `Focus 2`, `Tracking 2`, `Memory 2`), progress badge (`Explored X/10`), and colorful retro cards featuring geometric SVG icons, 1-line hooks, and market-leading app chips.
-- **Spotlight Window (`selectedId !== null`):** Clicking any card opens a roomy single-window view (`← Back to all 10 tools`, `← Prev / Next →`) containing:
-  1. Target problem + Market-leading app pills
-  2. **`Best at` / `Watch out for`** highlight pills
-  3. Side-by-side **`+ Pros`** (Mint) vs. **`- Cons`** (Coral) cards
-  4. **Research Check panel** (included *only* where real studies apply; interactive toggles upfront without trivia gates)
-  5. **`★ Save to toolkit (up to 3)`** button passed into the Final Debrief.
+### 3.1 MacBook Apps (`state.activeApp`)
+* **Mail (`mail`):**
+  * `8:02 AM` — **TA Marcus**: 10:00–11:00 AM Bio 204 office hours (`go_ta`, `55m`, closes at `11:15 AM` / `now = 165`) that unlock Ch. 7 exam scope tips in `Notes`.
+  * `8:22 AM` — **Elena (Design Club)**: "Urgent" club flyer font tweak before noon (`chores_elena`, `35m`, closes at `12:00 PM` / `now = 210`).
+  * `1:45 PM` (`now >= 315`) — **Prof. Lin**: 1 undergraduate molecular lab interview spot due at **`5:00 PM`** (`reply_lin`, `35m`). Held silently behind Focus Mode if enabled, though still replyable if you manually open Mail and click Prof. Lin's thread.
+* **Calendar (`calendar`):**
+  * Shows the Tuesday agenda (`10:00 AM` TA Hours, `12:30 PM` Midday, `3:00 PM` Bio Lab Presentation, `5:00 PM` Prof. Lin Cutoff, `6:30 PM` Dinner / Night Sprint, `10:00 PM` Sleep Target).
+  * Offers `plan_board` (`20m` color-coding + 18 subtasks before noon), midday/dinner phone shortcuts, `replan_cal` (`35m` evening tidy-up), and late-night shutdown (`night_sleep`).
+* **Slides (`slides`):**
+  * Progresses `Section 3` for the `3:00 PM` Bio Lab Presentation through `slidesProgress` `0 → 1 (50m) → 2 (45m) → 3 (35m)`.
+  * If finished before `1:20 PM` (`now < 290`), guides you naturally into Bio Notes, `wait_midday` (to `12:30 PM`), or `wait_prepres` (to `1:20 PM`) so early work never warps past lunch or Maya's alert.
+  * At `1:20 PM` (`now >= 290`), **Maya Chen** flags uncalibrated Tuesday numbers; you can `sync_maya` (`25m`, yielding `Synced Win` if `slidesProgress >= 2`), brush her off (`brush_maya` → `solo_rush`), or bail (`bail_slides` → `missed`).
+  * `finish_pres` (`now >= 290`) credits `+25m` of rehearsal focus and completes the `3:00 PM` seminar cleanly.
+* **Notes (`notes`):**
+  * Progressive study stages that never repeat identical buttons:
+    * `soloStep 0`: **Sketch Ch. 6 pathways from memory** (`50m`)
+    * `soloStep 1`: **Test yourself cold on Ch. 7 loops / triggers** (`50m`)
+    * `soloStep 2` (optional once): **Run one quick 25m timed mock free-response** (`quiz_polish`, `25m`)
+    * Passive highlighting (`skim_notes`, `45m`) progresses across 2 capped passes (*Highlight Ch. 6–7* → *Re-read highlights*), updating `passiveMins` without improving `studyDepth`.
+  * Afternoon fresh-air walk (`walk_reset`, `35m`, available `3:40 PM – 6:10 PM`), `7:15 PM` Discord quiz with Devon (`quiz_devon`, `55m`), and late-night push (`night_grind`, up to `11:30 PM`) vs. clean sleep (`night_sleep`).
+* **To-Do List (`tasks`):**
+  * Shares `getTodoItems()` (`4` items initially, `5` once Prof. Lin's open email is visible). Demonstrates how task lists grant the exact same `+1` checkmark for trivial chores as for a 25% midterm.
 
-### 4.2 Complete 10-Category Dataset (`TOOL_CATEGORIES`)
+### 3.2 iPhone (`state.phoneApp` + `state.phoneView` + `Focus Mode`)
+The smartphone on the right of the desk includes a live **Home Screen**, persistent 5-tab bottom bar (`Home · Msgs · Timer · To-Do · Cal`), and a top **Focus Mode** switch (`toggle-lockbox`):
 
-| # | Category | Group | Market Leaders | Best At / Watch Out For | Research Check (Where Applicable) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Calendars & Time-Blockers** | Planning | Google Calendar, Notion Calendar, Sunsama | Beats starting paralysis / Breaks on surprise delays & overbooking | **Baker et al. (2019):** Scheduling boosted Quiz 1 (`+~1 pt / 15`), faded by finals ([DOI](https://doi.org/10.1007/s11162-018-9521-3)) |
-| 2 | **To-Do Lists & Task Apps** | Planning | Todoist, TickTick, Apple Reminders | Clears intrusive mental loops / Weights trivial & deep tasks equally | **Masicampo & Baumeister (2011):** Concrete planning quieted unfinished-task distraction ([PubMed](https://pubmed.ncbi.nlm.nih.gov/21668124/)) |
-| 3 | **Kanban Boards & Workspaces** | Planning | Notion, Trello, Asana | Big multi-step workflows / Tinkering with templates instead of working | *Practical trade-off card (no forced study)* |
-| 4 | **App & Website Blockers** | Focus | Opal, Freedom, Cold Turkey | Silencing scroll traps / Rigid rules colliding with normal daily life | **Castelo et al. (2025):** Interactive toggle: `90%+` active users improved vs. `119/467` kept 10+ days ([PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC11834938/)) |
-| 5 | **Focus & Interval Timers** | Focus | Forest, Pomofocus, Focus Keeper | Bounded work sprints / Strict forced intervals (e.g., Pomodoro) ignoring fatigue | **Göksu et al. (2026):** `176` students; self-chosen breaks matched forced timers in comprehension with higher energy ([PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC13405840/)) |
-| 6 | **Time & Screen Trackers** | Tracking | RescueTime, Toggl Track, Apple Screen Time | Exposing time leaks / Counting chair minutes identically for deep vs. shallow work | **Roediger & Karpicke (2006):** Toggle `5m` vs. `1 week`: rereading feels fluent, recall wins `61%` to `40%` ([PDF](https://psychnet.wustl.edu/memory/wp-content/uploads/2018/04/Roediger-Karpicke-2006_PsychSci.pdf)) |
-| 7 | **Habit Trackers & Streaks** | Tracking | Habitica, Streaks, Finch | Week-1 habit sparks / Turning enjoyable play into guilt-driven quotas | **Etkin (2016):** Six experiments; counting raised short-term output while lowering enjoyment & intrinsic motivation ([JCR](https://academic.oup.com/jcr/article-abstract/42/6/967/2359337)) |
-| 8 | **Active Recall & Note Tools** | Memory | Anki, Quizlet, Obsidian | Testing true memory retention / Setup friction & huge card backlogs | **Roediger & Karpicke (2006):** Retrieval practice (`61%`) beats passive rereading (`40%`) after 1 week |
-| 9 | **Body-Doubling & Focus Audio** | Memory | Focusmate, Brain.fm, Endel | Gentle solo company without metrics / Reliance on exact setup/cost | *Practical trade-off card (no forced study)* |
-| 10 | **AI Auto-Schedulers** | Planning | Motion, Reclaim, Clockwise | Auto-reshuffling shifting tasks / Turning every spare 20 min into labor | *Practical & ethical trade-off card (no forced study)* |
+* **Messages (`messages`):**
+  * **Maya Chen:** `8:14 AM` starter, `1:20 PM` calibration emergency (`sync_maya` bridge), and post-3 PM fallout (`apologize_maya`, `35m`, if `missed` or `late`).
+  * **Sam (Roommate):** `12:30 PM` ramen invite (`lunch_sam` `35m`, `lunch_snack` `15m`, or `lunch_skip` `10m`) and `5:30 PM` Taco Tuesday dinner invite (`dinner_clean` to `7:30 PM`, `dinner_late` to `8:15 PM`, or `dinner_skip`).
+  * **Devon:** Morning robotics lab fail clip (`watch_clip` `35m` scroll trap vs. `ignore_clip`), `7:15 PM` Discord Ch. 6–7 quizzing invite (`quiz_devon`), and late-night short video scrolling (`night_scroll` → `12:45 AM` revenge scroll ending).
+* **Study Timer (`timer`):**
+  * Displays `CURRENT STREAK`, `maxStreak`, and progress toward the `300m` daily goal.
+  * Stepping away for Sam's lunch, dinner, a walk, or Devon's clip calls `breakStreak(reason)`, visibly displaying a red break warning (`"Streak dropped to 0m after ..."`). Late at night (`9:00 PM+`), lets you keep pushing toward `300m` or stop and sleep.
+* **To-Do List (`todo`) & Calendar (`calendar`):**
+  * Mobile companion views backed by `getTodoItems()` and `getCalendarRows()`, letting you clear morning chores or jump straight to laptop apps / Sam's texts.
+* **Focus Mode (`state.lockbox`):**
+  * Silences `Messages` behind `"Messages Paused (Focus Mode)"` while leaving **Home**, **Study Timer**, **To-Do**, and **Calendar** usable.
+  * Can silently hide Maya (`1:20 PM`), Prof. Lin (`1:45 PM`), and Devon (`7:15 PM`) alerts while active, revealing held alerts when toggled OFF (`usedFocusMode` remains recorded).
 
 ---
 
-## 5. Part C — Final Main Takeaway Debrief (`debrief`)
+## 4. Outcome & Verdict Evaluation (`evaluateOutcomes()`)
 
-One bright, scannable synthesis page tying the simulation and field guide together:
-1. **Headline:** `No productivity tool is a catch-all—keep human judgment in charge`
-2. **Three Color-Topped Synthesis Cards:**
-   - **01 · Trade-Offs:** Every tool solves one narrow bottleneck and introduces a blind spot.
-   - **02 · Blind Spots:** Apps count minutes, checkboxes, and alerts because software cannot sense fatigue, true understanding, or human priorities.
-   - **03 · Ethical Catch:** Never let a streak counter or daily score decide whether your day had worth.
-3. **Interactive Closer (`MY_TOOLKIT_RULE.TXT`):**
-   - Two pill rows (**1. Keep one habit a tool genuinely helps with** + **2. Ignore the app score whenever...**) updating a live rule sentence + optional reflection box, linked alongside `← Back to Tool Guide` and `Replay the afternoon`.
+At night's end, five real-life outcomes are evaluated alongside four independent app scores:
+
+* **5 Real-Life Outcomes:**
+  1. `3:00 PM Bio Presentation`: `Synced Win` / `Solo Scramble` / `Late Submission` / `Left Maya Hanging`
+  2. `Tomorrow's 9 AM Midterm`: `Ready (Quizzed + Slept)` (`studyDepth >= 2` + `clean_sleep`) / `Sleep-Thin Prep` / `Partial Prep` / `Highlights Only` / `Unprepared`
+  3. `Prof. Lin's 5 PM Lab Spot`: `Strong Pitch Sent` / `Rushed Pitch Sent` (when drained from skipping lunch + dinner + walk) / `Missed 5:00 PM Cutoff`
+  4. `Sleep & Headspace`: `Human & Rested` / `Hanging In` / `Wired & Exhausted` / `Late Video Scroll (12:45 AM)`
+  5. `Maya, Sam & Devon`: `Connected` / `Mixed Signals` / `Isolated / Strained`
+* **4 Automated App Scores:**
+  1. **CALENDAR:** `100%` if `scheduledBoard` (`20m`), `90%` if `reorganizedLater`, else `75%`.
+  2. **TO-DO LIST:** Percentage of actual visible checkboxes completed (`todoCount / todoTotal`, `4` or `5`).
+  3. **FOCUS MODE / BLOCKER:** `100%` if ending with Focus Mode `ON`, `85%` if toggled during the day (`usedFocusMode`), `40%` if `devonClipWatched`, else `65%`.
+  4. **STUDY TIMER:** `Math.min(100, Math.round((focusMins / 300) * 100))`, with copy conditioned on `nightOutcome`, `streakWipedCount`, and `focusMins` (no false streak-wipe accusations when no breaks occurred).
 
 ---
 
-## 6. Verification Checklist (When Building the Full Simulation)
+## 5. Field Guide Dataset (`TOOL_CATEGORIES`)
 
-1. **Simulation Integrity:**
-   - Test all combinations across Hours 1–4 (`CAL.APP` block combinations, `SHIELD.APP` pop-ups, `FOCUS.APP` slide/flashcard/walk flows, and Hour-4 streak nudge) for valid clock times, zero `NaN` scores, and consistent 6-item checklist tracking.
-   - Confirm dynamic Reveal copy accurately adapts to high-scoring (`85–100%`), low-scoring, and balanced runs, and `Compare with previous run` preserves Run 1 cleanly across replay.
-2. **Visual, Responsive & Interactive QA:**
-   - Verify Google Fonts load gracefully with system fallbacks.
-   - Verify desktop (`1280x800`) and mobile (`390x844`) rendering across all 4 simulation hours, interactive flashcards/phone pop-ups, all 10 Field Guide spotlight views, and Final Debrief—confirming zero console errors, zero clipped cards, and zero horizontal overflow (`scrollWidth <= innerWidth`).
+| # | Category | Group | Example Tools | Research / Practical Note |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | **Calendars & Time-Blockers** | Planning | Google Calendar, Notion Calendar, Sunsama | Baker et al. (2019), *Research in Higher Education* ([DOI](https://doi.org/10.1007/s11162-018-9521-3)) |
+| 2 | **To-Do Lists & Task Apps** | Planning | Todoist, TickTick, Apple Reminders | Masicampo & Baumeister (2011), *J. Personality & Social Psych* ([PubMed](https://pubmed.ncbi.nlm.nih.gov/21668124/)) |
+| 3 | **Kanban Boards & Workspaces** | Planning | Notion, Trello, Asana | Practical rule of thumb (10-minute setup cap) |
+| 4 | **App & Website Blockers** | Focus | Opal, Freedom, Cold Turkey | Castelo et al. (2025), *PNAS Nexus* ([PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC11834938/)) |
+| 5 | **Focus & Interval Timers** | Focus | Forest, Pomofocus, Focus Keeper | Göksu, Wiradhany, & de Bruin (2026), *Behavioral Sciences* ([PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC13405840/)) |
+| 6 | **Time & Screen Trackers** | Tracking | RescueTime, Toggl Track, Apple Screen Time | Roediger & Karpicke (2006), *Psychological Science* (`5 min` vs `1 week` toggle) ([PDF](https://psychnet.wustl.edu/memory/wp-content/uploads/2018/04/Roediger-Karpicke-2006_PsychSci.pdf)) |
+| 7 | **Habit Trackers & Streaks** | Tracking | Habitica, Streaks, Finch | Etkin (2016), *Journal of Consumer Research* ([JCR](https://academic.oup.com/jcr/article-abstract/42/6/967/2359337)) |
+| 8 | **Active Recall & Note Tools** | Memory | Anki, Quizlet, Obsidian | Roediger & Karpicke (2006), `61%` vs `40%` retention bars |
+| 9 | **Body-Doubling & Focus Audio** | Memory | Focusmate, Brain.fm, Endel | Practical rule of thumb (use only to start, skip paid friction) |
+| 10 | **AI Auto-Schedulers** | Planning | Motion, Reclaim, Clockwise | Practical rule of thumb (protect unscheduled rest buffers) |
+
+---
+
+## 6. Design Craft & Technical Details
+
+* **Visual System:** Butter-paper `#FFF9EE` background with 22px dot-grid, `2px solid #16181D` borders, crisp `3px–4px` hard drop shadows, macOS-style window bars/dock, and iPhone Dynamic Island/home-widget chrome.
+* **Audio Synthesizer (`playCue`):** Pure Web Audio `AudioContext` triangle-wave cues (`click`, `ping`, `win`) requiring zero external audio assets.
+* **Accessibility:** Semantic headings (`h1`/`h2`), `aria-pressed` states, `aria-modal="true"` on the onboarding guide, `prefers-reduced-motion` fallback, and automatic focus restoration (`[data-focus]`) across view updates.
+
+---
+
+## 7. Places for Improvement & Future Roadmap
+
+1. **Persist Progress in `localStorage`:**
+   - Currently refreshing the browser wipes `state`, `previousRun`, starred toolkit tools, and the user's written reflection. Saving `state` + `previousRun` to `localStorage` (with a clean reset on **Start over**) would protect runs across accidental reloads.
+2. **Checked-In Automated Test Suite:**
+   - The repo currently ships only the single HTML file without an automated test runner. Checking in a lightweight Node simulation/smoke suite (plus optional Playwright desktop/mobile `390×844` layout checks) would protect timeline triggers, ending copy, and responsive grids as new branches are added.
+3. **Study Timer Target Tension Balance:**
+   - On a thorough balanced Tuesday (`go_ta` + `slides` + `reply_lin` + `quiz_devon`), players regularly hit `300m–370m / 300m` by `9:30–10:00 PM` even while taking meals and a walk. Tuning `STREAK_TARGET` (e.g., to `330m–360m`) or slightly trimming per-block focus minutes would make the Study Timer's temptation to skip lunch or push to `11:30 PM` bite much harder.
+4. **Evening Window Decoupling (`dinner_clean` / `walk_reset` / `replan_cal`):**
+   - Right now choosing **Dinner w/ Sam** (`dinner_clean`, `"To 7:30 PM"`) immediately jumps the clock from `5:30 PM` to `7:30 PM`. If the player hasn't reorganized their evening calendar (`replan_cal`) or walked (`walk_reset`) before `5:30 PM`, jumping straight to `7:30 PM` closes the `3:40–6:10 PM` / `3:00–6:30 PM` windows. Splitting `5:30–6:30 PM` study/prep from the `6:30–7:30 PM` meal would preserve evening flexibility.
+5. **Interactive Micro-Play Inside `Notes` & `Devon's Clip`:**
+   - Making Ch. 6 / Ch. 7 recall inside `Notes` feature 2 quick interactive mini-flashcards (instead of a single summary action click), and giving Devon's `0:42` clip / `12:45 AM` scroll a brief in-phone `Loop` feed micro-moment, would deepen tactile engagement.
+6. **Richer `Compare with previous Tuesday` Diffs:**
+   - Expanding `previousRun` comparison in `renderEnding()` to compare **real-life outcomes** (`Maya, Sam & Devon`, `Sleep`, `Lin Lab Spot`, `Streak wipes`) alongside the 4 app scores would make second runs even more illuminating.
+7. **Keyboard & Screen-Reader Polish:**
+   - Add `Escape` key handling to close the 2-step desk onboarding tour (`tourStep = 0`) and Field Guide spotlight (`ex-close`), arrow-key navigation across `.mac-dock` and `.ios-tabbar`, and `aria-live="polite"` on `.desk-toast` so urgent messages announce cleanly to screen readers.
+8. **Exportable `MY_TOOLKIT_RULE.TXT` Artifact:**
+   - Add a **Copy my rule** button (and/or printable summary style) on the final Debrief screen so students and workshop readers can keep their custom 2-Rule Reset and starred tools.
