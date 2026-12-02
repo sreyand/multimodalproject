@@ -321,8 +321,8 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   border-radius: 10px;
   overflow: hidden;
   display: grid;
-  grid-template-rows: auto 1fr auto auto;
-  min-height: 515px;
+  grid-template-rows: auto 1fr auto;
+  min-height: 525px;
   color: #1D1D1F;
   font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", sans-serif;
 }
@@ -358,7 +358,7 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 }
 .is-night .mac-timer-pill { background: rgba(255, 132, 107, .22); color: #FF9A84; }
 
-.mac-workspace { padding: 10px 10px 8px; display: grid; }
+.mac-workspace { padding: 11px 11px 8px; display: grid; }
 .mac-appwin {
   background: #FFFFFF;
   border-radius: 10px;
@@ -366,7 +366,7 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   box-shadow: 0 8px 20px rgba(0,0,0,.12);
   overflow: hidden;
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto 1fr auto;
 }
 .is-night .mac-appwin {
   background: #1E1F25;
@@ -393,10 +393,10 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .mac-traffic i:nth-child(2) { background: #FEBC2E; }
 .mac-traffic i:nth-child(3) { background: #28C840; }
 
-.mac-appbody { padding: 11px 12px; font-size: .83rem; overflow: hidden; }
+.mac-appbody { padding: 13px 14px; font-size: .84rem; overflow-y: auto; display: grid; align-content: start; gap: 10px; }
 
 /* Realistic Mac App Views */
-.mail-split { display: grid; grid-template-columns: 185px minmax(0, 1fr); gap: 10px; min-height: 176px; }
+.mail-split { display: grid; grid-template-columns: 185px minmax(0, 1fr); gap: 10px; min-height: 220px; }
 .mail-list { border-right: 1px solid rgba(0,0,0,.08); padding-right: 8px; display: grid; gap: 4px; align-content: start; }
 .is-night .mail-list { border-right-color: rgba(255,255,255,.09); }
 .mail-item {
@@ -491,26 +491,16 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .task-tag { font-size: .67rem; font-family: var(--mono); padding: 1px 6px; border-radius: 5px; background: rgba(0,0,0,.07); }
 .is-night .task-tag { background: rgba(255,255,255,.12); }
 
-/* Integrated Story Decision Panel inside Laptop */
-.mac-story {
-  margin: 0 10px 8px;
-  padding: 12px 14px;
-  border-radius: 11px;
-  background: rgba(255,255,255,.94);
-  border: 1px solid rgba(0,0,0,.14);
-  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+/* Native In-App Action Bar & First-Run Onboarding Tooltip */
+.app-actions {
+  padding: 10px 14px;
+  background: #F8F9FB;
+  border-top: 1px solid rgba(0,0,0,.09);
   display: grid;
-  gap: 9px;
+  gap: 7px;
 }
-.is-night .mac-story {
-  background: rgba(30, 32, 41, .95);
-  border-color: rgba(255,255,255,.14);
-}
-.story-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.story-act { font-family: var(--mono); font-size: .69rem; font-weight: 700; text-transform: uppercase; color: #2357E8; letter-spacing: .04em; }
-.is-night .story-act { color: #93C5FD; }
-.story-prompt { font-size: .9rem; line-height: 1.45; }
-.story-prompt strong { font-weight: 700; }
+.is-night .app-actions { background: #25262F; border-top-color: rgba(255,255,255,.1); }
+.app-actions-label { font-family: var(--mono); font-size: .68rem; font-weight: 700; text-transform: uppercase; opacity: .65; }
 .choice-list { display: grid; gap: 6px; }
 .choice-btn {
   width: 100%;
@@ -526,11 +516,13 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   transition: transform .08s ease, border-color .12s ease, background-color .12s ease;
 }
 .choice-btn:hover { border-color: #2357E8; background: #F4F8FF; transform: translateY(-1px); }
+.choice-btn.hi { border-color: #2357E8; background: #EFF5FF; }
 .is-night .choice-btn { background: #2A2D39; border-color: #3E4354; color: #F4F4F7; }
 .is-night .choice-btn:hover { border-color: #60A5FA; background: #31394F; }
+.is-night .choice-btn.hi { border-color: #60A5FA; background: #283552; }
 .choice-copy { display: grid; gap: 1px; }
-.choice-copy strong { font-size: .86rem; }
-.choice-copy span { font-size: .76rem; opacity: .74; }
+.choice-copy strong { font-size: .85rem; }
+.choice-copy span { font-size: .75rem; opacity: .74; }
 .choice-dur {
   flex: none;
   font-family: var(--mono);
@@ -542,6 +534,35 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   color: #1D4ED8;
 }
 .is-night .choice-dur { background: #263A63; color: #93C5FD; }
+
+.tour-tip {
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: var(--border);
+  background: var(--sun);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: .86rem;
+}
+.desk-toast {
+  padding: 6px 11px;
+  border-radius: 9px;
+  background: rgba(255,255,255,.85);
+  border: 1.5px solid rgba(22,24,29,.22);
+  font-size: .8rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.phase-night .desk-toast { background: rgba(34,37,48,.88); border-color: rgba(255,255,255,.16); color: #F3F4F6; }
+.desk-toast.urgent { background: #FFF0CC; border-color: #D97706; color: #78350F; }
+.phase-night .desk-toast.urgent { background: #3B2D18; border-color: #F59E0B; color: #FDE68A; }
 
 /* macOS Dock */
 .mac-dock {
@@ -584,7 +605,7 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   place-items: center;
 }
 
-/* Realistic iOS iPhone Dupe */
+/* Realistic iOS iPhone Dupe (Inbox -> Thread + Bottom Action Dock) */
 .iphone {
   background: #1B1C20;
   border-radius: 30px;
@@ -594,15 +615,15 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   display: grid;
 }
 .ios-screen {
-  background: linear-gradient(180deg, #F5F7FB 0%, #ECEFF6 100%);
+  background: #FFFFFF;
   border-radius: 22px;
   overflow: hidden;
   display: grid;
-  grid-template-rows: auto auto auto 1fr;
+  grid-template-rows: auto auto 1fr auto;
   color: #1C1C1E;
   font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", sans-serif;
 }
-.is-night .ios-screen { background: linear-gradient(180deg, #161820 0%, #111218 100%); color: #F2F2F7; }
+.is-night .ios-screen { background: #121318; color: #F2F2F7; }
 .ios-status {
   display: flex;
   justify-content: space-between;
@@ -617,55 +638,73 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  padding: 7px 11px;
+  padding: 6px 11px;
   margin: 2px 9px 6px;
   border-radius: 12px;
-  background: #FFFFFF;
-  border: 1px solid rgba(0,0,0,.08);
-  font-size: .74rem;
+  background: #F2F4F8;
+  border: 1px solid rgba(0,0,0,.07);
+  font-size: .73rem;
 }
-.is-night .ios-focus-bar { background: #232530; border-color: rgba(255,255,255,.1); }
+.is-night .ios-focus-bar { background: #1E202B; border-color: rgba(255,255,255,.09); }
 .ios-focus-btn {
   border: 0;
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: .7rem;
+  font-size: .69rem;
   font-weight: 700;
-  background: #E5E7EB;
+  background: #E2E5EC;
   color: #1F2937;
 }
 .ios-focus-btn[aria-pressed="true"] { background: #4F46E5; color: #FFFFFF; }
-.ios-tabs {
-  display: flex;
-  gap: 4px;
-  padding: 0 9px 7px;
-  overflow-x: auto;
-}
-.ios-tab {
+
+.ios-inbox-wrap { padding: 4px 12px 10px; display: grid; gap: 6px; align-content: start; overflow-y: auto; }
+.ios-app-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; padding: 2px 0 4px; }
+.ios-inbox-list { display: grid; }
+.ios-msg-row {
+  width: 100%;
+  text-align: left;
   border: 0;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: rgba(0,0,0,.06);
-  font-size: .69rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.is-night .ios-tab { background: rgba(255,255,255,.09); color: #D1D5DB; }
-.ios-tab.active { background: #007AFF; color: #FFF; }
-.ios-body { padding: 8px 10px 12px; display: grid; gap: 7px; align-content: start; max-height: 410px; overflow-y: auto; }
-.ios-banner {
-  padding: 8px 10px;
-  border-radius: 12px;
-  background: rgba(255,255,255,.92);
-  border: 1px solid rgba(0,0,0,.08);
-  box-shadow: 0 2px 6px rgba(0,0,0,.05);
+  border-bottom: 1px solid rgba(0,0,0,.07);
+  background: transparent;
+  padding: 9px 2px;
   display: grid;
-  gap: 2px;
-  font-size: .76rem;
+  grid-template-columns: 10px 34px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
 }
-.is-night .ios-banner { background: #242632; border-color: rgba(255,255,255,.09); }
-.ios-banner-top { display: flex; justify-content: space-between; font-size: .68rem; font-weight: 700; opacity: .75; }
-.ios-banner.urgent { border-left: 3px solid #FF3B30; }
+.is-night .ios-msg-row { border-bottom-color: rgba(255,255,255,.08); }
+.ios-msg-row:hover { background: rgba(0,0,0,.03); }
+.is-night .ios-msg-row:hover { background: rgba(255,255,255,.04); }
+.ios-unread-dot { width: 8px; height: 8px; border-radius: 50%; background: #007AFF; }
+.ios-msg-ava {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: .82rem;
+  color: #16181D;
+}
+.ios-msg-meta { display: grid; gap: 1px; min-width: 0; }
+.ios-msg-top { display: flex; justify-content: space-between; align-items: baseline; font-size: .78rem; }
+.ios-msg-time { font-size: .68rem; opacity: .55; }
+.ios-msg-prev { font-size: .73rem; opacity: .72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.ios-chat-wrap { display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+.ios-chat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(0,0,0,.08);
+  background: #F9FAFC;
+  font-size: .8rem;
+  font-weight: 700;
+}
+.is-night .ios-chat-head { background: #1B1D26; border-bottom-color: rgba(255,255,255,.09); }
+.ios-back-btn { border: 0; background: transparent; color: #007AFF; font-weight: 600; font-size: .78rem; padding: 2px 4px; }
+.ios-thread { padding: 10px; display: grid; gap: 7px; align-content: start; overflow-y: auto; max-height: 295px; }
 .ios-bubble {
   padding: 7px 10px;
   border-radius: 13px;
@@ -673,21 +712,46 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   line-height: 1.38;
   max-width: 90%;
 }
-.ios-bubble.them { background: #E5E5EA; color: #111; justify-self: start; border-bottom-left-radius: 4px; }
+.ios-bubble.them { background: #E9E9EB; color: #111; justify-self: start; border-bottom-left-radius: 4px; }
 .is-night .ios-bubble.them { background: #2C2D38; color: #F3F4F6; }
 .ios-bubble.me { background: #007AFF; color: #FFF; justify-self: end; border-bottom-right-radius: 4px; }
+
+.ios-action-dock {
+  padding: 9px 10px 11px;
+  background: #F4F6FA;
+  border-top: 1px solid rgba(0,0,0,.09);
+  display: grid;
+  gap: 5px;
+}
+.is-night .ios-action-dock { background: #1C1E28; border-top-color: rgba(255,255,255,.1); }
+.ios-act-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: .76rem;
+  font-weight: 700;
+  background: #007AFF;
+  color: #FFFFFF;
+  text-align: center;
+}
+.ios-act-btn:hover { background: #0066D6; }
+.ios-act-btn.sec { background: #E3E7F0; color: #1D1E22; }
+.is-night .ios-act-btn.sec { background: #2E3240; color: #E5E7EB; }
+
 .ios-lock-screen {
-  margin: 4px 0;
-  padding: 16px 12px;
-  border-radius: 14px;
+  margin: 10px;
+  padding: 20px 14px;
+  border-radius: 16px;
   background: linear-gradient(160deg, #312E81, #1E1B4B);
   color: #EEF2FF;
   text-align: center;
   display: grid;
-  gap: 8px;
+  gap: 9px;
+  align-content: center;
 }
-.ios-lock-screen strong { font-size: .88rem; }
-.ios-lock-screen p { font-size: .74rem; color: #C7D2FE; }
+.ios-lock-screen strong { font-size: .92rem; }
+.ios-lock-screen p { font-size: .75rem; color: #C7D2FE; }
 
 /* Ending & App Verdict */
 .ending-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -1213,32 +1277,35 @@ function freshState() {
   return {
     scene: "intro",
     now: 0, // minutes after 8:30 AM (0 = 8:30 AM, 900 = 11:30 PM)
-    node: "act1_open",
-    resumeNode: null,
+    tourStep: 1, // 1 = laptop tooltip, 2 = phone tooltip, 0 = done
     activeApp: "mail", // mail | calendar | slides | notes | tasks
-    selectedMail: "maya",
-    phoneTab: "banners", // banners | maya | sam | devon | elena
-    lockbox: false,
+    selectedMail: "ta",
+    phoneView: "inbox", // inbox | maya | sam | devon
+    unread: { maya: true, sam: false, devon: false },
+    toast: "8:30 AM — Open your laptop apps or check your phone messages to start the day.",
+    toastUrgent: false,
+    lockbox: false, // Do Not Disturb / Focus Mode
     scheduledBoard: false,
     choresDone: false,
     taVisited: false,
-    slidesProgress: 0, // 0 blank -> 1 outline -> 2 drafted -> 3 polished
-    slidesOutcome: "pending", // synced | solo_rush | late | missed
-    mayaState: "open", // open | held | helped | rushed | missed | apologized
+    slidesProgress: 0, // 0 blank -> 1 rough -> 2 drafted -> 3 polished
+    slidesOutcome: "pending", // pending | synced | solo_rush | late | missed
+    mayaState: "none", // none | held | open | helped | rushed | missed | apologized
     linState: "none", // none | held | open | applied_good | applied_rush | missed
     lunch: "none", // none | with_sam | snack | skipped
     dinner: "pending", // pending | clean_hour | stayed_late | skipped
+    devonClip: "none", // none | pending | watched | ignored
     devonClipWatched: false,
     studyMode: "none", // none | devon_quiz | solo_recall | passive_skim
-    studyDepth: 0, // genuine understanding built
+    studyDepth: 0,
     passiveMins: 0,
     afternoonBreak: false,
     reorganizedLater: false,
-    nightOutcome: "pending", // clean_sleep | midnight_grind | revenge_scroll
+    nightOutcome: "pending", // pending | clean_sleep | midnight_grind | revenge_scroll
     focusMins: 0,
     curStreak: 0,
     maxStreak: 0,
-    emailsRead: ["maya"],
+    emailsRead: ["ta"],
     soundOn: true,
     showCompare: false,
     explorer: {
@@ -1327,18 +1394,6 @@ function playCue(kind) {
 function getEmails() {
   const list = [
     {
-      id: "maya",
-      from: "Maya Chen",
-      time: "8:14 AM",
-      subj: "Bio Lab Group 4 Deck — Section 3",
-      unread: !state.emailsRead.includes("maya"),
-      body: state.slidesOutcome === "missed"
-        ? "I went ahead and presented Section 3 myself at 3:00. Can we talk tonight about splitting lab cleanups more fairly?"
-        : state.mayaState === "helped"
-        ? "Thank you for catching those Friday calibration numbers with me! Section 3 looks super sharp now."
-        : "Hey! Finished my intro + methods slides (1-2). Could you build Section 3 results before our 3:00 PM seminar?"
-    },
-    {
       id: "ta",
       from: "TA Marcus (Bio 204)",
       time: "8:02 AM",
@@ -1353,10 +1408,12 @@ function getEmails() {
       from: "Elena (Design Club)",
       time: "8:22 AM",
       subj: "URGENT: spring flyer font tweak by noon?",
-      unread: !state.emailsRead.includes("elena"),
+      unread: !state.emailsRead.includes("elena") && !state.choresDone && state.now < 210,
       body: state.choresDone
-        ? "Sent! You're a lifesaver—poster went to campus print cleanly."
-        : "Hey!! Could you swap the header font and export a PNG before noon? Totally fine whenever, just looks super urgent with caps lol."
+        ? "Got your PNG! Sent cleanly to campus print."
+        : state.now >= 210
+        ? "No worries—went ahead and sent the original version to campus print at noon."
+        : "Hey!! Could you swap the header font and export a PNG before noon? Would be super helpful before lunch!"
     }
   ];
   if (state.linState !== "none") {
@@ -1369,7 +1426,7 @@ function getEmails() {
       body: state.linState === "applied_good"
         ? "Sent! Your crisp note connecting today's calibration work to Prof. Lin's assay got queued smoothly for Friday interviews."
         : state.linState === "applied_rush"
-        ? "Sent quickly at the wire. A bit generic since you were fried—still beats silence, though barely."
+        ? "Sent quickly right before 5:00 PM. A bit generic since you were drained—still better than silence."
         : state.linState === "missed"
         ? "Window closed at 5:00 PM today. Sorry—we filled the Friday interview slots!"
         : "A spot opened in my spring molecular lab. Reply by 5:00 PM today with one paragraph on a dataset you recently analyzed."
@@ -1381,670 +1438,490 @@ function getEmails() {
 function getPhoneThreads() {
   const isTired = state.lunch === "skipped" || (state.lunch === "snack" && state.now > 420);
   const maya = [
-    ["them", "morning! just uploaded slides 1-2. Section 3 is yours before 3pm :)"]
+    ["them", "8:14 AM · morning! slides 1-2 are up. Section 3 is yours before our 3pm seminar :)"]
   ];
-  if (state.mayaState === "held" || state.mayaState === "rushed" || state.mayaState === "helped" || state.mayaState === "missed" || state.mayaState === "apologized") {
-    maya.push(["them", "1:20 PM: WAIT—Section 3 uses Tuesday's uncalibrated table instead of Friday's!! Don't export yet, can u check?"]);
+  if (state.mayaState === "open" || state.mayaState === "held" || state.mayaState === "rushed" || state.mayaState === "helped" || state.mayaState === "missed" || state.mayaState === "apologized") {
+    maya.push(["them", "1:20 PM · WAIT—Section 3 uses Tuesday's uncalibrated numbers instead of Friday's! Can u check Slides before 3?"]);
   }
   if (state.mayaState === "helped") {
-    maya.push(["me", "on it! pulling Friday's sheet now — fixed!"]);
-    maya.push(["them", "lifesaver. we're synced for 3:00!!"]);
+    maya.push(["me", "on it—pulled Friday's calibration sheet and fixed!"]);
+    maya.push(["them", "lifesaver!! we're locked in for 3:00!"]);
   } else if (state.mayaState === "rushed") {
-    maya.push(["me", "jammed rn—gonna patch solo before 3!"]);
+    maya.push(["me", "jammed rn—gonna patch solo right before 3!"]);
   } else if (state.slidesOutcome === "missed") {
-    maya.push(["them", "3:35 PM: had to wing Section 3 alone up there. rough."]);
+    maya.push(["them", "3:35 PM · had to wing Section 3 alone up there. pretty frustrating."]);
   }
   if (state.mayaState === "apologized") {
-    maya.push(["me", "Maya I'm really sorry about today. I overpacked my apps and dropped the ball."]);
-    maya.push(["them", "appreciate you owning it. let's sync better next lab."]);
+    maya.push(["me", "Maya I'm really sorry about today. I got lost managing everything else and let you down."]);
+    maya.push(["them", "appreciate you saying that. let's check in earlier next lab."]);
   }
 
   const sam = [
-    ["them", "rainy Tuesday vibes. don't forget to actually eat like a human today"]
+    ["them", "8:20 AM · rainy Tuesday vibes. remember to actually step away for food today"]
   ];
   if (state.now >= 235) {
-    sam.push(["them", "12:30 PM: heading for spicy ramen with hall crew—35m break?"]);
+    sam.push(["them", "12:30 PM · heading for spicy ramen with hall crew—want to grab lunch for 35m?"]);
     if (state.lunch === "with_sam") {
-      sam.push(["me", "yes!! starving. give me 2 mins"]);
-      sam.push(["them", "solid call. actual food > desk misery"]);
+      sam.push(["me", "yes!! starving, give me 2 mins"]);
+      sam.push(["them", "solid call. hot ramen > staring at screens"]);
     } else if (state.lunch === "snack") {
-      sam.push(["me", "grabbing iced coffee + bar at desk, catch u later"]);
+      sam.push(["me", "grabbing iced coffee + granola bar at my desk"]);
     } else if (state.lunch === "skipped") {
-      sam.push(["me", "can't break streak rn, grinding through"]);
-      sam.push(["them", "bro your timer doesn't pay your blood sugar"]);
+      sam.push(["me", "can't pause my Study Timer rn, staying locked in"]);
+      sam.push(["them", "man that timer doesn't care about your blood sugar"]);
     }
   }
-  if (state.now >= 530) {
+  if (state.now >= 535) {
     sam.push(["them", state.lunch === "skipped"
-      ? "5:30 PM: you skipped lunch and haven't moved since 8am. 6:30 hall dinner. one hour. come."
-      : "5:30 PM: hall crew is doing Taco Tuesday 6:30-7:30, you in?"
+      ? "5:30 PM · you skipped lunch and haven't moved since morning. 6:30 Taco Tuesday, one hour. come."
+      : "5:30 PM · floor crew is doing Taco Tuesday 6:30-7:30, in?"
     ]);
     if (state.dinner === "clean_hour") {
-      sam.push(["me", "in 6:30-7:30 sharp, then hitting exam recall!"]);
+      sam.push(["me", "in 6:30-7:30 sharp, then finishing exam prep!"]);
     } else if (state.dinner === "stayed_late") {
-      sam.push(["me", "yeah I needed a real night off—lost track til 8:15 haha"]);
+      sam.push(["me", "needed a real night off—lost track til 8:15 haha"]);
     } else if (state.dinner === "skipped") {
-      sam.push(["me", "ordering food to my desk, cramming solo"]);
-      sam.push(["them", "alright... don't fry your brain tonight man"]);
+      sam.push(["me", "ordering food to my desk, studying through"]);
+      sam.push(["them", "alright... try not to burn out tonight"]);
     }
   }
 
   const devon = [
-    ["them", "bio 204 midterm tomorrow 9am is gonna be nasty. might do no-notes quiz tonight at 7:45 if u want in"]
+    ["them", "8:05 AM · bio 204 midterm tomorrow 9am looks brutal. might test each other tonight around 7:30 if u want"]
   ];
+  if (state.devonClip === "pending" || state.devonClip === "watched") {
+    devon.push(["them", "BRO watch this 0:42 robotics lab fail clip lmao"]);
+  }
   if (state.devonClipWatched) {
-    devon.push(["them", "BRO watch this robotics lab fail reel lol [0:42]"]);
-    devon.push(["me", "wait how did that turn into 30 mins of clips"]);
+    devon.push(["me", "wait how did watching one clip turn into 35 minutes"]);
   }
   if (state.now >= 645) {
-    devon.push(["them", "7:45 PM: hopping on Discord for 50m no-notes Ch 6-7 flashcards. in or hiding in highlights?"]);
+    devon.push(["them", "7:15 PM · hopping on Discord to quiz each other on Ch 6-7 with notes shut—in?"]);
     if (state.studyMode === "devon_quiz") {
-      devon.push(["me", isTired ? "brain is soup rn but logging on anyway!" : "on it—let's drill regulation pathways cold."]);
+      devon.push(["me", isTired ? "brain feels cooked rn but hopping on!" : "down—let's test the hard pathways cold."]);
     } else if (state.studyMode === "solo_recall") {
-      devon.push(["me", "going solo blank-page recall tonight, good luck!"]);
+      devon.push(["me", "quizzing myself solo on blank paper tonight, good luck!"]);
     } else if (state.studyMode === "passive_skim") {
-      devon.push(["me", "gonna just highlight my slides fast tonight"]);
-      devon.push(["them", "careful haha highlights lie to you at 9am"]);
+      devon.push(["me", "just highlighting my slides to get through everything"]);
+      devon.push(["them", "watch out haha—highlighting feels easy til the exam starts"]);
     }
   }
 
-  const elena = [
-    ["them", "design club: sent mail about flyer header alignment! anytime before noon works!"]
-  ];
-  if (state.choresDone) {
-    elena.push(["me", "swapped + exported PNG!"]);
-    elena.push(["them", "speed demon!! thanks!"]);
-  }
-
-  const banners = [];
-  if (state.mayaState === "held" || (state.mayaState === "open" && state.now >= 290)) {
-    banners.push({ who: "Maya Chen · Messages", time: "1:20 PM", text: "Section 3 uses uncalibrated Tuesday table! Check before 3:00!", urgent: true });
-  }
-  if (state.linState === "held" || state.linState === "open") {
-    banners.push({ who: "Mail · Prof. Lin", time: "1:45 PM", text: "Undergrad Lab Spot — 1-para pitch due 5:00 PM today.", urgent: true });
-  }
-  if (state.now >= 645 && state.studyMode === "none") {
-    banners.push({ who: "Devon · Bio 204", time: "7:45 PM", text: "Starting closed-book Ch 6-7 quiz—want in?", urgent: false });
-  }
-  if (banners.length === 0) {
-    banners.push({ who: "FocusChain Timer", time: fmtClock(state.now), text: state.focusMins + "m / 300m daily goal logged.", urgent: false });
-  }
-
-  return { banners, maya, sam, devon, elena };
+  return { maya, sam, devon };
 }
 
-function getSceneSpec() {
+function advanceDay(mins, isFocusWork) {
+  const prev = state.now;
+  state.now += mins;
+  if (isFocusWork) addFocus(mins);
+  state.toastUrgent = false;
+
+  if (isFocusWork && state.now >= 35 && state.now < 210 && state.devonClip === "none") {
+    if (!state.lockbox) {
+      state.devonClip = "pending";
+      state.unread.devon = true;
+      state.toast = "📱 " + fmtClock(state.now) + " — Devon sent a funny video on your phone.";
+      state.toastUrgent = true;
+      playCue("ping");
+    }
+  }
+  if (state.now >= 210 && state.devonClip === "pending") {
+    state.devonClip = "ignored";
+    state.unread.devon = false;
+  }
+
+  if (state.now >= 240 && state.now < 315 && state.lunch === "none" && prev < 240) {
+    state.unread.sam = true;
+    state.toast = "📱 12:30 PM — Sam texted: “Spicy ramen run?”";
+    state.toastUrgent = true;
+    playCue("ping");
+  }
+
+  if (state.now >= 290 && state.now < 390 && state.mayaState === "none") {
+    if (state.lunch === "none" && state.now >= 305) {
+      state.lunch = "skipped";
+      state.unread.sam = false;
+    }
+    if (state.lockbox) {
+      state.mayaState = "held";
+      state.unread.maya = true;
+    } else {
+      state.mayaState = "open";
+      state.unread.maya = true;
+      state.toast = "📱 " + fmtClock(state.now) + " — Urgent text from Maya about Section 3!";
+      state.toastUrgent = true;
+      playCue("ping");
+    }
+  }
+
+  if (state.now >= 315 && state.now < 510 && state.linState === "none") {
+    if (state.lockbox) {
+      state.linState = "held";
+    } else {
+      state.linState = "open";
+      state.toast = "✉️ " + fmtClock(state.now) + " — New Mail from Prof. Lin (Lab spot closes 5:00 PM).";
+      state.toastUrgent = true;
+      playCue("ping");
+    }
+  }
+
+  if (state.now >= 390 && state.slidesOutcome === "pending") {
+    if (state.lunch === "none") { state.lunch = "skipped"; state.unread.sam = false; }
+    if (state.slidesProgress >= 2 && state.mayaState === "helped") {
+      state.slidesOutcome = "synced";
+      state.toast = "🎉 3:00 PM Presentation complete — Maya: “we crushed Section 3!”";
+    } else if (state.slidesProgress >= 2) {
+      state.slidesOutcome = "solo_rush";
+      state.toast = "⏱ 3:00 PM Presentation done — Section 3 went up rough without syncing Maya.";
+      state.toastUrgent = true;
+    } else if (state.slidesProgress === 1) {
+      state.slidesOutcome = "late";
+      state.toast = "😬 3:00 PM hit — unfinished Section 3 went in late/messy.";
+      state.toastUrgent = true;
+    } else {
+      state.slidesOutcome = "missed";
+      state.mayaState = "missed";
+      state.toast = "💥 3:00 PM passed — Maya had to solo Section 3 without you.";
+      state.toastUrgent = true;
+    }
+    if (state.mayaState === "open" || state.mayaState === "held") state.mayaState = "missed";
+    state.unread.maya = true;
+    playCue("ping");
+  }
+
+  if (state.now >= 510 && (state.linState === "open" || state.linState === "held")) {
+    state.linState = "missed";
+    state.toast = "⏰ 5:00 PM — Prof. Lin's research application window closed.";
+  }
+
+  if (prev < 540 && state.now >= 540 && state.now < 675 && state.dinner === "pending") {
+    state.unread.sam = true;
+    state.toast = "📱 5:30 PM — Sam texted about 6:30 PM Taco Tuesday.";
+    state.toastUrgent = true;
+    playCue("ping");
+  }
+
+  if (prev < 600 && state.now >= 600 && !state.toast) {
+    state.toast = "🌙 6:30 PM — Night arrives; Mac & iPhone switch to Dark Mode.";
+  }
+
+  if (prev < 645 && state.now >= 645 && state.now < 795 && state.studyMode === "none") {
+    if (state.dinner === "pending") { state.dinner = "skipped"; state.unread.sam = false; }
+    if (!state.lockbox) {
+      state.unread.devon = true;
+      state.toast = "📱 7:15 PM — Devon texted: “Quiz each other on Ch 6-7?”";
+      playCue("ping");
+    }
+  }
+
+  if (prev < 750 && state.now >= 750) {
+    state.toast = "🌙 " + fmtClock(state.now) + " — Late night: wrap up in Calendar/Notes, keep pushing the Study Timer, or unwind on your phone.";
+  }
+
+  if (state.now >= 900 && state.nightOutcome === "pending") {
+    state.nightOutcome = "midnight_grind";
+    state.scene = "ending";
+    playCue("win");
+  }
+}
+
+function getAppActions(appId) {
+  const actions = [];
   const drained = state.lunch === "skipped" && state.dinner === "skipped" && !state.afternoonBreak;
-  const hungOut = state.lunch === "with_sam";
 
-  switch (state.node) {
-    case "act1_open":
-      return {
-        act: "Act I · Morning Setup",
-        title: "8:30 AM — Coffee's hot. Four apps are waiting.",
-        prompt: "Your Tuesday desk is set: Maya expects Section 3 of the Bio Lab slides before 3:00 PM, TA Marcus has exam office hours at 10:00 AM, and Elena tagged a Design Club flyer 'URGENT'. How do you open the day?",
-        choices: [
-          ["plan_board", "Color-code DayGrid Calendar & 18 subtasks", "Makes your Tuesday look crystal clear before starting real work.", "40m"],
-          ["clear_elena", "Clear Elena's club flyer & 4 easy inbox chores", "Turns bright red badges green right away (+2 CheckOff tasks).", "35m"],
-          ["dive_slides", "Open Slides and draft Section 3 right now", "Start the hardest deliverable cold while energy is high.", "50m"],
-          ["prep_office", "Prep 2 sharp questions & hit TA Marcus's 10 AM hours", "Walk across campus to find out what tomorrow's midterm actually tests.", "75m"]
-        ]
-      };
-    case "act1_after_setup":
-      return {
-        act: "Act I · Morning Momentum",
-        title: (state.scheduledBoard ? "Your calendar looks immaculate" : "Your inbox badges are gone") + "—and zero slides are written.",
-        prompt: "It's " + fmtClock(state.now) + ". TA Marcus's 10:00 AM exam office hours start soon, and Section 3 is still a blank white canvas.",
-        choices: [
-          ["go_ta", "Walk to TA Marcus's 10:00 AM Office Hours", "Narrow down Ch. 6-7 before guessing what to study tonight.", "60m"],
-          ["start_slides_lock", "Flip LockBox ON & dive straight into Slides", "Silences your phone completely and pushes Section 3 forward.", "55m"],
-          ["start_slides_open", "Leave phone open & start Section 3 Slides", "Stay reachable while drafting—testing your willpower.", "55m"]
-        ]
-      };
-    case "act1_after_slides":
-      return {
-        act: "Act I · Early Headway",
-        title: "Section 3 already has real bones at " + fmtClock(state.now) + ".",
-        prompt: "Starting early opened breathing room. TA Marcus opens BioHall 204 at 10:00 AM, or you can keep pushing ahead.",
-        choices: [
-          ["go_ta", "Walk over to TA Marcus's Office Hours", "Get insider clarity on tomorrow's 9:00 AM midterm.", "60m"],
-          ["finish_slides_early", "Stay in Slides & polish Section 3 to 90%", "Almost locks down 3:00 PM before noon.", "45m"],
-          ["start_bio_early", "Switch to Bio Ch. 6 Notes & test yourself", "Knock out early recall while morning focus is crisp.", "50m"]
-        ]
-      };
-    case "evt_devon_clip":
-      return {
-        act: "Mid-Block Interruption · Phone Buzzes",
-        title: "Devon drops a hilarious clip right beside your keyboard.",
-        prompt: "With LockBox left OFF, your iPhone lights up mid-draft: Devon sent a 42-second campus robotics fail, and Design Club chat has 14 replies.",
-        choices: [
-          ["watch_clip", "Watch 'just for 5 minutes'", "Laughs feel good—and quietly eat 35 minutes off your morning.", "35m spiral"],
-          ["swipe_away", "Lock phone face-down & finish your draft", "Stings slightly to resist, keeps Section 3 moving.", "25m focus"]
-        ]
-      };
-    case "act2_midmorning": {
-      const choices = [];
-      if (state.slidesProgress < 2) {
-        choices.push(["mid_slides", "Commit to building Section 3 Slides now", "Builds out charts and talking points before lunchtime.", "60m"]);
+  if (appId === "mail") {
+    if (state.selectedMail === "ta") {
+      if (state.now < 165 && !state.taVisited) {
+        actions.push(["do", "go_ta", "Prep 2 questions & walk to TA Marcus Office Hours", "Find out exactly what tomorrow's midterm emphasizes.", "55m", true]);
+      } else if (state.taVisited) {
+        actions.push(["jump-app", "notes", "Open TA Marcus Tips in Notes →", "View his Ch. 7 focus guide in Notes.", "Notes", false]);
+      }
+    } else if (state.selectedMail === "elena") {
+      if (state.now < 210 && !state.choresDone) {
+        actions.push(["do", "chores_elena", "Swap flyer header & clear 4 quick inbox tasks", "Clear small requests first for quick morning momentum.", "35m", false]);
+      }
+    } else if (state.selectedMail === "lin") {
+      if (state.now < 510 && (state.linState === "open" || state.linState === "none")) {
+        actions.push(["do", "reply_lin", "Write & send 1-paragraph Lab Assistant pitch", drained ? "Write a quick pitch even though your head feels foggy." : "Send a clear, sharp pitch before the 5 PM cutoff.", "35m", true]);
+      }
+    }
+  } else if (appId === "calendar") {
+    if (!state.scheduledBoard && state.now < 210) {
+      actions.push(["do", "plan_board", "Map & color-code your whole Tuesday schedule", "Break tasks into clean blocks so nothing sneaks up on you.", "40m", false]);
+    }
+    if (state.now >= 240 && state.now < 315 && state.lunch === "none") {
+      actions.push(["jump-phone", "sam", "Check Sam's 12:30 ramen text on Phone →", "Respond to Sam's lunch invite.", "Messages", true]);
+    }
+    if (state.now >= 390 && state.now < 600 && !state.reorganizedLater) {
+      actions.push(["do", "replan_cal", "Reorganize tonight's study schedule blocks", "Tidy up your evening calendar to feel back in control.", "35m", false]);
+    }
+    if (state.now >= 540 && state.now < 675 && state.dinner === "pending") {
+      actions.push(["jump-phone", "sam", "Check Sam's 6:30 dinner text on Phone →", "Reply to Sam in Messages.", "Messages", true]);
+    }
+    if (state.now >= 600 && state.now < 750) {
+      actions.push(["jump-app", "notes", "Open Midterm Notes for evening studying →", "Head to Notes for Ch. 6-7 prep.", "Notes", false]);
+    }
+    if (state.now >= 750 && state.nightOutcome === "pending") {
+      actions.push(["do", "night_sleep", "Shut down laptop at 10 PM & get 8 hours sleep", "Pack your bag and call it a night.", "Sleep 10 PM", true]);
+    }
+  } else if (appId === "slides") {
+    if (state.now < 390 && state.slidesOutcome === "pending") {
+      if (state.mayaState === "open") {
+        actions.push(["do", "sync_maya", "Sync Friday calibration sheet with Maya", "Verify the chart numbers together before 3:00 PM.", "25m", true]);
+        actions.push(["do", "brush_maya", "Message Maya 'jammed rn, I'll check right before 3'", "Keep your current momentum and check later.", "0m", false]);
+      }
+      if (state.slidesProgress === 0) {
+        actions.push(["do", "slides_50", "Draft Section 3 results slides", "Get the main analysis onto slides first.", "50m", false]);
+      } else if (state.slidesProgress === 1) {
+        actions.push(["do", "slides_45", "Build charts & speaker notes", "Flesh out Section 3 ahead of seminar.", "45m", false]);
+      } else if (state.slidesProgress === 2) {
+        actions.push(["do", "slides_35", "Polish Section 3 layout & flow", "Clean up slides before 3:00 PM.", "35m", false]);
+      } else if (state.mayaState === "helped") {
+        actions.push(["do", "finish_pres", "Run final rehearsal & present at 3:00 PM", "Practice speaking transitions before seminar.", "To 3:35 PM", true]);
       } else {
-        choices.push(["mid_slides", "Tighten Section 3 charts & speaker notes", "Brings your half of the 3:00 PM presentation to near-done.", "45m"]);
+        actions.push(["do", "finish_pres", "Finalize & present Section 3 at 3:00 PM", "Lock slides in for the 3:00 PM seminar.", "To 3:35 PM", false]);
       }
-      choices.push(["mid_bio_recall", "Closed-notes active recall on Bio Ch. 6", "Write questions from memory—slower, genuinely sticks.", "60m"]);
-      choices.push(["mid_bio_skim", "Highlight & skim Bio Ch. 6 slides smoothly", "Fast, low-friction, keeps FocusChain climbing steadily.", "55m"]);
-      if (!state.choresDone) {
-        choices.push(["mid_elena_clean", "Clean up Elena's flyer + minor task cleanup", "Clears lingering club guilt before noon.", "45m"]);
+      if (state.now >= 315) {
+        actions.push(["do", "bail_slides", "Ask Maya to cover Section 3 solo & focus on tomorrow's exam", "Save presentation prep time and shift straight to midterm.", "Skip 3 PM", false]);
       }
-      return {
-        act: "Act II · Late Morning Stretch",
-        title: "One focused block left before lunchtime (" + fmtClock(state.now) + ").",
-        prompt: "CheckOff keeps nudging unfinished tasks while the sun climbs outside. Where do you put the next hour?",
-        choices
-      };
+    } else {
+      actions.push(["jump-app", "notes", "Switch to Bio Midterm Notes →", "Focus on tomorrow's 9:00 AM exam.", "Notes", true]);
+      if (state.linState === "open" && state.now < 510) {
+        actions.push(["jump-mail", "lin", "Check Prof. Lin's 5 PM Lab Spot in Mail →", "Reply before the 5:00 PM cutoff.", "Mail", false]);
+      }
     }
-    case "act2_lunch":
-      return {
-        act: "Act II · 12:30 PM Breakpoint",
-        title: "Sam knocks on your doorframe: “Spicy ramen run?”",
-        prompt: "Your stomach's starting to notice it's past noon. Meanwhile, FocusChain flashes a warning on your menu bar: leaving your desk resets your active focus streak to zero.",
-        choices: [
-          ["lunch_sam", "Step away & eat real ramen with Sam", "Resets your head and feeds you properly; FocusChain wipes your streak.", "35m"],
-          ["lunch_snack", "Grab iced coffee + protein bar back to desk", "Quick fuel that keeps the clock tighter—caffeine fades later.", "15m"],
-          ["lunch_skip", "Wave Sam off & guard the timer streak", "Zero break minutes lost; quietly sets up a mid-afternoon wall.", "0m break"]
-        ]
-      };
-    case "act3_early_afternoon":
-      return {
-        act: "Act III · Early Afternoon Commit",
-        title: fmtClock(state.now) + " — Locking in before the 3:00 PM seminar.",
-        prompt: "Less than two hours until presentation time. Commit your next hour block (your phone sits right beside you on " + (state.lockbox ? "LockBox SILENCED" : "Alerts OPEN") + "):",
-        choices: [
-          ["pm_finish_slides", "Fast-forward 60m on Section 3 Slides", "Push the deck toward final export.", "60m"],
-          ["pm_study_bio", "Fast-forward 60m into Bio Midterm Notes", "Get ahead on tomorrow's 9:00 AM exam material.", "60m"],
-          ["pm_organize", "Tidy Calendar blocks & tasks for the evening", "Feels organized while burning pre-presentation margin.", "45m"]
-        ]
-      };
-    case "evt_maya_urgent":
-      return {
-        act: "Act III · Live Interruption (1:30 PM)",
-        title: "Your phone buzzes urgently: Maya spotted a dataset mismatch.",
-        prompt: "Mid-block, Maya's iMessage lights up: “WAIT—Section 3 uses Tuesday's uncalibrated table instead of Friday's!! Don't export yet, can you fix it with me?”",
-        choices: [
-          ["help_maya", "Pause everything & sync Friday's numbers with Maya", "Saves the presentation accuracy; cuts 25m off solo cramming.", "25m"],
-          ["brush_maya", "Reply 'jammed right now, I'll check right before 3'", "Protects your block while leaving Maya stressed.", "0m"]
-        ]
-      };
-    case "act3_lockbox_reveal":
-      return {
-        act: "Act III · LockBox Trade-Off (2:15 PM)",
-        title: "Deep focus worked—your phone shows 'LockBox: 2 Held Notifications'.",
-        prompt: "LockBox kept you completely undisturbed for an hour. Two dimmed alerts sit behind the Focus Lock Screen (`Maya Chen`, `Mail: Prof. Lin`), and the 3:00 PM seminar is 45 minutes away.",
-        choices: [
-          ["unlock_check", "Turn LockBox OFF & check what you missed", "Reveals Maya's 1-hour-old crisis and Prof. Lin's urgent email immediately.", "Check now"],
-          ["stay_locked", "Keep LockBox locked until after 3:00 PM", "Stay distraction-free through presentation time—blind to both threads.", "Stay silent"]
-        ]
-      };
-    case "act3_pre_pres": {
-      const cleanPath = state.slidesProgress >= 2 && state.mayaState === "helped";
-      if (cleanPath) {
-        return {
-          act: "Act III · Calm Before 3:00 PM",
-          title: "Section 3 is synced with Maya and exported cleanly.",
-          prompt: "It's " + fmtClock(state.now) + ". You actually have 35 calm minutes before walking into seminar—and Prof. Lin's 5:00 PM research email just landed in Mail.",
-          choices: [
-            ["rehearse_clean", "Run a calm 20m spoken rehearsal with Maya", "Makes your 3:00 PM delivery effortless and confident.", "45m total"],
-            ["lin_early", "Answer Prof. Lin's Lab Assistant email right now", "Write a sharp, thoughtful pitch before presentation rush.", "45m total"]
-          ]
-        };
-      }
-      return {
-        act: "Act III · Pre-Presentation Crunch (" + fmtClock(state.now) + ")",
-        title: state.mayaState === "missed" ? "You head into 3:00 PM completely blind to Maya's message."
-          : state.slidesProgress < 2 ? "3:00 PM is closing in fast—and Section 3 isn't built yet."
-          : "Only minutes left to reconcile Maya's Section 3 mismatch.",
-        prompt: "How do you handle the final stretch into the 3:00 PM Bio Lab presentation?",
-        choices: [
-          ["solo_scramble", "Adrenaline-sprint a quick solo fix before 3:00", "Submits on time—messy details or missed nuances if rushed.", "40m"],
-          ["late_rebuild", "Rebuild the numbers properly even if you turn in late", "Accurate work handed in slightly past the 3:00 PM mark.", "50m"],
-          ["let_maya_cover", "Text Maya you're drowning and ask her to solo Section 3", "Protects your evening prep at real cost to Maya's trust.", "35m"]
-        ]
-      };
+  } else if (appId === "notes") {
+    if (state.now >= 645 && state.now < 795 && state.studyMode === "none") {
+      actions.push(["do", "quiz_devon", "Join Devon's 50m quiz session (notes closed)", "Test each other out loud across Ch. 6-7 on Discord.", "55m", true]);
     }
-    case "act4_aftermath": {
-      const crashed = state.lunch === "skipped";
-      const presDesc = state.slidesOutcome === "synced"
-        ? "3:00 PM presentation went smoothly—Maya texted 'we crushed that'."
-        : state.slidesOutcome === "solo_rush"
-        ? "You barely forced Section 3 across the finish line at 2:58—rough around the edges."
-        : state.slidesOutcome === "late"
-        ? "Turning slides in late got awkward glares up front, though the data held up."
-        : "Maya had to improvise your half alone at 3:00. Her post-class silence says everything.";
-      const linVisible = !state.lockbox && state.linState !== "applied_good" && state.linState !== "missed";
-      const choices = [];
-      if (linVisible) {
-        choices.push(["lin_reply", "Write Prof. Lin's 5:00 PM research pitch carefully", state.lunch === "with_sam" ? "Clear-headed pitch connecting today's work." : "Brain feels foggy—might read a bit rushed.", "35m"]);
-      } else if (state.linState === "held") {
-        choices.push(["unlock_lin_late", "Check LockBox? Too late? Unlock & see Prof. Lin's 5 PM pitch", "Still 45 minutes left before the 5:00 PM cutoff if you move now.", "35m"]);
-      }
-      choices.push(["walk_reset", "Step outside for real air & food before dusk", "Zero timer minutes—resets afternoon brain fog cleanly.", "35m"]);
-      choices.push(["grind_bio", "Stay at desk & start Bio Ch. 6 Notes now", crashed ? "Vision blurs slightly from zero lunch, yet timer keeps ticking." : "Steady start on tonight's exam chapters.", "60m"]);
-      choices.push(["replan_cal", "Reorganize DayGrid Calendar for tonight", "Soothing visual reset that quietly eats another half-hour.", "35m"]);
-      return {
-        act: "Act IV · Sunset & Post-Adrenaline Wall (" + fmtClock(state.now) + ")",
-        title: presDesc,
-        prompt: (crashed ? "Your head pounds from skipping lunch while " : "Golden afternoon light hits your window while ")
-          + "FocusChain warns you still need " + Math.max(0, STREAK_TARGET - state.focusMins) + "m to hit its daily goal.",
-        choices
-      };
+    if (state.now < 820) {
+      actions.push(["do", "quiz_solo", "Quiz yourself on blank paper with notes shut", "See what actually comes out of memory cleanly.", "50m", false]);
+      actions.push(["do", "skim_notes", "Highlight & read through Ch. 6-7 smoothly", "Move steadily through every chapter so nothing is left unread.", "45m", false]);
     }
-    case "act4_dinner":
-      return {
-        act: "Act IV · Dusk & 6:30 PM Hall Dinner",
-        title: state.lunch === "skipped"
-          ? "Sam texts: “You didn't eat lunch. 6:30 dinner. One hour. Move.”"
-          : "Sam texts: “Taco Tuesday with the floor at 6:30—in?”",
-        prompt: "Evening's hitting (`" + fmtClock(state.now) + "`). After 6:30 PM your Mac & iPhone flip to Dark Mode for the long study stretch ahead.",
-        choices: [
-          ["dinner_clean", "Go eat dinner 6:30-7:30 PM with a hard stop", "Real meal + friends; returns sharp for evening active recall.", "60m"],
-          ["dinner_late", "Leave your clock behind & hang out til 8:15", "Huge mental recharge; leaves a shorter study sprint tonight.", "105m"],
-          ["dinner_skip", "Order desk takeout & isolate to study", "Protects FocusChain streaks while grinding down stamina & Sam.", "45m desk"]
-        ]
-      };
-    case "act5_night_quiz": {
-      const choices = [
-        ["quiz_devon", "Join Devon's 50m no-notes Ch. 6-7 flashcard battle", drained ? "Brutal through brain fog—exposes gaps fast." : "Sharp peer recall; catches blind spots quickly.", "55m"],
-        ["quiz_solo", "Decline & solo test yourself on blank Notes", "Quiet closed-book recall at your own pace.", "50m"],
-        ["skim_notes", "Highlight & re-read Bio slides smoothly solo", "Feels calm and effortless—looks green on FocusChain, weak recall.", "50m"]
-      ];
-      if (state.mayaState === "missed" || state.slidesOutcome === "missed" || state.slidesOutcome === "late") {
-        choices.push(["apologize_maya", "Call Maya to own today's mess + patch remaining notes", "Sacrifices full quiz drill to repair real partnership.", "40m"]);
-      }
-      return {
-        act: "Act V · Night Mode (" + fmtClock(state.now) + ")",
-        title: "Desk lamp clicks on. Tomorrow's 9:00 AM exam is next.",
-        prompt: "Devon pings on Discord: “Starting no-notes Ch. 6-7 flashcards—want in?” "
-          + (state.taVisited ? "Your TA Marcus cheat-sheet from 10 AM sits pinned right at the top of Notes." : "Two thick chapters sit open on screen."),
-        choices
-      };
+    if (state.now >= 430 && state.now < 580 && !state.afternoonBreak) {
+      actions.push(["do", "walk_reset", "Step outside for fresh air & a quick walk", "Reset your head away from screens for half an hour.", "35m", false]);
     }
-    case "act5_night_trap":
-      return {
-        act: "Act V · Late Night Trap (" + fmtClock(state.now) + ")",
-        title: drained ? "9:45 PM — Your brain is cooked, and FocusChain wants one more hour."
-          : "9:45 PM — Shut it down or chase the 'Midnight Grinder' badge?",
-        prompt: drained
-          ? "After forcing hours without meals or breaks, every line blurs. FocusChain glows: '60m to MIDNIGHT GRINDER!' Meanwhile Loop Reels beckons on your phone."
-          : "Tomorrow's 9:00 AM exam needs sleep to consolidate what you practiced—yet FocusChain is 60 minutes shy of a shiny late-night badge.",
-        choices: [
-          ["night_sleep", "Shut MacBook cleanly at 10:00 PM & sleep 8 hours", "Lets memory lock in overnight; FocusChain marks your late target missed.", "Sleep 10 PM"],
-          ["night_grind", "Push to 11:30 PM for FocusChain's Midnight Grinder badge", "Weak late-night cramming hurts sleep while making app charts celebrate.", "90m cram"],
-          ["night_scroll", "Pick up iPhone 'to unwind 10 minutes' on Loop", "Exhausted willpower snaps into scrolling past midnight—completely invisible to productivity apps.", "Scroll til 12:45"]
-        ]
-      };
+    if (state.now >= 750 && state.nightOutcome === "pending") {
+      actions.push(["do", "night_grind", "Push to 11:30 PM to finish Study Timer goal", "Squeeze in one more round of review before bed.", "95m", false]);
+      actions.push(["do", "night_sleep", "Close Notes cleanly & sleep 8 hours", "Rest up ahead of tomorrow's 9:00 AM exam.", "Sleep 10 PM", true]);
+    }
+  } else if (appId === "tasks") {
+    if (!state.choresDone && state.now < 210) {
+      actions.push(["do", "chores_elena", "Clear Elena's flyer + 4 quick chores", "Check off easy wins to clear clutter fast.", "35m", false]);
+    }
+    if (state.slidesOutcome === "pending" && state.now < 390) {
+      actions.push(["jump-app", "slides", "Open Section 3 in Slides →", "Work on your half of the 3:00 PM deck.", "Slides", state.mayaState === "open"]);
+    }
+      if (state.linState === "open" && state.now < 510) {
+        actions.push(["jump-mail", "lin", "Open Prof. Lin's email in Mail →", "Reply before the 5:00 PM cutoff.", "Mail", true]);
+      }
+      actions.push(["jump-app", "notes", "Open Bio Midterm Notes →", "Switch to tomorrow's exam prep.", "Notes", false]);
+      if (state.now >= 750 && state.nightOutcome === "pending") {
+        actions.push(["jump-app", "calendar", "Wrap up night in Calendar (Sleep 10 PM) →", "End your Tuesday study sprint and review how the day went.", "Calendar", true]);
+      }
+    }
+    return actions;
   }
+
+function getPhoneActions(contact) {
+  const btns = [];
+  if (contact === "maya") {
+    if (state.mayaState === "open" && state.now < 390) {
+      btns.push(["jump-app", "slides", "Open Slides & Sync Section 3 (25m) →", false]);
+    } else if (state.slidesOutcome === "pending" && state.slidesProgress < 3 && state.now < 390) {
+      btns.push(["jump-app", "slides", "Open Section 3 in Slides →", false]);
+    } else if (state.slidesOutcome === "missed" && state.mayaState !== "apologized") {
+      btns.push(["do", "apologize_maya", "Call Maya & apologize honestly (35m)", false]);
+    }
+  } else if (contact === "sam") {
+    if (state.now >= 235 && state.now < 325 && state.lunch === "none") {
+      btns.push(["do", "lunch_sam", "Eat ramen w/ Sam (35m break)", false]);
+      btns.push(["do", "lunch_snack", "Grab iced coffee & bar at desk (15m)", true]);
+      btns.push(["do", "lunch_skip", "Stay at desk & keep Study Timer going", true]);
+    } else if (state.now >= 535 && state.now < 675 && state.dinner === "pending") {
+      btns.push(["do", "dinner_clean", "Go to 6:30-7:30 Dinner w/ Sam (60m)", false]);
+      btns.push(["do", "dinner_late", "Leave clock behind & hang til 8:15 (105m)", true]);
+      btns.push(["do", "dinner_skip", "Order desk takeout & keep studying", true]);
+    }
+  } else if (contact === "devon") {
+    if (state.devonClip === "pending") {
+      btns.push(["do", "watch_clip", "Watch the 42-second clip", false]);
+      btns.push(["do", "ignore_clip", "Swipe away & stay on task", true]);
+    } else if (state.now >= 645 && state.now < 795 && state.studyMode === "none") {
+      btns.push(["jump-app", "notes", "Open Notes & Join Devon's Quiz →", false]);
+    } else if (state.now >= 750 && state.nightOutcome === "pending") {
+      btns.push(["do", "night_scroll", "Scroll short videos on your phone to unwind", true]);
+    }
+  }
+  return btns;
 }
 
-function applyChoice(id) {
+function executeActionId(id) {
   const drained = state.lunch === "skipped" && state.dinner === "skipped" && !state.afternoonBreak;
 
   switch (id) {
     case "plan_board":
       state.scheduledBoard = true;
-      state.now = 40;
-      state.activeApp = "calendar";
-      state.node = "act1_after_setup";
+      state.toast = "📅 Calendar blocks color-coded and 18 subtasks mapped out.";
+      advanceDay(40, false);
       break;
-    case "clear_elena":
+    case "chores_elena":
       state.choresDone = true;
-      state.now = 35;
-      state.activeApp = "tasks";
-      state.node = "act1_after_setup";
+      state.toast = "☑ Elena's flyer exported & 4 small tasks checked off.";
+      advanceDay(35, true);
       break;
-    case "dive_slides":
-      state.activeApp = "slides";
-      if (!state.lockbox) {
-        state.now = 25;
-        state.slidesProgress = 1;
-        state.resumeNode = "act1_after_slides";
-        state.phoneTab = "devon";
-        state.node = "evt_devon_clip";
-        playCue("ping");
-        return;
-      }
-      state.now = 50;
-      state.slidesProgress = 2;
-      addFocus(50);
-      state.node = "act1_after_slides";
-      break;
-    case "prep_office":
-      state.taVisited = true;
-      state.now = 105; // 10:15 AM
-      addFocus(65);
-      state.activeApp = "notes";
-      state.node = "act2_midmorning";
-      break;
-
     case "go_ta":
       state.taVisited = true;
-      state.now = Math.max(state.now + 55, 110);
-      addFocus(55);
+      state.toast = "📝 TA Marcus narrowed down tomorrow's exam—check Notes.";
+      advanceDay(55, true);
       state.activeApp = "notes";
-      state.node = "act2_midmorning";
       break;
-    case "start_slides_lock":
-      state.lockbox = true;
-      state.slidesProgress = 2;
-      state.now += 55;
-      addFocus(55);
-      state.activeApp = "slides";
-      state.node = "act2_midmorning";
+    case "slides_50":
+      state.slidesProgress = Math.max(state.slidesProgress, 1);
+      state.toast = "Drafted Section 3 outline (+50m Study Timer).";
+      advanceDay(50, true);
       break;
-    case "start_slides_open":
-      state.activeApp = "slides";
-      state.now += 25;
-      state.slidesProgress = 1;
-      state.resumeNode = "act2_midmorning";
-      state.phoneTab = "devon";
-      state.node = "evt_devon_clip";
-      playCue("ping");
-      return;
-    case "finish_slides_early":
+    case "slides_45":
+      state.slidesProgress = Math.max(state.slidesProgress, 2);
+      state.toast = "Built Section 3 charts (+45m Study Timer).";
+      advanceDay(45, true);
+      break;
+    case "slides_35":
       state.slidesProgress = 3;
-      state.now += 45;
-      addFocus(45);
-      state.activeApp = "slides";
-      state.node = "act2_midmorning";
+      state.toast = "Polished Section 3 (+35m Study Timer).";
+      advanceDay(35, true);
       break;
-    case "start_bio_early":
-      state.studyDepth += 1;
-      state.now += 50;
-      addFocus(50);
-      state.activeApp = "notes";
-      state.node = "act2_midmorning";
+    case "sync_maya":
+      state.mayaState = "helped";
+      state.unread.maya = false;
+      state.slidesProgress = Math.max(state.slidesProgress, 2);
+      state.toast = "🤝 Synced Friday's dataset cleanly with Maya (+25m).";
+      advanceDay(25, true);
       break;
-
-    case "watch_clip":
-      state.devonClipWatched = true;
-      state.curStreak = 0;
-      state.now += 35;
-      state.phoneTab = "banners";
-      state.node = state.resumeNode || "act2_midmorning";
+    case "brush_maya":
+      state.mayaState = "rushed";
+      state.unread.maya = false;
+      state.toast = "Told Maya you'll patch solo right before 3:00.";
+      playCue("click");
+      return;
+    case "finish_pres":
+      advanceDay(Math.max(15, 425 - state.now), true);
       break;
-    case "swipe_away":
-      state.slidesProgress = Math.min(3, state.slidesProgress + 1);
-      state.now += 25;
-      addFocus(25);
-      state.phoneTab = "banners";
-      state.node = state.resumeNode || "act2_midmorning";
+    case "bail_slides":
+      state.slidesOutcome = "missed";
+      state.mayaState = "missed";
+      state.unread.maya = true;
+      state.now = Math.max(state.now, 425);
+      state.toast = "💥 3:00 PM passed — Maya soloed Section 3 without you.";
+      advanceDay(10, false);
       break;
-
-    case "mid_slides":
-      state.slidesProgress = Math.min(3, state.slidesProgress + 2);
-      state.now = Math.max(state.now + 55, 240); // 12:30 PM
-      addFocus(55);
-      state.activeApp = "slides";
-      state.phoneTab = "sam";
-      state.node = "act2_lunch";
-      playCue("ping");
-      return;
-    case "mid_bio_recall":
-      state.studyDepth += 1;
-      state.now = Math.max(state.now + 60, 240);
-      addFocus(60);
-      state.activeApp = "notes";
-      state.phoneTab = "sam";
-      state.node = "act2_lunch";
-      playCue("ping");
-      return;
-    case "mid_bio_skim":
-      state.passiveMins += 55;
-      state.now = Math.max(state.now + 55, 240);
-      addFocus(55);
-      state.activeApp = "notes";
-      state.phoneTab = "sam";
-      state.node = "act2_lunch";
-      playCue("ping");
-      return;
-    case "mid_elena_clean":
-      state.choresDone = true;
-      state.now = Math.max(state.now + 45, 240);
-      addFocus(35);
-      state.activeApp = "tasks";
-      state.phoneTab = "sam";
-      state.node = "act2_lunch";
-      playCue("ping");
-      return;
 
     case "lunch_sam":
       state.lunch = "with_sam";
       state.curStreak = 0;
-      state.now = Math.max(state.now + 35, 280); // 1:10 PM
-      state.phoneTab = "banners";
-      state.node = "act3_early_afternoon";
+      state.unread.sam = false;
+      state.toast = "🍜 Ate ramen with Sam (+35m away from laptop).";
+      advanceDay(35, false);
       break;
     case "lunch_snack":
       state.lunch = "snack";
-      state.now = Math.max(state.now + 15, 275);
-      state.phoneTab = "banners";
-      state.node = "act3_early_afternoon";
+      state.unread.sam = false;
+      state.toast = "☕ Grabbed iced coffee & granola bar at desk (+15m).";
+      advanceDay(15, false);
       break;
     case "lunch_skip":
       state.lunch = "skipped";
-      state.now = Math.max(state.now + 5, 275);
-      state.phoneTab = "banners";
-      state.node = "act3_early_afternoon";
+      state.unread.sam = false;
+      state.toast = "Kept Study Timer running—skipped lunch.";
+      advanceDay(10, true);
       break;
 
-    case "pm_finish_slides":
-    case "pm_study_bio":
-    case "pm_organize":
-      if (id === "pm_finish_slides") {
-        state.slidesProgress = Math.min(3, state.slidesProgress + 1);
-        state.activeApp = "slides";
-      } else if (id === "pm_study_bio") {
-        state.studyDepth += state.lunch === "skipped" ? 0 : 1;
-        state.passiveMins += state.lunch === "skipped" ? 45 : 0;
-        state.activeApp = "notes";
-      } else {
-        state.scheduledBoard = true;
-        state.activeApp = "calendar";
-      }
-      if (state.lockbox) {
-        state.mayaState = "held";
-        state.linState = "held";
-        addFocus(55);
-        state.now = 345; // 2:15 PM
-        state.phoneTab = "banners";
-        state.node = "act3_lockbox_reveal";
-        playCue("ping");
-        return;
-      }
-      state.mayaState = "open";
-      state.linState = "open";
-      addFocus(20);
-      state.now = 300; // 1:30 PM
-      state.phoneTab = "maya";
-      state.node = "evt_maya_urgent";
-      playCue("ping");
+    case "watch_clip":
+      state.devonClip = "watched";
+      state.devonClipWatched = true;
+      state.unread.devon = false;
+      state.curStreak = 0;
+      state.toast = "📱 'Just 5 minutes' watching clips turned into 35 minutes.";
+      advanceDay(35, false);
+      break;
+    case "ignore_clip":
+      state.devonClip = "ignored";
+      state.unread.devon = false;
+      state.toast = "Swiped Devon's clip away and stayed locked in.";
+      playCue("click");
       return;
 
-    case "help_maya":
-      state.mayaState = "helped";
-      state.slidesProgress = Math.min(3, state.slidesProgress + 1);
-      addFocus(25);
-      state.now = 345; // 2:15 PM
-      state.activeApp = "slides";
-      state.node = "act3_pre_pres";
+    case "reply_lin":
+      state.linState = drained ? "applied_rush" : "applied_good";
+      state.toast = drained
+        ? "✉️ Sent a quick pitch to Prof. Lin while running low on steam."
+        : "✉️ Sent a strong, focused pitch to Prof. Lin!";
+      advanceDay(35, true);
       break;
-    case "brush_maya":
-      state.mayaState = "rushed";
-      state.now = 345;
-      state.activeApp = "slides";
-      state.node = "act3_pre_pres";
-      break;
-
-    case "unlock_check":
-      state.lockbox = false;
-      state.mayaState = "rushed";
-      state.linState = "open";
-      state.now = 350; // 2:20 PM
-      state.phoneTab = "maya";
-      state.activeApp = "slides";
-      state.node = "act3_pre_pres";
-      break;
-    case "stay_locked":
-      state.mayaState = "missed";
-      state.now = 350;
-      state.activeApp = "slides";
-      state.node = "act3_pre_pres";
-      break;
-
-    case "rehearse_clean":
-      state.slidesOutcome = "synced";
-      addFocus(35);
-      state.now = 435; // 3:45 PM
-      state.activeApp = "mail";
-      state.selectedMail = "lin";
-      state.node = "act4_aftermath";
-      break;
-    case "lin_early":
-      state.slidesOutcome = "synced";
-      state.linState = "applied_good";
-      addFocus(35);
-      state.now = 435;
-      state.activeApp = "mail";
-      state.selectedMail = "lin";
-      state.node = "act4_aftermath";
-      break;
-    case "solo_scramble":
-      state.slidesOutcome = state.slidesProgress >= 2 ? "solo_rush" : "late";
-      addFocus(40);
-      state.now = 435;
-      state.activeApp = "mail";
-      state.selectedMail = state.lockbox ? "maya" : "lin";
-      state.node = "act4_aftermath";
-      break;
-    case "late_rebuild":
-      state.slidesOutcome = "late";
-      addFocus(45);
-      state.now = 445;
-      state.activeApp = "mail";
-      state.selectedMail = state.lockbox ? "maya" : "lin";
-      state.node = "act4_aftermath";
-      break;
-    case "let_maya_cover":
-      state.slidesOutcome = "missed";
-      state.mayaState = "missed";
-      state.now = 435;
-      state.activeApp = "mail";
-      state.selectedMail = "maya";
-      state.node = "act4_aftermath";
-      break;
-
-    case "lin_reply":
-    case "unlock_lin_late":
-      state.lockbox = false;
-      state.linState = state.lunch === "skipped" && !state.afternoonBreak ? "applied_rush" : "applied_good";
-      addFocus(35);
-      state.now = 540; // 5:30 PM
-      state.activeApp = "mail";
-      state.selectedMail = "lin";
-      state.phoneTab = "sam";
-      state.node = "act4_dinner";
-      playCue("ping");
-      return;
     case "walk_reset":
       state.afternoonBreak = true;
       state.curStreak = 0;
-      if (state.linState === "open" || state.linState === "held") state.linState = "missed";
-      state.now = 540;
-      state.phoneTab = "sam";
-      state.node = "act4_dinner";
-      playCue("ping");
-      return;
-    case "grind_bio":
-      if (state.linState === "open" || state.linState === "held") state.linState = "missed";
-      addFocus(60);
-      if (state.lunch === "skipped") state.passiveMins += 50;
-      else state.studyDepth += 1;
-      state.now = 540;
-      state.activeApp = "notes";
-      state.phoneTab = "sam";
-      state.node = "act4_dinner";
-      playCue("ping");
-      return;
+      state.toast = "🌿 Walked outside phone-free (+35m; head cleared).";
+      advanceDay(35, false);
+      break;
     case "replan_cal":
       state.reorganizedLater = true;
-      if (state.linState === "open" || state.linState === "held") state.linState = "missed";
-      state.now = 540;
-      state.activeApp = "calendar";
-      state.phoneTab = "sam";
-      state.node = "act4_dinner";
-      playCue("ping");
-      return;
+      state.toast = "📅 Re-arranged evening Calendar blocks (-35m).";
+      advanceDay(35, false);
+      break;
 
     case "dinner_clean":
       state.dinner = "clean_hour";
       state.curStreak = 0;
-      state.now = 660; // 7:30 PM -> Dark Mode!
-      state.phoneTab = "devon";
-      state.activeApp = "notes";
-      state.node = "act5_night_quiz";
-      playCue("ping");
-      return;
+      state.unread.sam = false;
+      state.toast = "🌮 Ate Taco Tuesday 6:30-7:30 PM with Sam & friends!";
+      advanceDay(Math.max(60, 660 - state.now), false);
+      break;
     case "dinner_late":
       state.dinner = "stayed_late";
       state.curStreak = 0;
-      state.now = 705; // 8:15 PM -> Dark Mode!
-      state.phoneTab = "devon";
-      state.activeApp = "notes";
-      state.node = "act5_night_quiz";
-      playCue("ping");
-      return;
+      state.unread.sam = false;
+      state.toast = "🌮 Hung out with everyone until 8:15 PM!";
+      advanceDay(Math.max(95, 705 - state.now), false);
+      break;
     case "dinner_skip":
       state.dinner = "skipped";
-      addFocus(45);
-      state.now = 645; // 7:15 PM -> Dark Mode!
-      state.phoneTab = "devon";
-      state.activeApp = "notes";
-      state.node = "act5_night_quiz";
-      playCue("ping");
-      return;
+      state.unread.sam = false;
+      state.toast = "Ordered desk takeout and skipped dinner with Sam.";
+      advanceDay(Math.max(40, 645 - state.now), true);
+      break;
 
     case "quiz_devon":
       state.studyMode = "devon_quiz";
+      state.unread.devon = false;
       state.studyDepth += (drained ? 1 : 2) + (state.taVisited ? 1 : 0);
-      addFocus(55);
-      state.now = 795; // 9:45 PM
-      state.activeApp = "notes";
-      state.node = "act5_night_trap";
+      state.toast = drained
+        ? "📚 Quizzed Ch. 6-7 with Devon despite brain fog (+55m)."
+        : "📚 Quizzed Ch. 6-7 cold with Devon—lots clicked!";
+      advanceDay(55, true);
       break;
     case "quiz_solo":
       state.studyMode = "solo_recall";
       state.studyDepth += (drained ? 1 : 1) + (state.taVisited ? 1 : 0);
-      addFocus(50);
-      state.now = 795;
-      state.activeApp = "notes";
-      state.node = "act5_night_trap";
+      state.toast = "📝 Tested yourself from memory on blank Notes (+50m).";
+      advanceDay(50, true);
       break;
     case "skim_notes":
       state.studyMode = "passive_skim";
-      state.passiveMins += 50;
-      addFocus(50);
-      state.now = 795;
-      state.activeApp = "notes";
-      state.node = "act5_night_trap";
+      state.passiveMins += 45;
+      state.toast = "🟨 Highlighted & read smoothly through Ch. 6-7 (+45m).";
+      advanceDay(45, true);
       break;
     case "apologize_maya":
       state.mayaState = "apologized";
-      state.studyDepth += state.taVisited ? 1 : 0;
-      state.now = 795;
-      state.phoneTab = "maya";
-      state.node = "act5_night_trap";
+      state.unread.maya = false;
+      state.toast = "📞 Owned today's drop cleanly with Maya (+35m).";
+      advanceDay(35, false);
       break;
 
     case "night_sleep":
       state.nightOutcome = "clean_sleep";
-      state.now = 810; // 10:00 PM lights out
+      state.now = Math.max(state.now, 810);
       state.scene = "ending";
       playCue("win");
       return;
@@ -2052,13 +1929,13 @@ function applyChoice(id) {
       state.nightOutcome = "midnight_grind";
       addFocus(95);
       state.passiveMins += 60;
-      state.now = 900; // 11:30 PM
+      state.now = 900;
       state.scene = "ending";
       playCue("win");
       return;
     case "night_scroll":
       state.nightOutcome = "revenge_scroll";
-      state.now = 975; // 12:45 AM
+      state.now = 975;
       state.scene = "ending";
       playCue("ping");
       return;
@@ -2067,6 +1944,22 @@ function applyChoice(id) {
 }
 
 function renderMacApp() {
+  const acts = getAppActions(state.activeApp);
+  const actionsHtml = acts.length
+    ? '<div class="app-actions"><span class="app-actions-label">Available here</span><div class="choice-list">'
+      + acts.map(([kind, val, lbl, sub, dur, hi]) => {
+        const attr = kind === "do" ? 'data-action="do-task" data-value="' + val + '"'
+          : kind === "jump-mail" ? 'data-action="jump-mail" data-value="' + val + '"'
+          : kind === "jump-phone" ? 'data-action="jump-phone" data-value="' + val + '"'
+          : 'data-action="set-app" data-value="' + val + '"';
+        return '<button type="button" class="choice-btn ' + (hi ? "hi" : "") + '" ' + attr + '>'
+          + '<span class="choice-copy"><strong>' + esc(lbl) + '</strong><span>' + esc(sub) + '</span></span>'
+          + '<span class="choice-dur">' + esc(dur) + '</span></button>';
+      }).join("")
+      + '</div></div>'
+    : "";
+
+  let bodyHtml = "";
   switch (state.activeApp) {
     case "mail": {
       const emails = getEmails();
@@ -2077,35 +1970,39 @@ function renderMacApp() {
         + '<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.8">' + esc(e.subj) + '</span>'
         + '</button>'
       ).join("");
-      return '<div class="mail-split">'
+      bodyHtml = '<div class="mail-split">'
         + '<div class="mail-list">' + listHtml + '</div>'
         + '<div class="mail-read"><div class="mail-head"><strong>' + esc(active.subj) + '</strong><span class="mail-meta">From: ' + esc(active.from) + ' · ' + active.time + '</span></div><p class="mail-copy">' + esc(active.body) + '</p></div>'
         + '</div>';
+      break;
     }
     case "calendar": {
       const rows = [
-        ["10:00 AM", state.taVisited ? ["cal-green", "TA Marcus Office Hours (BioHall 204)"] : ["cal-blue", "Optional: Bio 204 Office Hours"]],
-        ["12:30 PM", state.lunch === "with_sam" ? ["cal-green", "Ramen Lunch w/ Sam"] : state.scheduledBoard ? ["cal-purple", "Color-Coded Deep Work Block"] : ["cal-amber", "Unscheduled Midday"]],
-        ["3:00 PM", [state.slidesOutcome === "synced" ? "cal-green" : state.slidesOutcome === "missed" ? "cal-amber" : "cal-blue", "Bio Lab Group 4 Presentation (Hard Cutoff)"]],
-        ["6:30 PM", state.dinner === "clean_hour" || state.dinner === "stayed_late" ? ["cal-green", "Sam's Hall Taco Dinner"] : ["cal-purple", state.reorganizedLater ? "Re-planned Night Study Sprint" : "Evening Study Window"]]
+        ["10:00 AM", state.taVisited ? ["cal-green", "✓ TA Marcus Office Hours"] : state.now < 165 ? ["cal-blue", "TA Marcus Office Hours (BioHall 204)"] : ["cal-amber", "TA Office Hours (Ended)"]],
+        ["12:30 PM", state.lunch === "with_sam" ? ["cal-green", "✓ Ramen Lunch w/ Sam"] : state.scheduledBoard ? ["cal-purple", "Styled Focus Block (18 Subtasks)"] : ["cal-amber", "Lunch / Midday Gap"]],
+        ["3:00 PM", [state.slidesOutcome === "synced" ? "cal-green" : state.slidesOutcome === "missed" ? "cal-amber" : "cal-blue", "Bio Lab Presentation (" + (state.slidesOutcome === "pending" ? "Hard Cutoff" : state.slidesOutcome.replace("_", " ")) + ")"]],
+        ["5:00 PM", [state.linState === "applied_good" ? "cal-green" : "cal-amber", state.linState === "none" ? "Evening Window" : "Prof. Lin Lab Cutoff"]],
+        ["6:30 PM", state.dinner === "clean_hour" || state.dinner === "stayed_late" ? ["cal-green", "✓ Sam's Hall Taco Dinner"] : ["cal-purple", state.reorganizedLater ? "Re-planned Night Sprint" : "Evening Study Block"]],
+        ["10:00 PM", ["cal-blue", "Lights Out / 8h Exam Sleep Target"]]
       ];
-      return '<div class="cal-grid">'
+      bodyHtml = '<div class="cal-grid">'
         + rows.map(([t, [cls, lbl]]) =>
           '<div class="cal-row"><span class="cal-time">' + t + '</span><div class="cal-slot ' + cls + '">' + lbl + '</div></div>'
         ).join("")
         + '</div>';
+      break;
     }
     case "slides": {
-      const s3Title = state.slidesOutcome === "synced" ? "Section 3: Verified & Rehearsed"
-        : state.slidesOutcome === "missed" ? "Section 3: Left Unfinished"
-        : state.slidesProgress >= 3 ? "Section 3: Final Polish Ready"
+      const s3Title = state.slidesOutcome === "synced" ? "Section 3: Verified & Delivered"
+        : state.slidesOutcome === "missed" ? "Section 3: Missed 3:00 PM Window"
+        : state.slidesProgress >= 3 ? "Section 3: Polished & Ready"
         : state.slidesProgress === 2 ? "Section 3: Charts Drafted"
-        : state.slidesProgress === 1 ? "Section 3: Rough Outline"
-        : "Section 3: Empty Slide Placeholder";
+        : state.slidesProgress === 1 ? "Section 3: Rough Draft"
+        : "Section 3: Empty Placeholder";
       const s3Color = state.slidesOutcome === "synced" ? "#DCFCE7;color:#14532D"
-        : state.mayaState === "held" || state.mayaState === "rushed" || state.slidesOutcome === "missed" ? "#FEE2E2;color:#991B1B"
+        : state.mayaState === "open" || state.mayaState === "held" || state.mayaState === "rushed" || state.slidesOutcome === "missed" ? "#FEE2E2;color:#991B1B"
         : "#DBEAFE;color:#1E40AF";
-      return '<div class="slides-wrap">'
+      bodyHtml = '<div class="slides-wrap">'
         + '<div class="slides-thumbs">'
         + '<div class="slide-thumb">1. Intro (Maya ✓)</div>'
         + '<div class="slide-thumb">2. Methods (Maya ✓)</div>'
@@ -2114,41 +2011,108 @@ function renderMacApp() {
         + '<div class="slide-canvas">'
         + '<span class="slide-badge" style="background:' + s3Color + '">Bio_Lab_Group4.slides</span>'
         + '<strong>' + s3Title + '</strong>'
-        + '<p style="font-size:.77rem;opacity:.82">'
+        + '<p style="font-size:.79rem;opacity:.85">'
         + (state.mayaState === "helped" ? "Friday calibration dataset synced cleanly with Maya."
-          : state.mayaState === "open" || state.mayaState === "held" || state.mayaState === "rushed" ? "Warning: chart table may contain uncalibrated Tuesday numbers."
-          : state.slidesProgress === 0 ? "Waiting on your draft before 3:00 PM seminar."
-          : "Draft in progress for the 3:00 PM seminar.")
+          : state.mayaState === "open" ? "ALERT: Maya flagged uncalibrated Tuesday numbers in Section 3!"
+          : state.mayaState === "held" || state.mayaState === "rushed" ? "Warning: dataset still needs Friday calibration check."
+          : state.slidesProgress === 0 ? "Your half of the 3:00 PM seminar is still blank."
+          : "Draft progressing toward the 3:00 PM seminar.")
         + '</p></div></div>';
+      break;
     }
     case "notes":
-      return '<div class="notes-sheet">'
+      bodyHtml = '<div class="notes-sheet">'
         + '<div class="note-line"><strong>Bio 204 Midterm — Tomorrow 9:00 AM</strong></div>'
         + (state.taVisited
-          ? '<div class="note-line note-qa"><strong>TA Marcus Tip:</strong> 60% of free-response focuses on Ch. 7 metabolic regulation loops.</div>'
-          : '<div class="note-line">Scope: Chapters 6 &amp; 7 (not yet narrowed down at office hours).</div>')
+          ? '<div class="note-line note-qa"><strong>TA Marcus Tip:</strong> 60% of free-response focuses on Ch. 7 regulation loops.</div>'
+          : '<div class="note-line">Scope: Chapters 6 &amp; 7 (10 AM office hours ' + (state.now < 165 ? "open now in Mail" : "missed") + ').</div>')
         + (state.studyDepth > 0
-          ? '<div class="note-line note-qa"><strong>Active Recall Check:</strong> ' + state.studyDepth + ' high-yield concept rounds tested cold without notes.</div>'
-          : '<div class="note-line">Cold self-testing completed: none yet.</div>')
+          ? '<div class="note-line note-qa"><strong>Quizzed from Memory:</strong> ' + state.studyDepth + ' round(s) tested with notes closed.</div>'
+          : '<div class="note-line">Closed-notes practice completed: 0</div>')
         + (state.passiveMins > 0
-          ? '<div class="note-line"><span class="note-hl">Highlighted sections (' + state.passiveMins + 'm):</span> reads smoothly right now, untested from memory.</div>'
+          ? '<div class="note-line"><span class="note-hl">Highlighted reading (' + state.passiveMins + 'm):</span> feels familiar on screen, untested with notes closed.</div>'
           : '')
         + '</div>';
+      break;
     case "tasks": {
       const items = [
-        [state.slidesOutcome === "synced" || state.slidesOutcome === "solo_rush", "Finish Section 3 Lab Slides (due 3:00 PM)", "BIG GOAL"],
-        [state.studyDepth >= 2, "Test yourself cold on Bio Ch. 6-7", "EXAM PREP"],
-        [state.choresDone, "Swap Elena's Design Club flyer header", "12 PM NOISE"],
-        [state.choresDone, "Rename 4 lab folders & reorder USB-C cable", "EASY WIN"],
-        [state.linState === "applied_good" || state.linState === "applied_rush", "Reply to Prof. Lin's Lab Assistant opening", "5 PM CUTOFF"]
+        [state.slidesOutcome === "synced" || state.slidesOutcome === "solo_rush", "Finish Section 3 Lab Slides (3:00 PM)", "BIG GOAL"],
+        [state.studyDepth >= 2, "Quiz yourself on Bio Ch. 6-7 (notes closed)", "EXAM PREP"],
+        [state.choresDone, "Swap Elena's Design Club flyer PNG", "BY NOON"],
+        [state.choresDone, "Rename 4 lab folders & reorder cable", "QUICK TASK"]
       ];
-      return '<div class="task-list">'
+      if (state.linState !== "none") {
+        items.push([state.linState === "applied_good" || state.linState === "applied_rush", "Reply to Prof. Lin Lab Spot (5:00 PM)", "5 PM CUTOFF"]);
+      }
+      bodyHtml = '<div class="task-list">'
         + items.map(([done, lbl, tag]) =>
           '<div class="task-row ' + (done ? "done" : "") + '"><span>' + (done ? "☑ " : "☐ ") + lbl + '</span><span class="task-tag">' + tag + '</span></div>'
         ).join("")
         + '</div>';
+      break;
     }
   }
+  return { bodyHtml, actionsHtml };
+}
+
+function renderPhone() {
+  const threads = getPhoneThreads();
+  const heldCount = (state.mayaState === "held" ? 1 : 0) + (state.linState === "held" ? 1 : 0);
+
+  if (state.lockbox) {
+    return {
+      main: '<div class="ios-lock-screen">'
+        + '<strong>Focus Mode Active</strong>'
+        + '<p>' + (heldCount > 0 ? heldCount + ' silenced notification' + (heldCount > 1 ? 's' : '') + ' waiting behind Do Not Disturb.' : 'All notifications muted while you work.') + '</p>'
+        + '<button type="button" class="ios-focus-btn" data-action="toggle-lockbox" style="background:#FFF;color:#1E1B4B;justify-self:center">Turn Focus Mode OFF</button>'
+        + '</div>',
+      dock: ""
+    };
+  }
+
+  if (state.phoneView === "inbox") {
+    const contacts = [
+      ["maya", "Maya Chen", "var(--coral)", "M", state.mayaState === "open" ? "1:20 PM" : "8:14 AM"],
+      ["sam", "Sam (Roommate)", "var(--mint)", "S", state.now >= 535 ? "5:30 PM" : state.now >= 235 ? "12:30 PM" : "8:20 AM"],
+      ["devon", "Devon", "var(--sky)", "D", state.now >= 645 ? "7:15 PM" : state.devonClip === "pending" ? "New" : "8:05 AM"]
+    ];
+    const rowsHtml = contacts.map(([id, name, bg, init, timeLbl]) => {
+      const list = threads[id];
+      const last = list[list.length - 1][1];
+      const dot = state.unread[id] ? '<span class="ios-unread-dot" aria-label="Unread"></span>' : '<span></span>';
+      return '<button type="button" class="ios-msg-row" data-action="open-chat" data-value="' + id + '">'
+        + dot
+        + '<span class="ios-msg-ava" style="background:' + bg + '">' + init + '</span>'
+        + '<span class="ios-msg-meta"><span class="ios-msg-top"><strong>' + name + '</strong><span class="ios-msg-time">' + timeLbl + '</span></span>'
+        + '<span class="ios-msg-prev">' + esc(last.replace(/^[0-9: AMP·]+/, "")) + '</span></span>'
+        + '</button>';
+    }).join("");
+
+    return {
+      main: '<div class="ios-inbox-wrap"><div class="ios-app-title">Messages</div><div class="ios-inbox-list">' + rowsHtml + '</div></div>',
+      dock: ""
+    };
+  }
+
+  const names = { maya: "Maya Chen", sam: "Sam", devon: "Devon" };
+  const msgs = threads[state.phoneView] || [];
+  const pActs = getPhoneActions(state.phoneView);
+  const dockHtml = pActs.length
+    ? '<div class="ios-action-dock">' + pActs.map(([kind, val, lbl, sec]) => {
+      const attr = kind === "do" ? 'data-action="do-task" data-value="' + val + '"'
+        : kind === "jump-mail" ? 'data-action="jump-mail" data-value="' + val + '"'
+        : 'data-action="set-app" data-value="' + val + '"';
+      return '<button type="button" class="ios-act-btn ' + (sec ? "sec" : "") + '" ' + attr + '>' + esc(lbl) + '</button>';
+    }).join("") + '</div>'
+    : "";
+
+  return {
+    main: '<div class="ios-chat-wrap">'
+      + '<div class="ios-chat-head"><button type="button" class="ios-back-btn" data-action="back-inbox">‹ Messages</button><span>' + names[state.phoneView] + '</span><span style="width:44px"></span></div>'
+      + '<div class="ios-thread">' + msgs.map(([side, txt]) => '<div class="ios-bubble ' + side + '">' + esc(txt) + '</div>').join("") + '</div>'
+      + '</div>',
+    dock: dockHtml
+  };
 }
 
 function renderIntro() {
@@ -2159,27 +2123,27 @@ function renderIntro() {
     + '<span class="sticker" style="background:var(--sky)">8:30 AM – 11:30 PM</span>'
     + '</div>'
     + '<h1>The Most Productive <span>Day Ever</span></h1>'
-    + '<p class="lead">Tuesday, 8:30 AM. Sit down with your MacBook, your phone, and four hyped productivity apps (<strong>DayGrid</strong>, <strong>CheckOff</strong>, <strong>LockBox</strong>, <strong>FocusChain</strong>). Commit your time, handle interruptions mid-block, and see where real life clashes with what your apps score at night.</p>'
+    + '<p class="lead">Tuesday, 8:30 AM. Sit down with your laptop, your phone, and four everyday productivity tools (<strong>Calendar</strong>, <strong>To-Do List</strong>, <strong>Focus Mode</strong>, and a <strong>Study Timer</strong> chasing a 300-minute daily goal). Manage the day through real emails and texts—then see what actually happened vs. what your apps scored at night.</p>'
     + '<div class="actions">'
     + btn("Open your laptop & start 8:30 AM →", "start", "", { cls: "btn-primary" })
     + btn("Browse the 10-Tool Guide", "go-explorer")
     + '</div>'
     + '</div>'
     + '<aside class="win" aria-label="Tuesday cast and stakes">'
-    + '<div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>TUESDAY BRIEFING</span><span>NO HUD SPOILERS</span></div>'
+    + '<div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>TUESDAY BRIEFING</span><span>NO STAT METERS</span></div>'
     + '<div class="cast-body">'
     + '<div class="anchors-strip">'
     + '<div class="anchor-pill"><strong>3:00 PM Today</strong><span>Bio Lab Group 4 presentation</span></div>'
     + '<div class="anchor-pill"><strong>9:00 AM Tomorrow</strong><span>Bio 204 midterm (Ch. 6-7)</span></div>'
     + '</div>'
-    + '<strong style="font-family:var(--mono);font-size:.75rem;text-transform:uppercase;color:var(--muted)">People in your inbox &amp; texts today</strong>'
+    + '<strong style="font-family:var(--mono);font-size:.75rem;text-transform:uppercase;color:var(--muted)">Who you will hear from today</strong>'
     + '<div class="cast-list">'
-    + '<div class="cast-row"><span class="cast-ava" style="background:var(--coral)">M</span><div><strong>Maya</strong><p>Your lab partner building slides 1-2; counting on your Section 3.</p></div></div>'
-    + '<div class="cast-row"><span class="cast-ava" style="background:var(--mint)">S</span><div><strong>Sam</strong><p>Roommate down the hall; drags you out for real meals &amp; dinner.</p></div></div>'
-    + '<div class="cast-row"><span class="cast-ava" style="background:var(--sky)">D</span><div><strong>Devon</strong><p>Classmate: sends distracting clips by day, offers flashcards by night.</p></div></div>'
-    + '<div class="cast-row"><span class="cast-ava" style="background:var(--sun)">E</span><div><strong>Elena &amp; TA Marcus</strong><p>Urgent club flyer noise vs. 10 AM exam office-hour tips.</p></div></div>'
+    + '<div class="cast-row"><span class="cast-ava" style="background:var(--coral)">M</span><div><strong>Maya (Texts)</strong><p>Lab partner on slides 1-2; counting on your Section 3 before 3 PM.</p></div></div>'
+    + '<div class="cast-row"><span class="cast-ava" style="background:var(--mint)">S</span><div><strong>Sam (Texts)</strong><p>Roommate down the hall; asks you out for ramen lunch &amp; dinner.</p></div></div>'
+    + '<div class="cast-row"><span class="cast-ava" style="background:var(--sky)">D</span><div><strong>Devon (Texts)</strong><p>Classmate: sends funny clips by day, quizzes you on Ch. 6-7 by night.</p></div></div>'
+    + '<div class="cast-row"><span class="cast-ava" style="background:var(--sun)">E</span><div><strong>TA Marcus &amp; Elena (Mail)</strong><p>10 AM exam office-hour scope vs. urgent-looking club flyer.</p></div></div>'
     + '</div>'
-    + '<p style="font-size:.82rem;color:var(--muted)">No visible energy bars or trust meters while you play—read the day through your desk, apps, and texts.</p>'
+    + '<p style="font-size:.82rem;color:var(--muted)">No visible energy bars or trust scores while playing—read the day through your apps, inbox, and texts.</p>'
     + '</div></aside>'
     + '</section>';
 }
@@ -2187,95 +2151,74 @@ function renderIntro() {
 function renderDesk() {
   const phase = dayPhase();
   const isNight = phase === "night";
-  const spec = getSceneSpec();
-  const threads = getPhoneThreads();
   const emails = getEmails();
   const unreadMails = emails.filter(e => e.unread).length;
-
-  const heldCount = (state.mayaState === "held" ? 1 : 0) + (state.linState === "held" ? 1 : 0);
+  const mac = renderMacApp();
+  const phone = renderPhone();
+  const unreadTotal = Object.values(state.unread).filter(Boolean).length;
 
   const dockApps = [
     ["mail", "Mail", unreadMails],
-    ["calendar", "Calendar", 0],
-    ["slides", "Slides", state.mayaState === "open" ? 1 : 0],
-    ["notes", "Notes", 0],
-    ["tasks", "Tasks", state.choresDone ? 0 : 2]
+    ["calendar", "Calendar", state.now >= 750 && state.nightOutcome === "pending" ? 1 : 0],
+    ["slides", "Slides", state.mayaState === "open" && state.now < 390 ? 1 : 0],
+    ["notes", "Notes", state.now >= 645 && state.studyMode === "none" ? 1 : 0],
+    ["tasks", "To-Do List", !state.choresDone && state.now < 210 ? 2 : 0]
   ];
-  const appLabels = { mail: "Mail", calendar: "DayGrid Calendar", slides: "Slides", notes: "Notes", tasks: "CheckOff Tasks" };
-
-  const phoneTabs = [
-    ["banners", "Alerts"],
-    ["maya", "Maya"],
-    ["sam", "Sam"],
-    ["devon", "Devon"],
-    ["elena", "Elena"]
-  ];
-
-  let phoneBody = "";
-  if (state.lockbox) {
-    phoneBody = '<div class="ios-lock-screen">'
-      + '<strong>LockBox Focus Active</strong>'
-      + '<p>' + (heldCount > 0 ? heldCount + ' urgent notification' + (heldCount > 1 ? 's' : '') + ' silently held behind Focus Lock.' : 'Notifications silenced so you can lock in cleanly.') + '</p>'
-      + '<button type="button" class="ios-focus-btn" data-action="toggle-lockbox" style="background:#FFF;color:#1E1B4B;justify-self:center">Turn LockBox OFF to peek</button>'
-      + '</div>';
-  } else if (state.phoneTab === "banners") {
-    phoneBody = threads.banners.map(b =>
-      '<div class="ios-banner ' + (b.urgent ? "urgent" : "") + '"><div class="ios-banner-top"><span>' + esc(b.who) + '</span><span>' + b.time + '</span></div><span>' + esc(b.text) + '</span></div>'
-    ).join("");
-  } else {
-    const msgs = threads[state.phoneTab] || [];
-    phoneBody = msgs.map(([side, txt]) =>
-      '<div class="ios-bubble ' + side + '">' + esc(txt) + '</div>'
-    ).join("");
-  }
+  const appLabels = { mail: "Mail", calendar: "Calendar", slides: "Slides", notes: "Notes", tasks: "To-Do List" };
 
   const skyCopy = {
     morning: "Rainy Tuesday · Cool Morning Desk Light",
     noon: "Midday Window · Bright Campus Sun",
     sunset: "Late Afternoon · Golden Sunset Light",
-    night: "Night Desk Lamp · Mac & iPhone Switched to Dark Mode"
+    night: "Night Desk Lamp · Laptop & Phone in Dark Mode"
   }[phase];
 
   const propsHtml = [
-    state.lunch === "with_sam" ? "🍜 Ate Ramen" : state.lunch === "snack" ? "☕ Coffee & Bar" : state.now >= 240 ? "🍽 Empty Plate" : "☕ Hot Coffee",
+    state.lunch === "with_sam" ? "🍜 Ramen" : state.lunch === "snack" ? "☕ Coffee" : state.now >= 240 ? "🍽 Empty Plate" : "☕ Hot Coffee",
     state.dinner === "clean_hour" || state.dinner === "stayed_late" ? "🌮 Dinner Out" : state.now >= 645 ? "🥡 Desk Takeout" : "",
-    state.taVisited ? "📝 TA Tips Pinned" : ""
+    state.taVisited ? "📝 TA Tips" : ""
   ].filter(Boolean).map(p => '<span class="prop-pill">' + p + '</span>').join("");
 
-  const choicesHtml = spec.choices.map(([cid, label, sub, dur]) =>
-    '<button type="button" class="choice-btn" data-action="pick-choice" data-value="' + cid + '">'
-    + '<span class="choice-copy"><strong>' + esc(label) + '</strong><span>' + esc(sub) + '</span></span>'
-    + '<span class="choice-dur">' + esc(dur) + '</span>'
-    + '</button>'
-  ).join("");
+  let tourHtml = "";
+  if (state.tourStep === 1) {
+    tourHtml = '<div class="tour-tip">'
+      + '<span><strong>Tip 1 / 2 · Your Laptop:</strong> Switch apps in the bottom dock (Mail, Calendar, Slides, Notes, To-Do List). Choices live inside whichever app you open and update as time moves—while <strong>Study Timer</strong> tracks toward a 300m daily goal in the top bar.</span>'
+      + '<div class="actions">' + btn("Next: Phone →", "tour-next", "", { cls: "btn-sm btn-primary" }) + btn("Skip", "tour-skip", "", { cls: "btn-sm" }) + '</div>'
+      + '</div>';
+  } else if (state.tourStep === 2) {
+    tourHtml = '<div class="tour-tip" style="background:var(--sky)">'
+      + '<span><strong>Tip 2 / 2 · Your Phone:</strong> Open Messages to read texts from Maya, Sam, and Devon—eligible texts give you an action button at the bottom of the phone. Flip <strong>Focus Mode (Do Not Disturb)</strong> ON to block distractions.</span>'
+      + '<div class="actions">' + btn("Got it ✓", "tour-skip", "", { cls: "btn-sm btn-primary" }) + '</div>'
+      + '</div>';
+  }
 
   return '<section class="desk-wrap anim">'
     + '<div class="desk-topbar">'
-    + '<div class="clock-group"><span class="clock-chip">' + fmtClock(state.now) + '</span><span class="phase-chip">' + esc(spec.act) + '</span></div>'
+    + '<div class="clock-group"><span class="clock-chip" data-focus tabindex="-1">' + fmtClock(state.now) + '</span>'
+    + (unreadTotal > 0 && !state.lockbox ? '<span class="phase-chip" style="background:var(--sun)">' + unreadTotal + ' Unread Phone Text' + (unreadTotal > 1 ? 's' : '') + '</span>' : '')
+    + '</div>'
     + '<div class="actions">'
     + btn(state.soundOn ? "Sound: On" : "Sound: Off", "toggle-sound", "", { cls: "btn-sm" })
     + btn("Tool Field Guide", "go-explorer", "", { cls: "btn-sm" })
     + btn("Start over", "restart", "", { cls: "btn-sm" })
     + '</div></div>'
+    + tourHtml
     + '<div class="desk-surface phase-' + phase + (isNight ? " is-night" : "") + '">'
     + '<div class="desk-ambience"><span>' + skyCopy + '</span><div class="desk-props">' + propsHtml + '</div></div>'
+    + (state.toast ? '<div class="desk-toast ' + (state.toastUrgent ? "urgent" : "") + '"><span>' + esc(state.toast) + '</span></div>' : '')
     + '<div class="desk-devices">'
-    + '<div class="macbook" aria-label="MacBook desktop workspace">'
+    + '<div class="macbook" aria-label="Laptop workspace">'
     + '<div class="mac-camera"><i></i></div>'
     + '<div class="mac-screen">'
     + '<div class="mac-menubar">'
     + '<div class="mac-menu-left"><span></span><strong>' + appLabels[state.activeApp] + '</strong><span class="mac-menu-dim">File</span><span class="mac-menu-dim">Edit</span><span class="mac-menu-dim">Window</span></div>'
-    + '<div class="mac-menu-right"><span class="mac-timer-pill">FocusChain ' + state.focusMins + 'm</span><span>Wi-Fi</span><span>' + fmtClock(state.now) + '</span></div>'
+    + '<div class="mac-menu-right"><span class="mac-timer-pill">Study Timer ' + state.focusMins + ' / ' + STREAK_TARGET + 'm</span><span>Wi-Fi</span><span>' + fmtClock(state.now) + '</span></div>'
     + '</div>'
     + '<div class="mac-workspace"><div class="mac-appwin">'
     + '<div class="mac-titlebar"><span class="mac-traffic"><i></i><i></i><i></i></span><span>' + appLabels[state.activeApp] + '</span><span style="opacity:.55">' + (isNight ? "Dark" : "Light") + '</span></div>'
-    + '<div class="mac-appbody">' + renderMacApp() + '</div>'
+    + '<div class="mac-appbody">' + mac.bodyHtml + '</div>'
+    + mac.actionsHtml
     + '</div></div>'
-    + '<div class="mac-story">'
-    + '<div class="story-head"><h1 data-focus tabindex="-1" style="font-size:1.12rem;font-weight:800">' + esc(spec.title) + '</h1><span class="story-act">' + fmtClock(state.now) + '</span></div>'
-    + '<p class="story-prompt">' + esc(spec.prompt) + '</p>'
-    + '<div class="choice-list">' + choicesHtml + '</div>'
-    + '</div>'
     + '<div class="mac-dock" aria-label="Switch laptop app">'
     + dockApps.map(([aid, albl, b]) =>
       '<button type="button" class="dock-icon ' + (state.activeApp === aid ? "active" : "") + '" data-action="set-app" data-value="' + aid + '">'
@@ -2286,13 +2229,11 @@ function renderDesk() {
     + '<aside class="iphone" aria-label="Smartphone on desk">'
     + '<div class="ios-screen">'
     + '<div class="ios-status"><span>' + fmtClock(state.now).replace(/ AM| PM/, "") + '</span><span class="ios-island"></span><span>5G 🔋</span></div>'
-    + '<div class="ios-focus-bar"><span><strong>LockBox</strong> ' + (state.lockbox ? "(Silenced)" : "(Open)") + '</span>'
+    + '<div class="ios-focus-bar"><span><strong>Focus Mode</strong></span>'
     + '<button type="button" class="ios-focus-btn" data-action="toggle-lockbox" aria-pressed="' + state.lockbox + '">' + (state.lockbox ? "ON" : "OFF") + '</button>'
     + '</div>'
-    + '<div class="ios-tabs">' + phoneTabs.map(([pid, plbl]) =>
-      '<button type="button" class="ios-tab ' + (state.phoneTab === pid ? "active" : "") + '" data-action="set-phone-tab" data-value="' + pid + '">' + plbl + '</button>'
-    ).join("") + '</div>'
-    + '<div class="ios-body">' + phoneBody + '</div>'
+    + phone.main
+    + phone.dock
     + '</div></aside>'
     + '</div></div></section>';
 }
@@ -2310,40 +2251,40 @@ function evaluateOutcomes() {
   const examGood = state.studyDepth >= 2 && state.nightOutcome === "clean_sleep";
   const examFake = state.studyDepth === 0 && state.passiveMins >= 45;
   const examTier = examGood ? "sharp" : state.studyDepth >= 1 ? "mixed" : examFake ? "shaky" : "unprepared";
-  const examBadge = examTier === "sharp" ? "Locked In (Recall + Sleep)"
-    : examTier === "mixed" ? (state.nightOutcome !== "clean_sleep" ? "Sleep-Thin Recall" : "Partial Recall")
-    : examTier === "shaky" ? "False Fluency (Highlighted Only)"
+  const examBadge = examTier === "sharp" ? "Ready (Quizzed + Slept)"
+    : examTier === "mixed" ? (state.nightOutcome !== "clean_sleep" ? "Sleep-Thin Prep" : "Partial Prep")
+    : examTier === "shaky" ? "Highlights Only"
     : "Unprepared";
   const examColor = examTier === "sharp" ? "var(--mint)" : examTier === "mixed" ? "var(--sun)" : "var(--coral)";
   const examDesc = examTier === "sharp"
-    ? (state.taVisited ? "TA Marcus's scope + " : "") + "no-notes active recall plus full 10:00 PM sleep leaves you genuinely ready for 9:00 AM."
+    ? (state.taVisited ? "TA Marcus's scope + " : "") + "testing yourself with notes shut plus 10:00 PM sleep leaves you genuinely ready at 9:00 AM."
     : examTier === "mixed"
-    ? "Tested concepts cold, though late-night sleep loss or rushed scope trims sharpness tomorrow."
+    ? "Tested concepts from memory, though missed sleep or narrow scope leaves gaps tomorrow."
     : examTier === "shaky"
-    ? "You logged " + state.passiveMins + "m highlighting smooth notes—which feels fluent until tomorrow's blank exam paper."
-    : "Almost zero active recall before morning.";
+    ? "Highlighted " + state.passiveMins + "m of smooth slides—which feels easy while reading and fades once notes are shut."
+    : "Almost zero closed-book self-testing before morning.";
 
   const linBadge = state.linState === "applied_good" ? "Strong Pitch Sent"
     : state.linState === "applied_rush" ? "Rushed Pitch Sent"
     : "Missed 5:00 PM Cutoff";
   const linCol = state.linState === "applied_good" ? "var(--mint)" : state.linState === "applied_rush" ? "var(--sun)" : "var(--coral)";
   const linDesc = state.linState === "applied_good"
-    ? "Replied before 5:00 PM with a clear, clear-headed paragraph for Friday's lab interview."
+    ? "Replied before 5:00 PM with a clear-headed paragraph for Friday's lab interview."
     : state.linState === "applied_rush"
     ? "Squeezed a generic paragraph in right before 5:00 PM while drained."
-    : "Either stayed silenced behind LockBox or got crowded out before 5:00 PM.";
+    : "Either stayed muted behind Focus Mode or got crowded out before 5:00 PM.";
 
   const bodyBadge = state.nightOutcome === "clean_sleep" && wellRested ? "Human & Rested"
-    : state.nightOutcome === "revenge_scroll" ? "Revenge Scroll (12:45 AM)"
+    : state.nightOutcome === "revenge_scroll" ? "Late Video Scroll (12:45 AM)"
     : state.nightOutcome === "midnight_grind" ? "Wired & Exhausted"
     : "Hanging In";
   const bodyCol = bodyBadge === "Human & Rested" ? "var(--mint)" : bodyBadge === "Hanging In" ? "var(--sun)" : "var(--coral)";
   const bodyDesc = state.nightOutcome === "revenge_scroll"
-    ? "Forcing work without breaks drained your willpower by 9:45—snapping into 12:45 AM Loop doomscrolling."
+    ? "Pushing all day without breaks ran your battery empty by 9:45—snapping into midnight scrolling."
     : state.nightOutcome === "midnight_grind"
-    ? "Chased FocusChain to 11:30 PM on empty gas, trading tomorrow's 9:00 AM clarity for tired cramming."
+    ? "Chased the Study Timer until 11:30 PM on empty gas, trading tomorrow's clarity for late cramming."
     : wellRested
-    ? "Meals with friends plus clean 10:00 PM shutdown kept your brain steady all day."
+    ? "Meals with friends plus turning off your laptop at 10:00 PM kept your head clear all day."
     : "Made it through the day with manageable fatigue.";
 
   const peopleScore = (state.slidesOutcome === "synced" || state.mayaState === "apologized" ? 1 : 0)
@@ -2353,9 +2294,9 @@ function evaluateOutcomes() {
   const peopleCol = peopleScore >= 2 ? "var(--mint)" : peopleScore === 1 ? "var(--sun)" : "var(--coral)";
   const peopleDesc = "Maya: " + (state.slidesOutcome === "synced" ? "synced partner win" : state.mayaState === "apologized" ? "patched things up tonight" : "strained by 3 PM rush")
     + " · Sam: " + (state.lunch === "with_sam" && state.dinner !== "skipped" ? "shared meals" : state.lunch === "skipped" && state.dinner === "skipped" ? "brushed off all day" : "caught up once")
-    + " · Devon: " + (state.studyMode === "devon_quiz" ? "quizzed cold together" : state.devonClipWatched ? "scroll detour" : "mostly quiet") + ".";
+    + " · Devon: " + (state.studyMode === "devon_quiz" ? "quizzed together" : state.devonClipWatched ? "clip detour" : "mostly quiet") + ".";
 
-  const calScore = (state.scheduledBoard ? 100 : 70) - (state.reorganizedLater ? 0 : 0);
+  const calScore = state.scheduledBoard ? 100 : state.reorganizedLater ? 90 : 70;
   const todoCount = (state.scheduledBoard ? 1 : 0) + (state.choresDone ? 2 : 0) + (state.slidesOutcome !== "missed" ? 1 : 0) + (state.linState === "applied_good" || state.linState === "applied_rush" ? 1 : 0) + (state.studyDepth >= 2 ? 1 : 0);
   const todoScore = Math.min(100, Math.round((todoCount / 6) * 100));
   const shieldScore = state.lockbox ? 100 : state.devonClipWatched ? 40 : 75;
@@ -2366,42 +2307,44 @@ function evaluateOutcomes() {
     wellRested,
     apps: [
       {
-        name: "DAYGRID CALENDAR",
+        name: "CALENDAR",
         score: calScore,
         color: "var(--sun)",
-        tag: state.scheduledBoard ? "18 subtasks styled" : "Basic blocks",
+        tag: state.scheduledBoard ? "18 subtasks styled" : state.reorganizedLater ? "Evening re-planned" : "Basic blocks",
         note: state.scheduledBoard
-          ? "Celebrated 100% for color-coding your morning—never warning you that 40 minutes vanished before you started real work."
-          : "Only counted whether boxes were painted on a grid, blind to your energy or interruptions."
+          ? "Celebrated 100% for color-coding your morning—never warning you that 40 minutes vanished before any real work started."
+          : state.reorganizedLater
+          ? "Gave 90% for tidying evening blocks when stressed—mistaking prettier scheduling for progress."
+          : "Only counted whether blocks filled the grid, blind to your energy or interruptions."
       },
       {
-        name: "CHECKOFF TO-DOS",
+        name: "TO-DO LIST",
         score: todoScore,
         color: "var(--mint)",
         tag: todoCount + " / 6 major boxes",
         note: state.choresDone
-          ? "Weighted Elena's club flyer and folder naming identically to your 25% midterm prep, handing out easy green checkmarks."
-          : "Never created checkboxes for Sam's meals, sleep at 10 PM, or apologizing to Maya."
+          ? "Weighted Elena's club flyer and folder naming identically to your 25% midterm prep, handing out easy checkmarks."
+          : "Never created checkboxes for eating with Sam, sleeping at 10 PM, or apologizing to Maya."
       },
       {
-        name: "LOCKBOX BLOCKER",
+        name: "FOCUS MODE / BLOCKER",
         score: shieldScore,
         color: "var(--sky)",
-        tag: state.lockbox ? "100% Locked" : state.devonClipWatched ? "-35m Clip Spiral" : "Selectively Open",
+        tag: state.lockbox ? "100% Silenced" : state.devonClipWatched ? "-35m Video Detour" : "Selectively Open",
         note: state.mayaState === "missed" || state.linState === "held"
-          ? "Bragged about 'Zero Distractions!' while silently hiding Maya's urgent slide crisis and Prof. Lin's 5 PM email."
-          : "Could only count blocked pings, never knowing whether a muted message was meme spam or an emergency."
+          ? "Bragged about 'Zero Distractions!' while silently hiding Maya's urgent slide issue and Prof. Lin's 5 PM email."
+          : "Could only count blocked pings, never knowing whether a muted message was meme spam or an urgent teammate."
       },
       {
-        name: "FOCUSCHAIN TIMER",
+        name: "STUDY TIMER",
         score: timerScore,
         color: "var(--coral)",
         tag: state.focusMins + " / " + STREAK_TARGET + "m logged",
         note: state.nightOutcome === "midnight_grind"
-          ? "Awarded a shiny Midnight Grinder trophy for exhausted 11:30 PM highlighting while ignoring sleep debt."
+          ? "Celebrated 11:30 PM exhausted highlighting just to hit its 300m daily goal while ignoring sleep debt."
           : state.nightOutcome === "revenge_scroll"
-          ? "Recorded zero trace of your 12:45 AM doomscroll because your work timer was already turned off."
-          : "Punished every real meal with Sam and afternoon walk by resetting your streak to zero."
+          ? "Recorded zero trace of your 12:45 AM phone scroll because your desk timer had already stopped."
+          : "Punished every real meal with Sam and afternoon walk by wiping your timer streak to zero."
       }
     ]
   };
@@ -2436,7 +2379,7 @@ function renderEnding() {
     + '<div class="win-bar" style="background:var(--mint)"><span class="win-dots"><i></i><i></i><i></i></span><span>END OF TUESDAY · COMPLETE REALITY CHECK</span><span>' + fmtClock(state.now) + '</span></div>'
     + '<div class="desk-body">'
     + '<h1 data-focus tabindex="-1">' + headline + '</h1>'
-    + '<p style="font-size:.98rem;color:#2A2E37">Every hidden trade-off—food, office hours, LockBox blind spots, passive highlights, and sleep—just settled into five real-life outcomes:</p>'
+    + '<p style="font-size:.98rem;color:#2A2E37">Every hidden trade-off—food, office hours, Focus Mode blind spots, highlighting vs. testing, and sleep—settled into five real-life outcomes:</p>'
     + '<div class="ending-cards">' + cards + '</div>'
     + '<div class="actions" style="justify-content:space-between">'
     + btn("See what your 4 apps graded this →", "see-apps", "", { cls: "btn-primary" })
@@ -2449,7 +2392,7 @@ function appTwistHeadline(o) {
   const min = Math.min(...vals);
   const spread = Math.max(...vals) - min;
   if (min >= 75 && (state.nightOutcome !== "clean_sleep" || o.examTier === "shaky" || state.slidesOutcome === "missed")) {
-    return "Your apps gave glowing grades—blind to exhaustion, missed people, and fake fluency.";
+    return "Your apps gave glowing grades—blind to exhaustion, missed people, and shaky recall.";
   }
   if (o.pres[0] === "Synced Win" && o.examTier === "sharp" && min < 75) {
     return "You had an A+ Tuesday in real life, yet your apps docked you.";
@@ -2703,6 +2646,14 @@ function handleAction(action, value) {
       playCue("click");
       state.scene = "desk";
       break;
+    case "tour-next":
+      state.tourStep = 2;
+      playCue("click");
+      break;
+    case "tour-skip":
+      state.tourStep = 0;
+      playCue("click");
+      break;
     case "resume-desk":
       playCue("click");
       state.scene = state.nightOutcome !== "pending" ? "ending" : "desk";
@@ -2711,29 +2662,54 @@ function handleAction(action, value) {
       state.activeApp = value;
       playCue("click");
       break;
+    case "jump-mail":
+      state.activeApp = "mail";
+      state.selectedMail = value;
+      if (!state.emailsRead.includes(value)) state.emailsRead.push(value);
+      playCue("click");
+      break;
+    case "jump-phone":
+      state.lockbox = false;
+      state.phoneView = value;
+      state.unread[value] = false;
+      playCue("click");
+      break;
     case "pick-mail":
       state.selectedMail = value;
       if (!state.emailsRead.includes(value)) state.emailsRead.push(value);
       playCue("click");
       break;
-    case "set-phone-tab":
-      state.phoneTab = value;
+    case "open-chat":
+      state.phoneView = value;
+      state.unread[value] = false;
+      playCue("click");
+      break;
+    case "back-inbox":
+      state.phoneView = "inbox";
       playCue("click");
       break;
     case "toggle-lockbox":
       state.lockbox = !state.lockbox;
-      if (!state.lockbox && state.node === "act3_lockbox_reveal") {
-        applyChoice("unlock_check");
-        return;
-      }
       if (!state.lockbox) {
-        if (state.mayaState === "held") state.mayaState = "open";
-        if (state.linState === "held") state.linState = "open";
+        const hadMaya = state.mayaState === "held";
+        const hadLin = state.linState === "held";
+        if (hadMaya) { state.mayaState = "open"; state.unread.maya = true; }
+        if (hadLin) { state.linState = "open"; }
+        if (hadMaya && hadLin) {
+          state.toast = "📱 Turned Focus Mode OFF — revealed Maya's Section 3 bug + Prof. Lin's 5 PM email!";
+          state.toastUrgent = true;
+        } else if (hadMaya) {
+          state.toast = "📱 Revealed held urgent text from Maya about Section 3!";
+          state.toastUrgent = true;
+        } else if (hadLin) {
+          state.toast = "✉️ Revealed held email from Prof. Lin (5:00 PM deadline).";
+          state.toastUrgent = true;
+        }
       }
       playCue("click");
       break;
-    case "pick-choice":
-      applyChoice(value);
+    case "do-task":
+      executeActionId(value);
       break;
     case "see-apps":
       playCue("click");
@@ -2804,6 +2780,7 @@ function handleAction(action, value) {
       }
       playCue("click");
       state = freshState();
+      state.tourStep = 0;
       state.soundOn = keepSound;
       state.scene = "desk";
       break;
@@ -2813,7 +2790,6 @@ function handleAction(action, value) {
 
 function render(action = "", value = "") {
   const key = state.scene
-    + (state.scene === "desk" ? ":" + state.node : "")
     + (state.scene === "explorer" && state.explorer.selectedId ? ":" + state.explorer.selectedId : "");
   const changed = key !== lastScreen;
   lastScreen = key;
