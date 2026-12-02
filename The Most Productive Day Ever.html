@@ -60,7 +60,7 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 
 @keyframes popIn {
   from { opacity: 0; transform: translateY(7px); }
-  to { opacity: 1; transform: translateY(0); }
+  to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
@@ -76,7 +76,7 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   align-content: center;
 }
 .page.top-align { align-content: start; }
-.anim { animation: popIn .18s ease both; }
+.anim { animation: popIn .18s ease backwards; }
 
 /* Retro Buttons & Pills */
 .btn {
@@ -723,9 +723,11 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .tour-backdrop {
   position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100vh;
   z-index: 40;
-  background: rgba(22, 24, 29, .32);
-  backdrop-filter: blur(4px);
+  background: rgba(22, 24, 29, .4);
+  backdrop-filter: blur(5px);
   display: grid;
   place-items: center;
   padding: 18px;
@@ -1626,6 +1628,7 @@ const TOOL_CATEGORIES = [
 const app = document.querySelector("#app");
 let lastScreen = "";
 let lastCalNow = 0;
+let lastDeskView = { activeApp: "", phoneApp: "", phoneView: "" };
 let previousRun = null;
 let audioCtx = null;
 let state = freshState();
@@ -2922,8 +2925,8 @@ function renderDesk() {
       + '</div></div></div></div>';
   }
 
-  return '<section class="desk-wrap anim">'
-    + '<div class="desk-blur-target ' + (hasTour ? "is-blurred" : "") + '">'
+  return '<section class="desk-wrap">'
+    + '<div class="desk-blur-target anim' + (hasTour ? " is-blurred" : "") + '">'
     + '<div class="desk-topbar">'
     + '<div class="clock-group"><span class="clock-chip"' + (hasTour ? '' : ' data-focus tabindex="-1"') + '>' + fmtClock(state.now) + '</span>'
     + (unreadTotal > 0 && !state.lockbox ? '<span class="phase-chip unread-chip">' + unreadTotal + ' Unread Phone Text' + (unreadTotal > 1 ? 's' : '') + '</span>' : '')
@@ -3619,6 +3622,7 @@ function handleAction(action, value) {
       playCue("click");
       state = freshState();
       lastCalNow = 0;
+      lastDeskView = { activeApp: "", phoneApp: "", phoneView: "" };
       state.soundOn = keepSound;
       if (action === "replay") {
         state.tourStep = 0;
@@ -3631,7 +3635,99 @@ function handleAction(action, value) {
   }
 }
 
+function setHtml(el, html) {
+  if (el && el.innerHTML !== html) el.innerHTML = html;
+}
+
+function patchDesk(liveDesk, html) {
+  const tpl = document.createElement("template");
+  tpl.innerHTML = html;
+  const nextDesk = tpl.content.firstElementChild;
+  if (!nextDesk) return;
+
+  const sameMacApp = lastDeskView.activeApp === state.activeApp;
+  const samePhonePane = lastDeskView.phoneApp === state.phoneApp && lastDeskView.phoneView === state.phoneView;
+  const liveBody = liveDesk.querySelector(".mac-appbody");
+  const livePhoneScrollEl = liveDesk.querySelector(".ios-thread, .ios-app-wrap, .ios-inbox-wrap");
+  const savedMacScroll = liveBody && sameMacApp ? liveBody.scrollTop : 0;
+  const savedPhoneScroll = livePhoneScrollEl && samePhonePane ? livePhoneScrollEl.scrollTop : 0;
+
+  const liveBlur = liveDesk.querySelector(".desk-blur-target");
+  const nextBlur = nextDesk.querySelector(".desk-blur-target");
+  if (liveBlur && nextBlur) liveBlur.classList.toggle("is-blurred", nextBlur.classList.contains("is-blurred"));
+
+  setHtml(liveDesk.querySelector(".desk-topbar"), nextDesk.querySelector(".desk-topbar").innerHTML);
+
+  const liveSurf = liveDesk.querySelector(".desk-surface");
+  const nextSurf = nextDesk.querySelector(".desk-surface");
+  if (liveSurf && nextSurf) {
+    if (liveSurf.className !== nextSurf.className) liveSurf.className = nextSurf.className;
+    const liveAmb = liveSurf.querySelector(".desk-ambience");
+    const nextAmb = nextSurf.querySelector(".desk-ambience");
+    setHtml(liveAmb, nextAmb.innerHTML);
+
+    const liveToast = liveSurf.querySelector(".desk-toast");
+    const nextToast = nextSurf.querySelector(".desk-toast");
+    if (liveToast && nextToast) {
+      if (liveToast.className !== nextToast.className) liveToast.className = nextToast.className;
+      setHtml(liveToast, nextToast.innerHTML);
+    } else if (!liveToast && nextToast && liveAmb) {
+      liveAmb.after(nextToast);
+    } else if (liveToast && !nextToast) {
+      liveToast.remove();
+    }
+  }
+
+  setHtml(liveDesk.querySelector(".mac-menubar"), nextDesk.querySelector(".mac-menubar").innerHTML);
+  setHtml(liveDesk.querySelector(".mac-titlebar"), nextDesk.querySelector(".mac-titlebar").innerHTML);
+  const nextBody = nextDesk.querySelector(".mac-appbody");
+  if (liveBody && nextBody) setHtml(liveBody, nextBody.innerHTML);
+
+  const liveWin = liveDesk.querySelector(".mac-appwin");
+  const nextWin = nextDesk.querySelector(".mac-appwin");
+  if (liveWin && nextWin) {
+    const liveActs = liveWin.querySelector(".app-actions");
+    const nextActs = nextWin.querySelector(".app-actions");
+    if (liveActs && nextActs) {
+      if (liveActs.outerHTML !== nextActs.outerHTML) liveActs.replaceWith(nextActs);
+    } else if (!liveActs && nextActs) {
+      liveWin.appendChild(nextActs);
+    } else if (liveActs && !nextActs) {
+      liveActs.remove();
+    }
+  }
+  setHtml(liveDesk.querySelector(".mac-dock"), nextDesk.querySelector(".mac-dock").innerHTML);
+
+  const liveIos = liveDesk.querySelector(".ios-screen");
+  const nextIos = nextDesk.querySelector(".ios-screen");
+  if (liveIos && nextIos) {
+    setHtml(liveIos.children[0], nextIos.children[0].innerHTML);
+    setHtml(liveIos.children[1], nextIos.children[1].innerHTML);
+    if (liveIos.children[2] && nextIos.children[2] && liveIos.children[2].outerHTML !== nextIos.children[2].outerHTML) {
+      liveIos.children[2].replaceWith(nextIos.children[2]);
+    }
+    if (liveIos.children[3] && nextIos.children[3] && liveIos.children[3].outerHTML !== nextIos.children[3].outerHTML) {
+      liveIos.children[3].replaceWith(nextIos.children[3]);
+    }
+  }
+
+  const liveTour = liveDesk.querySelector(".tour-backdrop");
+  const nextTour = nextDesk.querySelector(".tour-backdrop");
+  if (liveTour && nextTour) {
+    if (liveTour.innerHTML !== nextTour.innerHTML) liveTour.innerHTML = nextTour.innerHTML;
+  } else if (!liveTour && nextTour) {
+    liveDesk.appendChild(nextTour);
+  } else if (liveTour && !nextTour) {
+    liveTour.remove();
+  }
+
+  if (liveBody && sameMacApp) liveBody.scrollTop = savedMacScroll;
+  const newPhoneScrollEl = liveDesk.querySelector(".ios-thread, .ios-app-wrap, .ios-inbox-wrap");
+  if (newPhoneScrollEl && samePhonePane) newPhoneScrollEl.scrollTop = savedPhoneScroll;
+}
+
 function syncCalendarScrollAndLine() {
+  const timeMoved = lastCalNow !== state.now;
   const calScrolls = [...app.querySelectorAll(".cal-timeline-scroll")];
   calScrolls.forEach(box => {
     const line = box.querySelector(".cal-now-line");
@@ -3640,11 +3736,14 @@ function syncCalendarScrollAndLine() {
     const hourH = parseFloat(getComputedStyle(box).getPropertyValue("--cal-hour-h")) || 30;
     const clampedMin = Math.max(0, Math.min(CAL_TOTAL_HOURS * 60 - 4, targetAbs - CAL_START_MIN));
     const targetPx = (clampedMin / 60) * hourH;
-    if (lastCalNow !== state.now) {
+    if (timeMoved) {
       line.offsetHeight;
       line.style.top = calTopCalc(targetAbs);
     }
-    box.scrollTop = Math.max(0, targetPx - box.clientHeight * 0.36);
+    if (timeMoved || !box.dataset.calReady) {
+      box.scrollTop = Math.max(0, targetPx - box.clientHeight * 0.36);
+      box.dataset.calReady = "1";
+    }
   });
   lastCalNow = state.now;
 }
@@ -3671,7 +3770,20 @@ function render(action = "", value = "") {
     explorer: renderExplorer,
     debrief: renderDebrief
   };
-  app.innerHTML = views[state.scene]();
+
+  if (state.scene === "desk" && !changed && app.firstElementChild && app.firstElementChild.classList.contains("desk-wrap")) {
+    patchDesk(app.firstElementChild, views.desk());
+  } else {
+    const keepY = !changed && typeof window !== "undefined" ? window.scrollY : 0;
+    app.innerHTML = views[state.scene]();
+    if (!changed && app.firstElementChild) {
+      app.firstElementChild.classList.remove("anim");
+      if (typeof window !== "undefined" && keepY) window.scrollTo(0, keepY);
+    }
+  }
+  lastDeskView = state.scene === "desk"
+    ? { activeApp: state.activeApp, phoneApp: state.phoneApp, phoneView: state.phoneView }
+    : { activeApp: "", phoneApp: "", phoneView: "" };
   syncCalendarScrollAndLine();
 
   if (!action) return;
