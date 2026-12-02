@@ -72,6 +72,7 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   min-height: 100svh;
   padding: clamp(12px, 2vh, 22px) 0 42px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: center;
 }
 .page.top-align { align-content: start; }
@@ -147,26 +148,51 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   box-shadow: 2px 2px 0 #16181D;
 }
 
-/* Intro & Cast Briefing */
-.intro-grid {
+/* Intro Cover & Centered Blurb */
+.hero-center {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-  gap: clamp(20px, 4vw, 40px);
-  align-items: center;
+  justify-items: center;
+  gap: 14px;
 }
-.sticker-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.intro-copy h1 { font-size: clamp(2.35rem, 4.9vw, 3.85rem); font-weight: 800; line-height: 1.03; }
-.intro-copy h1 span {
+.hero-center .sticker-row { justify-content: center; margin-bottom: 4px; }
+.hero-center h1 { font-size: clamp(2.55rem, 6vw, 4.35rem); font-weight: 800; line-height: 1.03; }
+.hero-center h1 span {
   display: inline-block;
   background: var(--sun);
-  padding: 0 9px;
+  padding: 0 11px;
   border: var(--border);
   border-radius: 10px;
   box-shadow: 3px 3px 0 #16181D;
-  margin-top: 6px;
+  margin-top: 8px;
 }
-.intro-copy .lead { margin-top: 16px; max-width: 47ch; font-size: 1.02rem; color: #2A2E37; }
-.intro-copy .actions { margin-top: 22px; }
+.hero-center .intro-sub { margin-top: 2px; font-size: clamp(1.12rem, 2.2vw, 1.38rem); font-weight: 700; color: var(--cobalt); }
+.hero-center .actions { justify-content: center; margin-top: 10px; }
+
+.blurb-card { max-width: 660px; margin: 0 auto; width: 100%; }
+.blurb-body { padding: clamp(20px, 3vw, 28px); display: grid; gap: 14px; background: #FFFDF8; }
+.blurb-body h1 { font-size: clamp(1.45rem, 2.8vw, 1.85rem); font-weight: 800; color: var(--cobalt); }
+.blurb-body p { font-size: 1rem; line-height: 1.56; color: #242830; }
+.blurb-radar {
+  padding: 12px 14px;
+  border-radius: 11px;
+  border: var(--border);
+  background: var(--cream);
+  display: grid;
+  gap: 8px;
+  font-size: .85rem;
+}
+.radar-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.radar-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1.5px solid #16181D;
+  background: #FFF;
+  font-size: .78rem;
+  font-weight: 600;
+}
 .cast-body { padding: 16px 18px; display: grid; gap: 12px; background: #FFFDF8; }
 .anchors-strip {
   display: grid;
@@ -535,34 +561,39 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 }
 .is-night .choice-dur { background: #263A63; color: #93C5FD; }
 
-.tour-tip {
-  padding: 11px 14px;
-  border-radius: 12px;
-  border: var(--border);
-  background: var(--sun);
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  font-size: .86rem;
+.unread-chip { background: #FFD6C9; color: #5C1808; border-color: #16181D; }
+.desk-blur-target { display: grid; gap: 12px; transition: filter .2s ease; }
+.desk-blur-target.is-blurred { filter: blur(5px) brightness(.94); pointer-events: none; user-select: none; }
+.tour-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(22, 24, 29, .32);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
 }
+.tour-modal { max-width: 470px; width: 100%; }
+.tour-body { padding: 18px 20px; display: grid; gap: 12px; background: #FFFFFF; }
+.tour-body h2 { font-size: 1.35rem; font-weight: 800; }
+.tour-body p { font-size: .95rem; color: #2D323B; line-height: 1.5; }
 .desk-toast {
-  padding: 6px 11px;
+  padding: 7px 12px;
   border-radius: 9px;
-  background: rgba(255,255,255,.85);
-  border: 1.5px solid rgba(22,24,29,.22);
-  font-size: .8rem;
+  background: #E8F2FF;
+  border: 1.5px solid #9EC3F5;
+  color: #123366;
+  font-size: .81rem;
   font-weight: 600;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
 }
-.phase-night .desk-toast { background: rgba(34,37,48,.88); border-color: rgba(255,255,255,.16); color: #F3F4F6; }
-.desk-toast.urgent { background: #FFF0CC; border-color: #D97706; color: #78350F; }
-.phase-night .desk-toast.urgent { background: #3B2D18; border-color: #F59E0B; color: #FDE68A; }
+.phase-night .desk-toast { background: #1E2C44; border-color: #3D5B8A; color: #DBEAFE; }
+.desk-toast.urgent { background: #FFE4DC; border-color: #E06346; color: #7C220D; }
+.phase-night .desk-toast.urgent { background: #3D221D; border-color: #EA7A5E; color: #FECACA; }
 
 /* macOS Dock */
 .mac-dock {
@@ -2116,36 +2147,31 @@ function renderPhone() {
 }
 
 function renderIntro() {
-  return '<section class="intro-grid anim">'
-    + '<div class="intro-copy">'
+  return '<section class="hero-center anim">'
     + '<div class="sticker-row">'
     + '<span class="sticker" style="background:var(--mint)">INTERACTIVE DAY SIM</span>'
-    + '<span class="sticker" style="background:var(--sky)">8:30 AM – NIGHT</span>'
+    + '<span class="sticker" style="background:var(--sky)">8:30 AM - NIGHT</span>'
     + '</div>'
-    + '<h1>The Most Productive <span>Day Ever</span></h1>'
-    + '<p class="lead">It’s 8:30 AM on a rainy Tuesday. You’ve got a group presentation at 3:00 PM, a midterm first thing tomorrow morning, and a full productivity setup open on your desk—Calendar, To-Do List, Focus Mode, and a Study Timer. Live out the day across your laptop and phone and see where it takes you.</p>'
-    + '<div class="actions">'
-    + btn("Open your laptop (8:30 AM) →", "start", "", { cls: "btn-primary" })
+    + '<h1 data-focus tabindex="-1">The Most Productive <span>Day Ever</span></h1>'
+    + '<div class="actions" style="margin-top:16px">'
+    + btn("Start →", "go-blurb", "", { cls: "btn-primary" })
     + btn("Browse the 10-Tool Guide", "go-explorer")
     + '</div>'
-    + '</div>'
-    + '<aside class="win" aria-label="Morning desk note">'
-    + '<div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>TUESDAY.NOTES</span><span>8:30 AM</span></div>'
-    + '<div class="cast-body">'
-    + '<div class="anchors-strip">'
-    + '<div class="anchor-pill"><strong>3:00 PM Today</strong><span>Bio Lab presentation w/ Maya</span></div>'
-    + '<div class="anchor-pill"><strong>9:00 AM Tomorrow</strong><span>Bio 204 midterm (Ch. 6-7)</span></div>'
-    + '</div>'
-    + '<strong style="font-family:var(--mono);font-size:.75rem;text-transform:uppercase;color:var(--muted)">On your radar today</strong>'
-    + '<div class="cast-list">'
-    + '<div class="cast-row"><span class="cast-ava" style="background:var(--coral)">M</span><div><strong>Maya Chen · Messages</strong><p>Lab partner for 3:00 PM; already finished slides 1-2.</p></div></div>'
-    + '<div class="cast-row"><span class="cast-ava" style="background:var(--mint)">S</span><div><strong>Sam · Messages</strong><p>Roommate down the hall who refuses to eat dinner alone.</p></div></div>'
-    + '<div class="cast-row"><span class="cast-ava" style="background:var(--sky)">D</span><div><strong>Devon · Messages</strong><p>Friend from Bio 204 lecture who texts way too much.</p></div></div>'
-    + '<div class="cast-row"><span class="cast-ava" style="background:var(--sun)">E</span><div><strong>Elena · Mail</strong><p>Design Club lead finalizing this week’s spring posters.</p></div></div>'
-    + '<div class="cast-row"><span class="cast-ava" style="background:var(--lilac)">T</span><div><strong>TA Marcus · Mail</strong><p>Bio 204 teaching assistant holding 10:00 AM office hours.</p></div></div>'
-    + '</div>'
-    + '</div></aside>'
     + '</section>';
+}
+
+function renderBlurb() {
+  return '<section class="win blurb-card anim" aria-label="Tuesday introduction">'
+    + '<div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>TUESDAY_830AM.TXT</span><span>BEFORE YOU START</span></div>'
+    + '<div class="blurb-body">'
+    + '<h1 data-focus tabindex="-1">How much do productivity apps actually help?</h1>'
+    + '<p>Have you ever checked twenty tiny things off a to-do list and still felt like you got zero real work done? Or had the opposite happen, where you felt guilty for taking breaks and falling behind your schedule even though you finished everything that mattered?</p>'
+    + '<p>Productivity apps only track what\'s easy to count, like hours logged and boxes checked, so they miss how your day actually went. To see how well they hold up in real life, try getting through one busy Tuesday yourself. You\'ll use your laptop, your phone, and four everyday tools (Calendar, To-Do List, Focus Mode, and a Study Timer) to get from 8:30 AM to bedtime.</p>'
+    + '<div class="actions" style="justify-content:space-between;margin-top:6px">'
+    + btn("← Back", "back-intro")
+    + btn("Open your laptop (8:30 AM) →", "start", "", { cls: "btn-primary" })
+    + '</div>'
+    + '</div></section>';
 }
 
 function renderDesk() {
@@ -2179,30 +2205,42 @@ function renderDesk() {
     state.taVisited ? "📝 TA Tips" : ""
   ].filter(Boolean).map(p => '<span class="prop-pill">' + p + '</span>').join("");
 
+  const hasTour = state.tourStep === 1 || state.tourStep === 2;
   let tourHtml = "";
   if (state.tourStep === 1) {
-    tourHtml = '<div class="tour-tip">'
-      + '<span><strong>Laptop:</strong> Click icons in the bottom dock (Mail, Calendar, Slides, Notes, To-Do List) to open each app—what you can do updates automatically as the day moves forward.</span>'
-      + '<div class="actions">' + btn("Next →", "tour-next", "", { cls: "btn-sm btn-primary" }) + btn("Skip", "tour-skip", "", { cls: "btn-sm" }) + '</div>'
-      + '</div>';
+    tourHtml = '<div class="tour-backdrop" role="dialog" aria-modal="true" aria-label="Laptop guide">'
+      + '<div class="win tour-modal anim">'
+      + '<div class="win-bar" style="background:var(--lilac)"><span class="win-dots"><i></i><i></i><i></i></span><span>QUICK GUIDE · 1 OF 2</span><span>LAPTOP</span></div>'
+      + '<div class="tour-body">'
+      + '<h2 data-focus tabindex="-1">Your Laptop Dock</h2>'
+      + '<p>Click icons at the bottom of your laptop (Mail, Calendar, Slides, Notes, To-Do List) to switch apps. The actions inside each screen update automatically as the day moves forward.</p>'
+      + '<div class="actions" style="justify-content:space-between">'
+      + btn("Skip guide", "tour-skip", "", { cls: "btn-sm" })
+      + btn("Next: Phone →", "tour-next", "", { cls: "btn-cobalt" })
+      + '</div></div></div></div>';
   } else if (state.tourStep === 2) {
-    tourHtml = '<div class="tour-tip" style="background:var(--sky)">'
-      + '<span><strong>Phone:</strong> Open Messages to read and reply to friends—when a text ties to work on your laptop, a shortcut button appears at the bottom. Use <strong>Focus Mode</strong> anytime to silence pings.</span>'
-      + '<div class="actions">' + btn("Got it ✓", "tour-skip", "", { cls: "btn-sm btn-primary" }) + '</div>'
-      + '</div>';
+    tourHtml = '<div class="tour-backdrop" role="dialog" aria-modal="true" aria-label="Phone guide">'
+      + '<div class="win tour-modal anim">'
+      + '<div class="win-bar" style="background:var(--lilac)"><span class="win-dots"><i></i><i></i><i></i></span><span>QUICK GUIDE · 2 OF 2</span><span>PHONE</span></div>'
+      + '<div class="tour-body">'
+      + '<h2 data-focus tabindex="-1">Your Phone &amp; Focus Mode</h2>'
+      + '<p>Check Messages when friends text—if a message connects to work on your laptop, an action button appears at the bottom of your phone. Toggle <strong>Focus Mode</strong> anytime to silence notifications.</p>'
+      + '<div class="actions" style="justify-content:flex-end">'
+      + btn("Got it ✓", "tour-skip", "", { cls: "btn-cobalt" })
+      + '</div></div></div></div>';
   }
 
   return '<section class="desk-wrap anim">'
+    + '<div class="desk-blur-target ' + (hasTour ? "is-blurred" : "") + '">'
     + '<div class="desk-topbar">'
-    + '<div class="clock-group"><span class="clock-chip" data-focus tabindex="-1">' + fmtClock(state.now) + '</span>'
-    + (unreadTotal > 0 && !state.lockbox ? '<span class="phase-chip" style="background:var(--sun)">' + unreadTotal + ' Unread Phone Text' + (unreadTotal > 1 ? 's' : '') + '</span>' : '')
+    + '<div class="clock-group"><span class="clock-chip"' + (hasTour ? '' : ' data-focus tabindex="-1"') + '>' + fmtClock(state.now) + '</span>'
+    + (unreadTotal > 0 && !state.lockbox ? '<span class="phase-chip unread-chip">' + unreadTotal + ' Unread Phone Text' + (unreadTotal > 1 ? 's' : '') + '</span>' : '')
     + '</div>'
     + '<div class="actions">'
     + btn(state.soundOn ? "Sound: On" : "Sound: Off", "toggle-sound", "", { cls: "btn-sm" })
     + btn("Tool Field Guide", "go-explorer", "", { cls: "btn-sm" })
     + btn("Start over", "restart", "", { cls: "btn-sm" })
     + '</div></div>'
-    + tourHtml
     + '<div class="desk-surface phase-' + phase + (isNight ? " is-night" : "") + '">'
     + '<div class="desk-ambience"><span>' + skyCopy + '</span><div class="desk-props">' + propsHtml + '</div></div>'
     + (state.toast ? '<div class="desk-toast ' + (state.toastUrgent ? "urgent" : "") + '"><span>' + esc(state.toast) + '</span></div>' : '')
@@ -2235,7 +2273,7 @@ function renderDesk() {
     + phone.main
     + phone.dock
     + '</div></aside>'
-    + '</div></div></section>';
+    + '</div></div></div>' + tourHtml + '</section>';
 }
 
 function evaluateOutcomes() {
@@ -2383,7 +2421,7 @@ function renderEnding() {
     + '<div class="ending-cards">' + cards + '</div>'
     + '<div class="actions" style="justify-content:space-between">'
     + btn("See what your 4 apps graded this →", "see-apps", "", { cls: "btn-primary" })
-    + btn("Replay & try a different day", "restart")
+    + btn("Replay & try a different day", "replay")
     + '</div></div></div></section>';
 }
 
@@ -2429,7 +2467,7 @@ function renderApps() {
     + '<div class="actions">'
     + btn("Explore the 10-Tool Field Guide →", "go-explorer", "", { cls: "btn-primary" })
     + btn("← Back to reality check", "back-ending")
-    + btn("Play another run", "restart")
+    + btn("Play another run", "replay")
     + '</div></section>';
 }
 
@@ -2632,7 +2670,7 @@ function renderDebrief() {
     + '</div></div>'
     + '<div class="actions" style="justify-content:space-between">'
     + btn("← Back to Tool Guide", "go-explorer")
-    + btn("Play another run", "restart", "", { cls: "btn-primary" })
+    + btn("Play another run", "replay", "", { cls: "btn-primary" })
     + '</div></section>';
 }
 
@@ -2641,6 +2679,14 @@ function handleAction(action, value) {
     case "toggle-sound":
       state.soundOn = !state.soundOn;
       if (state.soundOn) playCue("click");
+      break;
+    case "go-blurb":
+      playCue("click");
+      state.scene = "blurb";
+      break;
+    case "back-intro":
+      playCue("click");
+      state.scene = "intro";
       break;
     case "start":
       playCue("click");
@@ -2767,7 +2813,8 @@ function handleAction(action, value) {
       state.debrief.boundary = value;
       playCue("click");
       break;
-    case "restart": {
+    case "restart":
+    case "replay": {
       const keepSound = state.soundOn;
       if (state.nightOutcome !== "pending") {
         const o = evaluateOutcomes();
@@ -2780,9 +2827,13 @@ function handleAction(action, value) {
       }
       playCue("click");
       state = freshState();
-      state.tourStep = 0;
       state.soundOn = keepSound;
-      state.scene = "desk";
+      if (action === "replay") {
+        state.tourStep = 0;
+        state.scene = "desk";
+      } else {
+        state.scene = "intro";
+      }
       break;
     }
   }
@@ -2802,6 +2853,7 @@ function render(action = "", value = "") {
 
   const views = {
     intro: renderIntro,
+    blurb: renderBlurb,
     desk: renderDesk,
     ending: renderEnding,
     apps: renderApps,
