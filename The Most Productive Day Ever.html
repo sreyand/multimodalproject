@@ -1579,7 +1579,7 @@ textarea {
 "use strict";
 
 const END_MINS = 900;       // 8:30 AM (0) -> 11:30 PM (900)
-const STREAK_TARGET = 300;  // FocusChain daily "5-hour streak" target
+const STREAK_TARGET = 390;  // Study Timer daily "6.5-hour streak" target
 
 const TOOL_CATEGORIES = [
   {
@@ -1986,7 +1986,7 @@ function breakStreak(reason) {
 function getTodoItems() {
   const defs = [
     ["slides", state.slidesOutcome === "synced" || state.slidesOutcome === "solo_rush", "Finish Section 3 Lab Slides (3:00 PM)", "BIG GOAL", state.slidesOutcome === "pending" && state.now < 390 ? ["set-app", "slides"] : null],
-    ["exam", state.studyDepth >= 2, "Quiz yourself on Bio Ch. 6-7 (notes closed)", "EXAM PREP", state.now < 820 ? ["set-app", "notes"] : null],
+    ["exam", state.studyDepth >= 3, "Quiz yourself on Bio Ch. 6-7 (notes closed)", "EXAM PREP", state.now < 820 ? ["set-app", "notes"] : null],
     ["flyer", state.choresDone, "Swap Elena's Design Club flyer PNG", "BY NOON", state.now < 210 ? ["do-task", "chores_elena"] : null],
     ["folders", state.choresDone, "Rename 4 lab folders & reorder cable", "QUICK TASK", state.now < 210 ? ["do-task", "chores_elena"] : null]
   ];
@@ -2029,8 +2029,8 @@ function getCalendarTimelineEvents() {
     events.push([
       600,
       660,
-      state.taVisited ? "cal-green" : state.now < 165 ? "cal-blue" : "cal-amber",
-      state.taVisited ? "✓ TA Marcus Office Hours" : state.now < 165 ? "TA Marcus Office Hours (BioHall 204)" : "TA Office Hours (Ended)"
+      state.taVisited ? "cal-green" : state.now < 100 ? "cal-blue" : "cal-amber",
+      state.taVisited ? "✓ TA Marcus Office Hours" : state.now < 100 ? "TA Marcus Office Hours (BioHall 204)" : "TA Office Hours (Missed)"
     ]);
     events.push([665, 745, "cal-purple", "Mapped Focus: Bio Ch. 6–7"]);
     events.push([
@@ -2157,14 +2157,13 @@ function renderCalendarTimeline(compact = false, prevNowMins = state.now) {
 function canWrapNight() {
   if (state.nightOutcome !== "pending") return false;
   if (state.now >= 750) return true;
-  if (state.now >= 660) {
-    const studyDone = state.studyDepth >= 2 || (state.soloStep >= 2 && state.polishDone && state.skimStep >= 2);
-    return studyDone && state.dinner !== "pending";
+  if (state.now >= 720) {
+    return state.studyDepth >= 3 && state.dinner !== "pending";
   }
   return false;
 }
-function sleepLabel() { return state.now < 750 ? fmtClock(state.now) : state.now <= 810 ? "10:00 PM" : fmtClock(state.now); }
-function sleepChip() { return state.now < 750 ? "Early sleep" : state.now <= 810 ? "Sleep 10 PM" : "Sleep now"; }
+function sleepLabel() { return state.now <= 810 ? "10:00 PM" : fmtClock(state.now); }
+function sleepChip() { return state.now <= 810 ? "Sleep 10 PM" : "Sleep now"; }
 function grindMins() { return Math.max(30, 900 - state.now); }
 
 function setFocusMode(enabled) {
@@ -2360,7 +2359,7 @@ function advanceDay(mins, isFocusWork) {
   if (isFocusWork) addFocus(mins);
   state.toastUrgent = false;
 
-  if (isFocusWork && state.now >= 35 && state.now < 210 && state.devonClip === "none") {
+  if (state.now >= 35 && state.now < 210 && state.devonClip === "none") {
     if (!state.lockbox) {
       state.devonClip = "pending";
       state.unread.devon = true;
@@ -2471,14 +2470,14 @@ function getAppActions(appId) {
 
   if (appId === "mail") {
     if (state.selectedMail === "ta") {
-      if (state.now < 165 && !state.taVisited) {
-        actions.push(["do", "go_ta", "Prep 2 questions & walk to TA Marcus Office Hours", "Find out exactly what tomorrow's midterm emphasizes.", "55m", true]);
+      if (state.now < 100 && !state.taVisited) {
+        actions.push(["do", "go_ta", "Prep 2 questions & walk to TA Marcus Office Hours", "Leave before 10:10 AM so you make his 10–11 AM BioHall block.", "55m", true]);
       } else if (state.taVisited) {
         actions.push(["jump-app", "notes", "Open TA Marcus Tips in Notes →", "View his Ch. 7 focus guide in Notes.", "Notes", false]);
       }
     } else if (state.selectedMail === "elena") {
       if (state.now < 210 && !state.choresDone) {
-        actions.push(["do", "chores_elena", "Swap flyer header & clear 4 quick inbox tasks", "Clear small requests first for quick morning momentum.", "35m", false]);
+        actions.push(["do", "chores_elena", "Swap flyer header & clear 4 quick inbox tasks", "Clear small requests first for quick morning momentum.", "45m", false]);
       }
     } else if (state.selectedMail === "lin") {
       if (state.now < 510 && state.linState === "open") {
@@ -2487,13 +2486,13 @@ function getAppActions(appId) {
     }
   } else if (appId === "calendar") {
     if (!state.scheduledBoard && state.now < 210) {
-      actions.push(["do", "plan_board", "Fill & color-code your whole Tuesday schedule", "Turn your empty calendar into color-coded time blocks & 18 subtasks.", "30m", false]);
+      actions.push(["do", "plan_board", "Fill & color-code your whole Tuesday schedule", "Turn your empty calendar into color-coded time blocks & 18 subtasks.", "45m", false]);
     }
     if (state.now >= 240 && state.now < 315 && state.lunch === "none") {
       actions.push(["jump-phone", "sam", "Check Sam's 12:30 ramen text on Phone →", "Respond to Sam's lunch invite.", "Messages", true]);
     }
-    if (state.now >= 390 && state.now < 600 && !state.reorganizedLater) {
-      actions.push(["do", "replan_cal", "Reorganize tonight's study schedule blocks", "Tidy up your evening calendar to feel back in control.", "35m", false]);
+    if (state.now >= 390 && state.now < 540 && !state.reorganizedLater) {
+      actions.push(["do", "replan_cal", "Reorganize tonight's study schedule blocks", "Tidy up your evening calendar to feel back in control.", "45m", false]);
     }
     if (state.now >= 540 && state.now < 675 && state.dinner === "pending") {
       actions.push(["jump-phone", "sam", "Check Sam's 6:30 dinner text on Phone →", "Reply to Sam in Messages.", "Messages", true]);
@@ -2565,7 +2564,7 @@ function getAppActions(appId) {
     }
   } else if (appId === "tasks") {
     if (!state.choresDone && state.now < 210) {
-      actions.push(["do", "chores_elena", "Clear Elena's flyer + 4 quick chores", "Check off easy wins to clear clutter fast.", "35m", false]);
+      actions.push(["do", "chores_elena", "Clear Elena's flyer + 4 quick chores", "Check off easy wins to clear clutter fast.", "45m", false]);
     }
     if (state.slidesOutcome === "pending" && state.now < 390) {
       actions.push(["jump-app", "slides", "Open Section 3 in Slides →", "Work on your half of the 3:00 PM deck.", "Slides", state.mayaState === "open"]);
@@ -2620,7 +2619,7 @@ function canExecuteAction(id) {
   switch (id) {
     case "plan_board": return !state.scheduledBoard && state.now < 210;
     case "chores_elena": return !state.choresDone && state.now < 210;
-    case "go_ta": return !state.taVisited && state.now < 165;
+    case "go_ta": return !state.taVisited && state.now < 100;
     case "slides_50": return state.slidesOutcome === "pending" && state.now < 390 && state.slidesProgress === 0;
     case "slides_45": return state.slidesOutcome === "pending" && state.now < 390 && state.slidesProgress === 1;
     case "slides_35": return state.slidesOutcome === "pending" && state.now < 390 && state.slidesProgress === 2;
@@ -2637,7 +2636,7 @@ function canExecuteAction(id) {
     case "ignore_clip": return state.devonClip === "pending";
     case "reply_lin": return state.linState === "open" && state.now < 510;
     case "walk_reset": return !state.afternoonBreak && state.now >= 430 && state.now < 580;
-    case "replan_cal": return !state.reorganizedLater && state.now >= 390 && state.now < 600;
+    case "replan_cal": return !state.reorganizedLater && state.now >= 390 && state.now < 540;
     case "dinner_clean":
     case "dinner_late":
     case "dinner_skip": return state.dinner === "pending" && state.now >= 535 && state.now < 675;
@@ -2661,18 +2660,18 @@ function executeActionId(id) {
   switch (id) {
     case "plan_board":
       state.scheduledBoard = true;
-      state.toast = "📅 Blank calendar filled with color-coded blocks and 18 subtasks (-30m).";
-      advanceDay(30, false);
+      state.toast = "📅 Blank calendar filled with color-coded blocks and 18 subtasks (-45m).";
+      advanceDay(45, false);
       break;
     case "chores_elena":
       state.choresDone = true;
-      state.toast = "☑ Elena's flyer exported & 4 small tasks checked off.";
-      advanceDay(35, true);
+      state.toast = "☑ Elena's flyer exported & 4 small tasks checked off (-45m).";
+      advanceDay(45, false);
       break;
     case "go_ta":
       state.taVisited = true;
-      state.toast = "📝 TA Marcus narrowed down tomorrow's exam—check Notes.";
-      advanceDay(55, true);
+      state.toast = "📝 TA Marcus narrowed down tomorrow's exam—check Notes (-55m).";
+      advanceDay(55, false);
       state.activeApp = "notes";
       break;
     case "slides_50":
@@ -2757,16 +2756,16 @@ function executeActionId(id) {
     case "ignore_clip":
       state.devonClip = "ignored";
       state.unread.devon = false;
-      state.toast = "Swiped Devon's clip away and stayed locked in.";
-      playCue("click");
-      return;
+      state.toast = "Swiped Devon's clip away, though breaking focus cost 12m.";
+      advanceDay(12, false);
+      break;
 
     case "reply_lin":
       state.linState = drained ? "applied_rush" : "applied_good";
       state.toast = drained
-        ? "✉️ Sent a quick pitch to Prof. Lin while running low on steam."
-        : "✉️ Sent a strong, focused pitch to Prof. Lin!";
-      advanceDay(35, true);
+        ? "✉️ Sent a quick pitch to Prof. Lin while running low on steam (-35m)."
+        : "✉️ Sent a strong, focused pitch to Prof. Lin! (-35m)";
+      advanceDay(35, false);
       break;
     case "walk_reset":
       state.afternoonBreak = true;
@@ -2776,8 +2775,8 @@ function executeActionId(id) {
       break;
     case "replan_cal":
       state.reorganizedLater = true;
-      state.toast = "📅 Re-arranged evening Calendar blocks (-35m).";
-      advanceDay(35, false);
+      state.toast = "📅 Re-arranged evening Calendar blocks (-45m).";
+      advanceDay(45, false);
       break;
 
     case "dinner_clean":
@@ -2806,7 +2805,7 @@ function executeActionId(id) {
       state.quizzedWithDevon = true;
       state.soloStep = Math.max(state.soloStep, 1);
       state.unread.devon = false;
-      state.studyDepth += (drained ? 1 : 2) + (state.taVisited ? 1 : 0);
+      state.studyDepth += drained ? 1 : (state.taVisited ? 2 : 1);
       state.toast = drained
         ? "📚 Quizzed Ch. 6-7 with Devon despite brain fog (+55m)."
         : "📚 Quizzed Ch. 6-7 cold with Devon—lots clicked!";
@@ -2816,7 +2815,7 @@ function executeActionId(id) {
       const doneCh6 = state.soloStep === 0;
       if (!state.quizzedWithDevon) state.studyMode = "solo_recall";
       state.soloStep += 1;
-      state.studyDepth += (drained ? 1 : 1) + (state.taVisited ? 1 : 0);
+      state.studyDepth += drained ? 1 : (doneCh6 ? 1 : (state.taVisited ? 2 : 1));
       state.toast = doneCh6
         ? "📝 Sketched Ch. 6 pathways from memory on blank paper (+50m)."
         : "📝 Tested Ch. 7 regulation triggers with notes shut (+50m).";
@@ -2854,7 +2853,7 @@ function executeActionId(id) {
 
     case "night_sleep":
       state.nightOutcome = "clean_sleep";
-      state.now = state.now < 750 ? state.now : Math.max(state.now, 810);
+      state.now = Math.max(state.now, 810);
       state.scene = "ending";
       playCue("win");
       return;
@@ -2951,7 +2950,7 @@ function renderMacApp() {
         + '<div class="note-line"><strong>Bio 204 Midterm — Tomorrow 9:00 AM</strong></div>'
         + (state.taVisited
           ? '<div class="note-line note-qa"><strong>TA Marcus Tip:</strong> 60% of free-response focuses on Ch. 7 regulation loops.</div>'
-          : '<div class="note-line">Scope: Chapters 6 &amp; 7 (10 AM office hours ' + (state.now < 165 ? "open now in Mail" : "missed") + ').</div>')
+          : '<div class="note-line">Scope: Chapters 6 &amp; 7 (10 AM office hours ' + (state.now < 100 ? "open now in Mail" : "cutoff missed") + ').</div>')
         + '<div class="note-line ' + (ch6Ok ? "note-qa" : "") + '">' + (ch6Ok ? "☑ <strong>Ch. 6 Pathways:</strong> sketched cleanly from memory." : "☐ <strong>Ch. 6 Pathways:</strong> not tested with notes closed yet.") + '</div>'
         + '<div class="note-line ' + (ch7Ok ? "note-qa" : "") + '">' + (ch7Ok ? (state.quizzedWithDevon ? "☑ <strong>Ch. 7 Loops:</strong> quizzed out loud with Devon." : "☑ <strong>Ch. 7 Loops:</strong> tested cold on blank paper.") : "☐ <strong>Ch. 7 Loops:</strong> not tested with notes closed yet.") + '</div>'
         + (state.polishDone ? '<div class="note-line note-qa">☑ <strong>Timed Mock Check:</strong> free-response pacing verified.</div>' : '')
@@ -3102,14 +3101,14 @@ function renderPhone() {
     const remaining = Math.max(0, STREAK_TARGET - state.focusMins);
     const noteCls = !state.timerPaused && state.streakWipedCount > 0 && state.curStreak === 0 ? "warn" : "";
     const noteText = state.timerPaused
-      ? "⏸ Study Timer is paused. Desk work won't add toward 300m, and taking real meals or walks won't wipe your streak."
+      ? "⏸ Study Timer is paused. Desk work won't add toward " + STREAK_TARGET + "m, and taking real meals or walks won't wipe your streak."
       : state.focusMins >= STREAK_TARGET
-      ? "Daily 300m target reached! The timer gives you 100% regardless of sleep debt or skipped meals."
+      ? "Daily " + STREAK_TARGET + "m target reached! The timer gives you 100% regardless of sleep debt or skipped meals."
       : state.streakWipedCount > 0 && state.curStreak === 0
       ? "⚠ Break alert: your streak dropped to 0m after " + esc(state.lastWipeReason) + ". Only continuous desk sessions keep the streak alive."
       : state.curStreak > 0
       ? "Timer running cleanly (" + state.curStreak + "m straight). Stepping away for meals or a walk will reset this streak to 0."
-      : "Logs desk work, Slides, and studying toward 300m/day automatically. Pause anytime to take ungraded breaks.";
+      : "Logs Slides and studying toward " + STREAK_TARGET + "m/day automatically. Pause anytime to take ungraded breaks.";
     const tActs = [];
     if (canWrapNight()) {
       tActs.push(["do", "night_grind", remaining > 0 ? "Keep timer running to 11:30 PM (-" + remaining + "m gap)" : "Keep studying until 11:30 PM (" + grindMins() + "m)", false]);
@@ -3142,7 +3141,7 @@ function renderPhone() {
   if (state.phoneApp === "todo") {
     const tdActs = [];
     if (!state.choresDone && state.now < 210) {
-      tdActs.push(["do", "chores_elena", "Quick win: clear Elena's flyer + 4 chores (35m)", false]);
+      tdActs.push(["do", "chores_elena", "Quick win: clear Elena's flyer + 4 chores (45m)", false]);
     }
     if (state.linState === "open" && state.now < 510) {
       tdActs.push(["jump-mail", "lin", "Open Prof. Lin's email in Mail →", true]);
@@ -3167,7 +3166,7 @@ function renderPhone() {
   if (state.phoneApp === "calendar") {
     const calActs = [];
     if (!state.scheduledBoard && state.now < 210) {
-      calActs.push(["do", "plan_board", "Fill & color-code Tuesday schedule (30m)", false]);
+      calActs.push(["do", "plan_board", "Fill & color-code Tuesday schedule (45m)", false]);
     } else if (state.now >= 240 && state.now < 315 && state.lunch === "none") {
       calActs.push(["jump-phone", "sam", "Open Sam's lunch text in Messages →", false]);
     } else if (state.now >= 540 && state.now < 675 && state.dinner === "pending") {
@@ -3451,8 +3450,8 @@ function evaluateOutcomes() {
   };
   const pres = presMap[state.slidesOutcome] || presMap.solo_rush;
 
-  const wellRested = state.nightOutcome === "clean_sleep" && (state.lunch === "with_sam" || state.dinner !== "skipped" || state.afternoonBreak);
-  const examGood = state.studyDepth >= 2 && state.nightOutcome === "clean_sleep";
+  const wellRested = state.nightOutcome === "clean_sleep" && state.lunch !== "skipped" && (state.dinner !== "skipped" || state.afternoonBreak);
+  const examGood = state.studyDepth >= 3 && state.nightOutcome === "clean_sleep";
   const examFake = state.studyDepth === 0 && state.passiveMins >= 45;
   const examTier = examGood ? "sharp" : state.studyDepth >= 1 ? "mixed" : examFake ? "shaky" : "unprepared";
   const examBadge = examTier === "sharp" ? "Ready (Quizzed + Slept)"
@@ -3516,6 +3515,7 @@ function evaluateOutcomes() {
   return {
     pres, examBadge, examColor, examDesc, examTier, linBadge, linCol, linDesc, bodyBadge, bodyCol, bodyDesc, peopleBadge, peopleCol, peopleDesc,
     wellRested,
+    manualTodoCount,
     apps: [
       {
         name: "CALENDAR",
@@ -3523,7 +3523,7 @@ function evaluateOutcomes() {
         color: "var(--sun)",
         tag: state.scheduledBoard ? "Full grid + 18 subtasks" : state.reorganizedLater ? "Evening re-planned" : "Left morning blank",
         note: state.scheduledBoard
-          ? "Celebrated 100% for filling your empty grid with color-coded blocks—never warning you that 30 minutes vanished before real work started."
+          ? "Celebrated 100% for filling your empty grid with color-coded blocks—never warning you that 45 minutes vanished before real work started."
           : state.reorganizedLater
           ? "Gave 85% for building evening blocks when stressed—mistaking prettier scheduling for progress."
           : "Docked you to 55% simply for leaving your morning grid unscheduled—completely blind to how well you handled the day."
@@ -3570,7 +3570,7 @@ function evaluateOutcomes() {
         note: (state.timerPaused || state.usedTimerPause) && state.focusMins === 0
           ? "Gave 0% because you paused the timer all day—completely blind to everything you accomplished unmeasured."
           : state.nightOutcome === "midnight_grind"
-          ? "Celebrated 11:30 PM exhausted highlighting just to hit its 300m daily goal while ignoring sleep debt."
+          ? "Celebrated 11:30 PM exhausted highlighting just to hit its " + STREAK_TARGET + "m daily goal while ignoring sleep debt."
           : state.nightOutcome === "revenge_scroll"
           ? "Recorded zero trace of your 12:45 AM phone scroll because your desk timer had already stopped."
           : (state.timerPaused || state.usedTimerPause) && timerScore < 100
@@ -3690,6 +3690,9 @@ function appTwistHeadline(o) {
 
   if (avg >= 75 && slips.length) {
     return "You had a good day on paper (" + avg + "% app avg) — yet you still failed " + slips[0] + ".";
+  }
+  if (!slips.length && o.manualTodoCount > 0) {
+    return "Your apps missed that " + o.manualTodoCount + " To-Do box" + (o.manualTodoCount > 1 ? "es were" : " was") + " checked manually without finishing the work.";
   }
   if (!slips.length && (min < 75 || state.streakWipedCount > 0)) {
     return "You pulled off a great Tuesday in real life — yet your apps still docked you.";
