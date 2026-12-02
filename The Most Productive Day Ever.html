@@ -374,15 +374,20 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .mac-menu-left, .mac-menu-right { display: flex; align-items: center; gap: 11px; }
 .mac-menu-dim { opacity: .68; font-weight: 500; }
 .mac-timer-pill {
-  padding: 1px 7px;
+  border: 0;
+  padding: 1px 8px;
   border-radius: 999px;
   background: rgba(255, 120, 90, .18);
   color: #C43D21;
   font-family: var(--mono);
   font-size: .68rem;
   font-weight: 700;
+  transition: background-color .12s ease, opacity .12s ease;
 }
+.mac-timer-pill:hover { background: rgba(255, 120, 90, .28); }
+.mac-timer-pill.paused { background: rgba(100, 116, 139, .18); color: #475569; }
 .is-night .mac-timer-pill { background: rgba(255, 132, 107, .22); color: #FF9A84; }
+.is-night .mac-timer-pill.paused { background: rgba(148, 163, 184, .2); color: #CBD5E1; }
 
 .mac-workspace { padding: 11px 11px 8px; display: grid; }
 .mac-appwin {
@@ -637,10 +642,36 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   background: #F8F9FB;
   font-size: .78rem;
 }
+.task-list.compact .task-row { font-size: .73rem; }
 .is-night .task-row { background: #282A34; }
-.task-row.done { opacity: .62; text-decoration: line-through; }
-.task-tag { font-size: .67rem; font-family: var(--mono); padding: 1px 6px; border-radius: 5px; background: rgba(0,0,0,.07); }
+.task-main { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+.task-check {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0 2px;
+  font-size: .92rem;
+  line-height: 1;
+  cursor: pointer;
+  flex: none;
+}
+.task-check:hover { transform: scale(1.12); color: #2357E8; }
+.task-jump {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.task-jump:hover { color: #2357E8; text-decoration: underline; }
+.is-night .task-jump:hover, .is-night .task-check:hover { color: #93C5FD; }
+.task-row.done .task-main { opacity: .62; text-decoration: line-through; }
+.task-tag { flex: none; font-size: .67rem; font-family: var(--mono); padding: 1px 6px; border-radius: 5px; background: rgba(0,0,0,.07); }
+.task-tag.manual { background: #FEF3C7; color: #92400E; }
 .is-night .task-tag { background: rgba(255,255,255,.12); }
+.is-night .task-tag.manual { background: rgba(217,119,6,.25); color: #FDE68A; }
 
 /* Native In-App Action Bar & First-Run Onboarding Tooltip */
 .app-actions {
@@ -965,6 +996,21 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   text-align: center;
 }
 .is-night .ios-timer-card { background: #261D22; border-color: #54333C; }
+.ios-timer-card.paused { background: #F1F5F9; border-color: #CBD5E1; }
+.is-night .ios-timer-card.paused { background: #1E2330; border-color: #334155; }
+.ios-timer-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.ios-pause-btn {
+  border: 1px solid rgba(0,0,0,.12);
+  background: rgba(255,255,255,.85);
+  color: #1F2937;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: .65rem;
+  font-weight: 700;
+}
+.ios-pause-btn[aria-pressed="true"] { background: #2357E8; border-color: #2357E8; color: #FFFFFF; }
+.is-night .ios-pause-btn { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.16); color: #F3F4F6; }
+.is-night .ios-pause-btn[aria-pressed="true"] { background: #3B82F6; border-color: #3B82F6; color: #FFFFFF; }
 .ios-timer-big { font-size: 1.45rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
 .ios-timer-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; text-align: left; }
 .ios-timer-stat {
@@ -1625,6 +1671,9 @@ function freshState() {
     maxStreak: 0,
     streakWipedCount: 0,
     lastWipeReason: "",
+    timerPaused: false,
+    usedTimerPause: false,
+    manualChecks: {},
     emailsRead: ["ta"],
     soundOn: true,
     showCompare: false,
@@ -1668,12 +1717,14 @@ function dayPhase() {
 }
 
 function addFocus(mins) {
+  if (state.timerPaused) return;
   state.focusMins += mins;
   state.curStreak += mins;
   if (state.curStreak > state.maxStreak) state.maxStreak = state.curStreak;
 }
 
 function breakStreak(reason) {
+  if (state.timerPaused) return;
   if (state.curStreak > 0) {
     state.streakWipedCount += 1;
     state.lastWipeReason = reason;
@@ -1682,16 +1733,32 @@ function breakStreak(reason) {
 }
 
 function getTodoItems() {
-  const items = [
-    [state.slidesOutcome === "synced" || state.slidesOutcome === "solo_rush", "Finish Section 3 Lab Slides (3:00 PM)", "BIG GOAL"],
-    [state.studyDepth >= 2, "Quiz yourself on Bio Ch. 6-7 (notes closed)", "EXAM PREP"],
-    [state.choresDone, "Swap Elena's Design Club flyer PNG", "BY NOON"],
-    [state.choresDone, "Rename 4 lab folders & reorder cable", "QUICK TASK"]
+  const defs = [
+    ["slides", state.slidesOutcome === "synced" || state.slidesOutcome === "solo_rush", "Finish Section 3 Lab Slides (3:00 PM)", "BIG GOAL", state.slidesOutcome === "pending" && state.now < 390 ? ["set-app", "slides"] : null],
+    ["exam", state.studyDepth >= 2, "Quiz yourself on Bio Ch. 6-7 (notes closed)", "EXAM PREP", state.now < 820 ? ["set-app", "notes"] : null],
+    ["flyer", state.choresDone, "Swap Elena's Design Club flyer PNG", "BY NOON", state.now < 210 ? ["do-task", "chores_elena"] : null],
+    ["folders", state.choresDone, "Rename 4 lab folders & reorder cable", "QUICK TASK", state.now < 210 ? ["do-task", "chores_elena"] : null]
   ];
   if (state.linState !== "none" && state.linState !== "held") {
-    items.push([state.linState === "applied_good" || state.linState === "applied_rush", "Reply to Prof. Lin Lab Spot (5:00 PM)", "5 PM CUTOFF"]);
+    defs.push(["lin", state.linState === "applied_good" || state.linState === "applied_rush", "Reply to Prof. Lin Lab Spot (5:00 PM)", "5 PM CUTOFF", state.linState === "open" && state.now < 510 ? ["jump-mail", "lin"] : null]);
   }
-  return items;
+  return defs.map(([id, realDone, lbl, tag, go]) => {
+    const manual = Boolean(state.manualChecks[id]) && !realDone;
+    return [realDone || manual, lbl, tag, { id, realDone, manual, go }];
+  });
+}
+
+function renderTodoList(compact = false) {
+  return '<div class="task-list' + (compact ? " compact" : "") + '">'
+    + getTodoItems().map(([done, lbl, tag, meta]) => {
+      const box = '<button type="button" class="task-check" data-action="toggle-todo" data-value="' + meta.id + '" aria-pressed="' + done + '" aria-label="Toggle ' + esc(lbl) + '">' + (done ? "☑" : "☐") + '</button>';
+      const title = !meta.realDone && meta.go
+        ? '<button type="button" class="task-jump" data-action="' + meta.go[0] + '" data-value="' + meta.go[1] + '" title="Open task">' + esc(lbl) + ' ↗</button>'
+        : '<span>' + esc(lbl) + '</span>';
+      const tagHtml = '<span class="task-tag' + (meta.manual ? " manual" : "") + '">' + (meta.manual ? "MANUAL ✓" : tag) + '</span>';
+      return '<div class="task-row ' + (done ? "done" : "") + '"><span class="task-main">' + box + title + '</span>' + tagHtml + '</div>';
+    }).join("")
+    + '</div>';
 }
 
 const CAL_START_MIN = 480; // 8:00 AM in minutes from midnight
@@ -2454,6 +2521,7 @@ function executeActionId(id) {
       return;
     case "night_grind": {
       const minsLeft = grindMins();
+      state.timerPaused = false;
       state.nightOutcome = "midnight_grind";
       addFocus(minsLeft);
       state.passiveMins += Math.round(minsLeft * 0.65);
@@ -2555,11 +2623,8 @@ function renderMacApp() {
       break;
     }
     case "tasks": {
-      bodyHtml = '<div class="task-list">'
-        + getTodoItems().map(([done, lbl, tag]) =>
-          '<div class="task-row ' + (done ? "done" : "") + '"><span>' + (done ? "☑ " : "☐ ") + lbl + '</span><span class="task-tag">' + tag + '</span></div>'
-        ).join("")
-        + '</div>';
+      bodyHtml = renderTodoList(false)
+        + '<p style="font-size:.73rem;opacity:.68;margin:2px 2px 0">Tasks auto-check when completed. Tap any title to open it, or tap a box to check it off manually.</p>';
       break;
     }
   }
@@ -2615,7 +2680,9 @@ function renderPhone() {
     const msgSub = state.lockbox
       ? (heldCount > 0 ? heldCount + " muted behind Focus" : "Alerts silenced")
       : unreadTotal > 0 ? unreadTotal + " unread text" + (unreadTotal > 1 ? "s" : "") : "Maya, Sam, Devon";
-    const timerSub = state.streakWipedCount > 0 && state.curStreak === 0
+    const timerSub = state.timerPaused
+      ? "Tracking paused"
+      : state.streakWipedCount > 0 && state.curStreak === 0
       ? "Streak reset to 0m"
       : state.curStreak > 0 ? state.curStreak + "m active streak" : "Tap to inspect";
 
@@ -2624,7 +2691,7 @@ function renderPhone() {
         + '<div class="ios-home-widget">'
         + '<div class="ios-hw-top"><span>Study Timer Goal</span><span>' + state.focusMins + ' / ' + STREAK_TARGET + 'm (' + pct + '%)</span></div>'
         + '<div class="ios-progress-track"><div class="ios-progress-fill" style="width:' + pct + '%"></div></div>'
-        + '<span class="ios-hw-sub">' + (state.curStreak > 0 ? "Active streak: " + state.curStreak + "m uninterrupted" : state.lastWipeReason ? "Streak wiped to 0m by " + esc(state.lastWipeReason) : "No active timer streak yet") + '</span>'
+        + '<span class="ios-hw-sub">' + (state.timerPaused ? "Paused manually — breaks won't wipe streak" : state.curStreak > 0 ? "Active streak: " + state.curStreak + "m uninterrupted" : state.lastWipeReason ? "Streak wiped to 0m by " + esc(state.lastWipeReason) : "No active timer streak yet") + '</span>'
         + '</div>'
         + '<div class="ios-app-grid">'
         + '<button type="button" class="ios-app-tile" data-action="set-phone-app" data-value="messages">' + msgBadge + '<span class="ios-tile-ico" style="background:#DCFCE7">💬</span><span class="ios-tile-name">Messages</span><span class="ios-tile-sub">' + esc(msgSub) + '</span></button>'
@@ -2639,14 +2706,16 @@ function renderPhone() {
 
   if (state.phoneApp === "timer") {
     const remaining = Math.max(0, STREAK_TARGET - state.focusMins);
-    const noteCls = state.streakWipedCount > 0 && state.curStreak === 0 ? "warn" : "";
-    const noteText = state.focusMins >= STREAK_TARGET
+    const noteCls = !state.timerPaused && state.streakWipedCount > 0 && state.curStreak === 0 ? "warn" : "";
+    const noteText = state.timerPaused
+      ? "⏸ Study Timer is paused. Desk work won't add toward 300m, and taking real meals or walks won't wipe your streak."
+      : state.focusMins >= STREAK_TARGET
       ? "Daily 300m target reached! The timer gives you 100% regardless of sleep debt or skipped meals."
       : state.streakWipedCount > 0 && state.curStreak === 0
       ? "⚠ Break alert: your streak dropped to 0m after " + esc(state.lastWipeReason) + ". Only continuous desk sessions keep the streak alive."
       : state.curStreak > 0
       ? "Timer running cleanly (" + state.curStreak + "m straight). Stepping away for meals or a walk will reset this streak to 0."
-      : "Logs desk work, Slides, and studying toward 300m/day. Real meals and walks reset active streaks to zero.";
+      : "Logs desk work, Slides, and studying toward 300m/day automatically. Pause anytime to take ungraded breaks.";
     const tActs = [];
     if (state.now >= 750 && state.nightOutcome === "pending") {
       tActs.push(["do", "night_grind", remaining > 0 ? "Keep timer running to 11:30 PM (-" + remaining + "m gap)" : "Keep studying until 11:30 PM (" + grindMins() + "m)", false]);
@@ -2660,8 +2729,9 @@ function renderPhone() {
       main: '<div class="ios-chat-wrap">'
         + '<div class="ios-chat-head"><button type="button" class="ios-back-btn" data-action="set-phone-app" data-value="home">‹ Home</button><span>Study Timer</span><span style="width:44px"></span></div>'
         + '<div class="ios-app-wrap">'
-        + '<div class="ios-timer-card">'
-        + '<span style="font-family:var(--mono);font-size:.66rem;font-weight:700;opacity:.75">CURRENT STREAK</span>'
+        + '<div class="ios-timer-card' + (state.timerPaused ? " paused" : "") + '">'
+        + '<div class="ios-timer-head"><span style="font-family:var(--mono);font-size:.64rem;font-weight:700;opacity:.75">' + (state.timerPaused ? "TIMER PAUSED" : "CURRENT STREAK") + '</span>'
+        + '<button type="button" class="ios-pause-btn" data-action="toggle-timer-pause" aria-pressed="' + state.timerPaused + '">' + (state.timerPaused ? "Resume" : "Pause") + '</button></div>'
         + '<div class="ios-timer-big">' + state.curStreak + 'm</div>'
         + '<div class="ios-progress-track"><div class="ios-progress-fill" style="width:' + pct + '%"></div></div>'
         + '<div class="ios-timer-stats">'
@@ -2691,12 +2761,8 @@ function renderPhone() {
       main: '<div class="ios-chat-wrap">'
         + '<div class="ios-chat-head"><button type="button" class="ios-back-btn" data-action="set-phone-app" data-value="home">‹ Home</button><span>To-Do (' + doneTodos + '/' + todos.length + ')</span><span style="width:44px"></span></div>'
         + '<div class="ios-app-wrap">'
-        + '<div class="task-list">'
-        + todos.map(([done, lbl, tag]) =>
-          '<div class="task-row ' + (done ? "done" : "") + '" style="font-size:.73rem"><span>' + (done ? "☑ " : "☐ ") + lbl + '</span><span class="task-tag">' + tag + '</span></div>'
-        ).join("")
-        + '</div>'
-        + '<div class="ios-timer-note">Notice each box counts +1 equally here—small errands earn the exact same checkmark weight as your 25% midterm.</div>'
+        + renderTodoList(true)
+        + '<div class="ios-timer-note">Tasks auto-check when done. Tap any title to jump there, or tap a box to check it off manually (+1% without doing the work).</div>'
         + '</div></div>',
       dock: '<div class="ios-bottom">' + phoneActionButtons(tdActs) + tabBar + '</div>'
     };
@@ -2876,7 +2942,7 @@ function renderDesk() {
     + '<div class="mac-screen">'
     + '<div class="mac-menubar">'
     + '<div class="mac-menu-left"><span></span><strong>' + appLabels[state.activeApp] + '</strong><span class="mac-menu-dim">File</span><span class="mac-menu-dim">Edit</span><span class="mac-menu-dim">Window</span></div>'
-    + '<div class="mac-menu-right"><span class="mac-timer-pill">Study Timer ' + state.focusMins + ' / ' + STREAK_TARGET + 'm</span><span>Wi-Fi</span><span>' + fmtClock(state.now) + '</span></div>'
+    + '<div class="mac-menu-right"><button type="button" class="mac-timer-pill' + (state.timerPaused ? ' paused' : '') + '" data-action="toggle-timer-pause" aria-pressed="' + state.timerPaused + '" title="' + (state.timerPaused ? 'Timer paused — click to resume logging' : 'Logging desk minutes — click to pause timer') + '">' + (state.timerPaused ? 'Timer Paused · ' : 'Study Timer ') + state.focusMins + ' / ' + STREAK_TARGET + 'm</button><span>Wi-Fi</span><span>' + fmtClock(state.now) + '</span></div>'
     + '</div>'
     + '<div class="mac-workspace"><div class="mac-appwin">'
     + '<div class="mac-titlebar"><span class="mac-traffic"><i></i><i></i><i></i></span><span>' + appLabels[state.activeApp] + '</span><span style="opacity:.55">' + (isNight ? "Dark" : "Light") + '</span></div>'
@@ -2967,6 +3033,7 @@ function evaluateOutcomes() {
   const calScore = state.scheduledBoard ? 100 : state.reorganizedLater ? 85 : 55;
   const todoItems = getTodoItems();
   const todoCount = todoItems.filter(([done]) => done).length;
+  const manualTodoCount = todoItems.filter(([, , , m]) => m.manual).length;
   const todoTotal = todoItems.length;
   const todoScore = Math.min(100, Math.round((todoCount / todoTotal) * 100));
   const shieldScore = state.lockbox ? 100 : state.usedFocusMode ? 85 : state.devonClipWatched ? 40 : 65;
@@ -2991,8 +3058,10 @@ function evaluateOutcomes() {
         name: "TO-DO LIST",
         score: todoScore,
         color: "var(--mint)",
-        tag: todoCount + " / " + todoTotal + " checkboxes",
-        note: state.choresDone
+        tag: todoCount + " / " + todoTotal + (manualTodoCount > 0 ? " (" + manualTodoCount + " manual)" : " checkboxes"),
+        note: manualTodoCount > 0
+          ? "Scored " + todoScore + "% partly because you checked off " + manualTodoCount + " unfinished item" + (manualTodoCount > 1 ? "s" : "") + " manually—proving checklists only verify clicks, not actual work."
+          : state.choresDone
           ? "Weighted Elena's club flyer and folder naming identically to your 25% midterm prep, handing out easy checkmarks."
           : state.slidesOutcome === "missed" || state.mayaState === "rushed"
           ? "Never tracked eating with Sam, sleeping at 10 PM, or repairing things with Maya—only binary checkboxes."
@@ -3015,11 +3084,15 @@ function evaluateOutcomes() {
         name: "STUDY TIMER",
         score: timerScore,
         color: "var(--coral)",
-        tag: state.focusMins + " / " + STREAK_TARGET + "m logged",
-        note: state.nightOutcome === "midnight_grind"
+        tag: state.focusMins + " / " + STREAK_TARGET + "m" + (state.timerPaused ? " (paused)" : " logged"),
+        note: (state.timerPaused || state.usedTimerPause) && state.focusMins === 0
+          ? "Gave 0% because you paused the timer all day—completely blind to everything you accomplished unmeasured."
+          : state.nightOutcome === "midnight_grind"
           ? "Celebrated 11:30 PM exhausted highlighting just to hit its 300m daily goal while ignoring sleep debt."
           : state.nightOutcome === "revenge_scroll"
           ? "Recorded zero trace of your 12:45 AM phone scroll because your desk timer had already stopped."
+          : (state.timerPaused || state.usedTimerPause) && timerScore < 100
+          ? "Scored " + timerScore + "% after you paused tracking (" + state.focusMins + " / " + STREAK_TARGET + "m)—showing how timers undercount real effort once turned off."
           : state.streakWipedCount > 0 && state.focusMins < STREAK_TARGET
           ? "Wiped your active streak to zero on real breaks (" + state.lastWipeReason + "), scoring you " + timerScore + "% despite a balanced day."
           : state.streakWipedCount > 0
@@ -3439,6 +3512,31 @@ function handleAction(action, value) {
       }
       playCue("click");
       break;
+    case "toggle-timer-pause":
+      state.timerPaused = !state.timerPaused;
+      if (state.timerPaused) {
+        state.usedTimerPause = true;
+        state.toast = "⏸ Study Timer paused — desk minutes won't log, and breaks won't wipe your streak.";
+      } else {
+        state.toast = "▶ Study Timer resumed — desk sessions now log automatically.";
+      }
+      playCue("click");
+      break;
+    case "toggle-todo": {
+      const item = getTodoItems().find(([, , , m]) => m.id === value);
+      if (!item) break;
+      const [, lbl, , meta] = item;
+      if (meta.realDone) {
+        state.toast = "☑ Already completed for real—this stays checked off.";
+      } else {
+        state.manualChecks[value] = !state.manualChecks[value];
+        state.toast = state.manualChecks[value]
+          ? "☑ Checked off “" + lbl + "” manually—even though it's still undone in real life."
+          : "☐ Unchecked “" + lbl + "”.";
+      }
+      playCue("click");
+      break;
+    }
     case "do-task":
       executeActionId(value);
       break;
