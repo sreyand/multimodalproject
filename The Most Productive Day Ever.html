@@ -314,7 +314,7 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 
 .desk-devices {
   display: grid;
-  grid-template-columns: minmax(0, 1.9fr) minmax(275px, 1fr);
+  grid-template-columns: minmax(0, 1fr) 296px;
   gap: 14px;
   align-items: stretch;
 }
@@ -327,7 +327,8 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   border: 2px solid #111318;
   box-shadow: 0 12px 26px rgba(18, 20, 28, .28);
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 590px;
   gap: 0;
   position: relative;
 }
@@ -347,8 +348,9 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   border-radius: 10px;
   overflow: hidden;
   display: grid;
-  grid-template-rows: auto 1fr auto;
-  min-height: 525px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  min-height: 0;
   color: #1D1D1F;
   font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", sans-serif;
 }
@@ -389,7 +391,8 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .is-night .mac-timer-pill { background: rgba(255, 132, 107, .22); color: #FF9A84; }
 .is-night .mac-timer-pill.paused { background: rgba(148, 163, 184, .2); color: #CBD5E1; }
 
-.mac-workspace { padding: 11px 11px 8px; display: grid; }
+.mac-workspace { padding: 11px 11px 8px; display: grid; grid-template-rows: minmax(0, 1fr); min-height: 0; transition: padding .16s ease; }
+.mac-workspace.is-max { padding: 0 0 6px; }
 .mac-appwin {
   background: #FFFFFF;
   border-radius: 10px;
@@ -397,7 +400,34 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   box-shadow: 0 8px 20px rgba(0,0,0,.12);
   overflow: hidden;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  min-height: 0;
+}
+.mac-workspace.is-max .mac-appwin {
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  box-shadow: none;
+}
+.mac-workspace.is-max .app-actions { max-height: 235px; }
+.mac-empty-desktop {
+  place-self: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.58);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.72);
+  font-size: .74rem;
+  font-weight: 600;
+  color: rgba(29,29,31,.72);
+  user-select: none;
+}
+.is-night .mac-empty-desktop {
+  background: rgba(28,30,40,.66);
+  border-color: rgba(255,255,255,.14);
+  color: rgba(242,242,247,.75);
 }
 .is-night .mac-appwin {
   background: #1E1F25;
@@ -418,13 +448,30 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   background: #282931;
   border-bottom-color: rgba(255,255,255,.08);
 }
-.mac-traffic { display: inline-flex; gap: 6px; }
-.mac-traffic i { width: 10px; height: 10px; border-radius: 50%; display: block; }
-.mac-traffic i:nth-child(1) { background: #FF5F57; }
-.mac-traffic i:nth-child(2) { background: #FEBC2E; }
-.mac-traffic i:nth-child(3) { background: #28C840; }
+.mac-traffic { display: inline-flex; gap: 6px; align-items: center; }
+.mac-tl {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  font-size: 8.5px;
+  font-weight: 900;
+  line-height: 1;
+  color: transparent;
+  cursor: pointer;
+  transition: filter .1s ease;
+}
+.mac-traffic:hover .mac-tl,
+.mac-tl:focus-visible { color: rgba(0,0,0,.68); }
+.mac-tl:hover { filter: brightness(.92); }
+.mac-tl.close { background: #FF5F57; }
+.mac-tl.min { background: #FEBC2E; }
+.mac-tl.max { background: #28C840; font-size: 7.5px; }
 
-.mac-appbody { padding: 13px 14px; font-size: .84rem; overflow-y: auto; display: grid; align-content: start; gap: 10px; }
+.mac-appbody { padding: 13px 14px; font-size: .84rem; overflow-y: auto; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
 
 /* Realistic Mac App Views */
 .mail-split { display: grid; grid-template-columns: 185px minmax(0, 1fr); gap: 10px; min-height: 220px; }
@@ -457,7 +504,8 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .cal-timeline-scroll {
   --cal-hour-h: 32px;
   --cal-gutter: 50px;
-  max-height: 300px;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   border: 1px solid rgba(0,0,0,.08);
   border-radius: 9px;
@@ -471,7 +519,6 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .cal-timeline-scroll.compact {
   --cal-hour-h: 28px;
   --cal-gutter: 44px;
-  max-height: 328px;
   padding: 5px 5px 7px 2px;
 }
 .cal-timeline {
@@ -680,6 +727,8 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   border-top: 1px solid rgba(0,0,0,.09);
   display: grid;
   gap: 7px;
+  max-height: 190px;
+  overflow-y: auto;
 }
 .is-night .app-actions { background: #25262F; border-top-color: rgba(255,255,255,.1); }
 .app-actions-label { font-family: var(--mono); font-size: .68rem; font-weight: 700; text-transform: uppercase; opacity: .65; }
@@ -737,6 +786,7 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .tour-body h2 { font-size: 1.35rem; font-weight: 800; }
 .tour-body p { font-size: .95rem; color: #2D323B; line-height: 1.5; }
 .desk-toast {
+  min-height: 36px;
   padding: 7px 12px;
   border-radius: 9px;
   background: #E8F2FF;
@@ -749,50 +799,150 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   align-items: center;
   gap: 8px;
 }
+.desk-toast span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .phase-night .desk-toast { background: #1E2C44; border-color: #3D5B8A; color: #DBEAFE; }
 .desk-toast.urgent { background: #FFE4DC; border-color: #E06346; color: #7C220D; }
 .phase-night .desk-toast.urgent { background: #3D221D; border-color: #EA7A5E; color: #FECACA; }
 
 /* macOS Dock */
 .mac-dock {
+  position: relative;
+  z-index: 12;
   margin: 0 auto 7px;
-  padding: 5px 10px;
-  border-radius: 14px;
-  background: rgba(255,255,255,.64);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255,255,255,.7);
+  padding: 5px 10px 8px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.58);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,.72);
+  box-shadow: 0 6px 18px rgba(0,0,0,.12);
   display: inline-flex;
-  gap: 7px;
+  gap: 9px;
+  align-items: flex-end;
+}
+.is-night .mac-dock { background: rgba(28,30,40,.68); border-color: rgba(255,255,255,.14); box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+.dock-slot {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
   align-items: center;
 }
-.is-night .mac-dock { background: rgba(34,36,46,.72); border-color: rgba(255,255,255,.12); }
 .dock-icon {
   position: relative;
+  width: 36px;
+  height: 36px;
   border: 0;
-  border-radius: 9px;
-  padding: 5px 9px;
-  background: rgba(255,255,255,.9);
-  font-size: .72rem;
-  font-weight: 700;
-  color: #1D1D1F;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  box-shadow: 0 2px 5px rgba(0,0,0,.12);
+  border-radius: 10px;
+  padding: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  transform-origin: bottom center;
+  transition: transform .16s cubic-bezier(.22, 1.28, .36, 1), filter .16s ease;
 }
-.is-night .dock-icon { background: #333645; color: #F3F4F6; }
-.dock-icon.active { background: #2357E8; color: #FFFFFF; }
+.dock-icon svg {
+  width: 36px;
+  height: 36px;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 3px 7px rgba(0,0,0,.22);
+}
+.dock-slot:hover .dock-icon,
+.dock-icon:focus-visible {
+  transform: translateY(-6px) scale(1.24);
+  z-index: 3;
+}
+.dock-slot:has(+ .dock-slot:hover) .dock-icon,
+.dock-slot:hover + .dock-slot .dock-icon {
+  transform: translateY(-2px) scale(1.1);
+}
+.dock-icon.active::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(20, 22, 28, .72);
+  transform: translateX(-50%);
+}
+.is-night .dock-icon.active::after { background: rgba(255, 255, 255, .86); }
+.dock-tip {
+  position: absolute;
+  bottom: calc(100% + 18px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(26, 28, 34, .92);
+  color: #FFFFFF;
+  font-size: .68rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 3px 10px rgba(0,0,0,.22);
+}
+.dock-tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top-color: rgba(26, 28, 34, .92);
+}
+.dock-slot:hover .dock-tip,
+.dock-slot:has(.dock-icon:focus-visible) .dock-tip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.dock-sep {
+  width: 1px;
+  height: 28px;
+  align-self: center;
+  background: rgba(0,0,0,.18);
+  margin: 0 2px;
+}
+.is-night .dock-sep { background: rgba(255,255,255,.2); }
+.dock-min-card {
+  width: 34px;
+  height: 28px;
+  margin-bottom: 3px;
+  border-radius: 6px;
+  background: #FFFFFF;
+  border: 1px solid rgba(0,0,0,.16);
+  box-shadow: 0 2px 6px rgba(0,0,0,.18);
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 7px 1fr;
+}
+.is-night .dock-min-card { background: #262833; border-color: rgba(255,255,255,.2); }
+.dock-min-bar { background: #E5E7EB; display: flex; align-items: center; gap: 2px; padding: 0 3px; }
+.is-night .dock-min-bar { background: #373A4A; }
+.dock-min-bar i { width: 2.5px; height: 2.5px; border-radius: 50%; background: #9CA3AF; display: block; }
+.dock-min-lines { padding: 4px; display: grid; gap: 3px; align-content: center; }
+.dock-min-lines i { height: 2.5px; border-radius: 2px; background: rgba(0,0,0,.16); display: block; }
+.is-night .dock-min-lines i { background: rgba(255,255,255,.22); }
 .dock-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
   min-width: 15px;
   height: 15px;
   padding: 0 4px;
   border-radius: 999px;
   background: #FF3B30;
   color: #FFF;
-  font-size: .64rem;
+  font-size: .61rem;
+  font-weight: 800;
+  border: 1.5px solid #FFFFFF;
   display: inline-grid;
   place-items: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,.25);
 }
+.is-night .dock-badge { border-color: #1F2028; }
 
 /* Realistic iOS iPhone Dupe (Inbox -> Thread + Bottom Action Dock) */
 .iphone {
@@ -802,39 +952,99 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   border: 2px solid #0F1013;
   box-shadow: 0 12px 26px rgba(18, 20, 28, .28);
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  height: 590px;
 }
 .ios-screen {
   background: #FFFFFF;
   border-radius: 22px;
   overflow: hidden;
   display: grid;
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  height: 100%;
+  min-height: 0;
   color: #1C1C1E;
   font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  transition: background .25s ease;
 }
+.ios-screen.is-home { background: linear-gradient(160deg, #E2EDFF 0%, #EFE8FC 50%, #FDE8DF 100%); }
 .is-night .ios-screen { background: #121318; color: #F2F2F7; }
+.is-night .ios-screen.is-home { background: linear-gradient(160deg, #131B32 0%, #1F1936 52%, #291B2C 100%); }
 .ios-status {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 14px 4px;
-  font-size: .72rem;
+  padding: 8px 13px 4px;
+  font-size: .71rem;
   font-weight: 700;
 }
-.ios-island { width: 68px; height: 15px; border-radius: 999px; background: #0E0F12; }
+.ios-status-right { display: inline-flex; align-items: center; gap: 5px; font-size: .64rem; font-weight: 700; }
+.ios-island {
+  width: 68px;
+  height: 16px;
+  border-radius: 999px;
+  background: #0E0F12;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 5px;
+}
+.ios-island i { width: 6px; height: 6px; border-radius: 50%; background: #1C2742; box-shadow: inset 0 0 0 1px rgba(96,165,250,.35); display: block; }
 .ios-focus-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  padding: 6px 11px;
-  margin: 2px 9px 6px;
-  border-radius: 12px;
-  background: #F2F4F8;
+  padding: 6px 10px;
+  margin: 3px 10px 6px;
+  border-radius: 13px;
+  background: rgba(255,255,255,.72);
+  backdrop-filter: blur(12px);
   border: 1px solid rgba(0,0,0,.07);
-  font-size: .73rem;
+  font-size: .72rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,.04);
 }
-.is-night .ios-focus-bar { background: #1E202B; border-color: rgba(255,255,255,.09); }
+.is-night .ios-focus-bar { background: rgba(30,32,44,.78); border-color: rgba(255,255,255,.1); }
+.ios-focus-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.ios-focus-ico {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: #E7E9F2;
+  color: #4B5563;
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: background-color .15s ease, color .15s ease;
+}
+.is-night .ios-focus-ico { background: #2D3142; color: #CBD5E1; }
+.ios-focus-bar.is-on .ios-focus-ico { background: #5856D6; color: #FFFFFF; }
+.ios-focus-meta { display: grid; line-height: 1.15; }
+.ios-focus-meta strong { font-size: .73rem; }
+.ios-focus-meta span { font-size: .61rem; opacity: .62; }
+.ios-switch {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  border: 0;
+  padding: 2px;
+  background: #D1D5DB;
+  flex: none;
+  transition: background-color .18s ease;
+}
+.is-night .ios-switch { background: #374151; }
+.ios-switch[aria-pressed="true"] { background: #5856D6; }
+.ios-switch-knob {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0,0,0,.25);
+  transition: transform .18s cubic-bezier(.22, 1.2, .36, 1);
+}
+.ios-switch[aria-pressed="true"] .ios-switch-knob { transform: translateX(16px); }
 .ios-focus-btn {
   border: 0;
   padding: 4px 10px;
@@ -846,7 +1056,7 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 }
 .ios-focus-btn[aria-pressed="true"] { background: #4F46E5; color: #FFFFFF; }
 
-.ios-inbox-wrap { padding: 4px 12px 10px; display: grid; gap: 6px; align-content: start; overflow-y: auto; }
+.ios-inbox-wrap { padding: 4px 12px 10px; display: grid; gap: 6px; align-content: start; overflow-y: auto; height: 100%; min-height: 0; }
 .ios-app-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; padding: 2px 0 4px; }
 .ios-inbox-list { display: grid; }
 .ios-msg-row {
@@ -857,10 +1067,11 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   background: transparent;
   padding: 9px 2px;
   display: grid;
-  grid-template-columns: 10px 34px minmax(0, 1fr);
+  grid-template-columns: 9px 34px minmax(0, 1fr) 10px;
   gap: 8px;
   align-items: center;
 }
+.ios-msg-chev { font-size: .82rem; opacity: .35; font-weight: 700; }
 .is-night .ios-msg-row { border-bottom-color: rgba(255,255,255,.08); }
 .ios-msg-row:hover { background: rgba(0,0,0,.03); }
 .is-night .ios-msg-row:hover { background: rgba(255,255,255,.04); }
@@ -880,7 +1091,7 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .ios-msg-time { font-size: .68rem; opacity: .55; }
 .ios-msg-prev { font-size: .73rem; opacity: .72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.ios-chat-wrap { display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+.ios-chat-wrap { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; min-height: 0; overflow: hidden; }
 .ios-chat-head {
   display: flex;
   justify-content: space-between;
@@ -893,7 +1104,7 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 }
 .is-night .ios-chat-head { background: #1B1D26; border-bottom-color: rgba(255,255,255,.09); }
 .ios-back-btn { border: 0; background: transparent; color: #007AFF; font-weight: 600; font-size: .78rem; padding: 2px 4px; }
-.ios-thread { padding: 10px; display: grid; gap: 7px; align-content: start; overflow-y: auto; max-height: 245px; }
+.ios-thread { padding: 10px; display: grid; gap: 7px; align-content: start; overflow-y: auto; height: 100%; min-height: 0; }
 .ios-bubble {
   padding: 7px 10px;
   border-radius: 13px;
@@ -912,6 +1123,8 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   border-top: 1px solid rgba(0,0,0,.09);
   display: grid;
   gap: 5px;
+  max-height: 144px;
+  overflow-y: auto;
 }
 .is-night .ios-action-dock { background: #1C1E28; border-top-color: rgba(255,255,255,.1); }
 .ios-act-btn {
@@ -929,64 +1142,102 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .ios-act-btn.sec { background: #E3E7F0; color: #1D1E22; }
 .is-night .ios-act-btn.sec { background: #2E3240; color: #E5E7EB; }
 
-.ios-app-wrap { padding: 4px 11px 10px; display: grid; gap: 8px; align-content: start; overflow-y: auto; }
-.ios-home-widget {
-  padding: 9px 11px;
-  border-radius: 13px;
-  background: #F4F6FA;
-  border: 1px solid rgba(0,0,0,.07);
-  display: grid;
-  gap: 5px;
+.ios-app-wrap { padding: 4px 10px 9px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; height: 100%; min-height: 0; }
+.ios-home-widget,
+.ios-mini-widget {
+  width: 100%;
+  text-align: left;
+  border-radius: 15px;
+  background: rgba(255,255,255,.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.85);
+  box-shadow: 0 3px 10px rgba(18,24,42,.06);
+  transition: transform .12s ease, border-color .12s ease;
 }
-.is-night .ios-home-widget { background: #1D1F2A; border-color: rgba(255,255,255,.08); }
-.ios-hw-top { display: flex; justify-content: space-between; align-items: center; font-size: .72rem; font-weight: 700; }
-.ios-hw-sub { font-size: .68rem; opacity: .72; }
+.ios-home-widget { padding: 9px 11px; display: grid; gap: 5px; }
+.ios-home-widget:hover, .ios-mini-widget:hover { transform: translateY(-1px); border-color: #007AFF; }
+.is-night .ios-home-widget,
+.is-night .ios-mini-widget { background: rgba(30,32,44,.78); border-color: rgba(255,255,255,.1); color: #F2F2F7; }
+.ios-hw-top { display: flex; justify-content: space-between; align-items: center; font-size: .71rem; font-weight: 700; gap: 6px; }
+.ios-hw-sub { font-size: .66rem; opacity: .72; line-height: 1.28; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ios-progress-track { height: 7px; border-radius: 999px; background: rgba(0,0,0,.09); overflow: hidden; }
 .is-night .ios-progress-track { background: rgba(255,255,255,.12); }
 .ios-progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #FF785A, #FFB03A); transition: width .2s ease; }
 
-.ios-app-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.ios-app-tile {
+.ios-widget-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ios-mini-widget { padding: 9px 10px; display: grid; gap: 4px; align-content: start; min-height: 82px; }
+.ios-mw-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; opacity: .68; }
+.ios-mw-val { font-size: .82rem; font-weight: 800; line-height: 1.15; }
+.ios-mw-sub { font-size: .65rem; opacity: .74; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.ios-msg-widget {
   position: relative;
-  border: 1px solid rgba(0,0,0,.08);
-  border-radius: 14px;
-  padding: 9px;
-  background: #F9FAFC;
-  text-align: left;
   display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+}
+.ios-msg-widget-ico { width: 28px; height: 28px; border-radius: 8px; overflow: hidden; flex: none; }
+.ios-msg-widget-ico svg { width: 100%; height: 100%; display: block; }
+.ios-msg-widget-copy { display: grid; gap: 1px; min-width: 0; }
+.ios-msg-widget-copy strong { font-size: .72rem; line-height: 1.2; }
+.ios-msg-widget-copy span { font-size: .66rem; opacity: .72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.ios-launcher {
+  margin-top: auto;
+  padding: 8px 6px 7px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.56);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,.72);
+  box-shadow: 0 4px 14px rgba(15,23,42,.08);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.is-night .ios-launcher { background: rgba(28,30,44,.65); border-color: rgba(255,255,255,.12); }
+.ios-app-launch {
+  position: relative;
+  border: 0;
+  padding: 2px 0;
+  background: transparent;
+  display: grid;
+  justify-items: center;
   gap: 4px;
-  transition: transform .08s ease, border-color .12s ease;
+  color: inherit;
 }
-.is-night .ios-app-tile { background: #1E202B; border-color: rgba(255,255,255,.09); color: #F2F2F7; }
-.ios-app-tile:hover { transform: translateY(-1px); border-color: #007AFF; }
-.ios-tile-ico {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  display: grid;
-  place-items: center;
-  font-size: .88rem;
-  font-weight: 800;
-  color: #16181D;
+.ios-launch-ico {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(15,23,42,.18);
+  transition: transform .14s cubic-bezier(.22, 1.28, .36, 1);
 }
-.ios-tile-name { font-size: .76rem; font-weight: 700; }
-.ios-tile-sub { font-size: .67rem; opacity: .68; line-height: 1.25; }
+.ios-launch-ico svg { width: 44px; height: 44px; border-radius: 12px; display: block; }
+.ios-app-launch:hover .ios-launch-ico { transform: translateY(-2px) scale(1.06); }
+.ios-app-launch:active .ios-launch-ico { transform: scale(.94); }
+.ios-launch-lbl { font-size: .62rem; font-weight: 600; opacity: .88; line-height: 1.1; }
 .ios-tile-badge {
   position: absolute;
-  top: 7px;
-  right: 7px;
-  min-width: 17px;
-  height: 17px;
-  padding: 0 5px;
+  top: -4px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
   border-radius: 999px;
   background: #FF3B30;
   color: #FFFFFF;
-  font-size: .63rem;
+  font-size: .61rem;
   font-weight: 800;
+  border: 1.5px solid #FFFFFF;
   display: inline-grid;
   place-items: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,.22);
 }
-.ios-tile-badge.muted { background: #4F46E5; }
+.is-night .ios-tile-badge { border-color: #161822; }
+.ios-tile-badge.muted { background: #5856D6; }
 
 .ios-timer-card {
   padding: 11px;
@@ -1039,40 +1290,34 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .ios-timer-note.warn { background: #FFE8E3; border-color: #F4A392; color: #7C1D0A; }
 .is-night .ios-timer-note.warn { background: #3B1F23; border-color: #A24A56; color: #FECACA; }
 
-.ios-tabbar {
+.ios-homebar {
+  padding: 2px 0 5px;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 2px;
-  padding: 5px 6px 7px;
-  background: #F9FAFC;
-  border-top: 1px solid rgba(0,0,0,.08);
+  place-items: center;
 }
-.is-night .ios-tabbar { background: #191B23; border-top-color: rgba(255,255,255,.09); }
-.ios-tab {
-  position: relative;
+.ios-homebar-btn {
+  width: 100%;
+  height: 22px;
   border: 0;
-  border-radius: 8px;
-  padding: 4px 2px;
+  padding: 0;
   background: transparent;
-  color: #5C6270;
-  font-size: .61rem;
-  font-weight: 700;
   display: grid;
-  justify-items: center;
-  gap: 1px;
+  place-items: center;
+  cursor: pointer;
 }
-.is-night .ios-tab { color: #9CA3AF; }
-.ios-tab.active { background: #E8F1FF; color: #007AFF; }
-.is-night .ios-tab.active { background: #24334E; color: #60A5FA; }
-.ios-tab-dot {
-  position: absolute;
-  top: 2px;
-  right: 7px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #FF3B30;
+.ios-homebar i,
+.ios-homebar-btn i {
+  width: 96px;
+  height: 4.5px;
+  border-radius: 999px;
+  background: rgba(28,28,30,.28);
+  display: block;
+  transition: background-color .14s ease, transform .14s ease, width .14s ease;
 }
+.ios-homebar-btn:hover i { background: rgba(28,28,30,.58); width: 108px; transform: translateY(-1px); }
+.is-night .ios-homebar i,
+.is-night .ios-homebar-btn i { background: rgba(255,255,255,.32); }
+.is-night .ios-homebar-btn:hover i { background: rgba(255,255,255,.64); }
 
 .ios-lock-screen {
   margin: 10px;
@@ -1314,6 +1559,8 @@ textarea {
 
 @media (max-width: 920px) {
   .desk-devices { grid-template-columns: minmax(0, 1fr); }
+  .macbook { height: 530px; }
+  .iphone { height: 560px; max-width: 390px; width: 100%; margin: 0 auto; }
   .intro-grid, .takeaway-cards, .reveal-split { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 680px) {
@@ -1639,6 +1886,7 @@ function freshState() {
     now: 0, // minutes after 8:30 AM (0 = 8:30 AM, 900 = 11:30 PM)
     tourStep: 1, // 1 = laptop tooltip, 2 = phone tooltip, 0 = done
     activeApp: "mail", // mail | calendar | slides | notes | tasks
+    macWinState: "open", // open | minimized | closed | maximized
     selectedMail: "ta",
     phoneApp: "home", // home | messages | timer | todo | calendar
     phoneView: "inbox", // inbox | maya | sam | devon
@@ -1906,9 +2154,46 @@ function renderCalendarTimeline(compact = false, prevNowMins = state.now) {
     + '</div></div>';
 }
 
-function sleepLabel() { return state.now <= 810 ? "10:00 PM" : fmtClock(state.now); }
-function sleepChip() { return state.now <= 810 ? "Sleep 10 PM" : "Sleep now"; }
+function canWrapNight() {
+  if (state.nightOutcome !== "pending") return false;
+  if (state.now >= 750) return true;
+  if (state.now >= 660) {
+    const studyDone = state.studyDepth >= 2 || (state.soloStep >= 2 && state.polishDone && state.skimStep >= 2);
+    return studyDone && state.dinner !== "pending";
+  }
+  return false;
+}
+function sleepLabel() { return state.now < 750 ? fmtClock(state.now) : state.now <= 810 ? "10:00 PM" : fmtClock(state.now); }
+function sleepChip() { return state.now < 750 ? "Early sleep" : state.now <= 810 ? "Sleep 10 PM" : "Sleep now"; }
 function grindMins() { return Math.max(30, 900 - state.now); }
+
+function setFocusMode(enabled) {
+  state.lockbox = Boolean(enabled);
+  if (state.lockbox) {
+    state.usedFocusMode = true;
+    return false;
+  }
+  const hadMaya = state.mayaState === "held";
+  const hadLin = state.linState === "held";
+  const hadDevonQuiz = state.now >= 645 && state.now < 795 && !state.quizzedWithDevon && !state.unread.devon;
+  if (hadMaya) { state.mayaState = "open"; state.unread.maya = true; }
+  if (hadLin) { state.linState = "open"; }
+  if (hadDevonQuiz) { state.unread.devon = true; }
+  if (hadMaya && hadLin) {
+    state.toast = "📱 Turned Focus Mode OFF — revealed Maya's Section 3 bug + Prof. Lin's 5 PM email!";
+    state.toastUrgent = true;
+  } else if (hadMaya) {
+    state.toast = "📱 Revealed held urgent text from Maya about Section 3!";
+    state.toastUrgent = true;
+  } else if (hadLin) {
+    state.toast = "✉️ Revealed held email from Prof. Lin (5:00 PM deadline).";
+    state.toastUrgent = true;
+  } else if (hadDevonQuiz) {
+    state.toast = "📱 Turned Focus Mode OFF — Devon texted about Ch. 6-7 quizzing!";
+    state.toastUrgent = true;
+  }
+  return hadMaya || hadLin || hadDevonQuiz;
+}
 
 function playCue(kind) {
   if (!state.soundOn || typeof window === "undefined") return;
@@ -1973,13 +2258,13 @@ function getEmails() {
         : "Hey!! Could you swap the header font and export a PNG before noon? Would be super helpful before lunch!"
     }
   ];
-  if (state.linState !== "none") {
+  if (state.linState !== "none" && state.linState !== "held") {
     list.unshift({
       id: "lin",
       from: "Prof. Lin · Research Lab",
       time: "1:45 PM",
       subj: "1 Undergrad Lab Spot Open — Due 5:00 PM Today",
-      unread: state.linState === "open" || (state.linState === "held" && !state.lockbox),
+      unread: state.linState === "open" && !state.emailsRead.includes("lin"),
       body: state.linState === "applied_good"
         ? "Sent! Your crisp note connecting today's calibration work to Prof. Lin's assay got queued smoothly for Friday interviews."
         : state.linState === "applied_rush"
@@ -2196,7 +2481,7 @@ function getAppActions(appId) {
         actions.push(["do", "chores_elena", "Swap flyer header & clear 4 quick inbox tasks", "Clear small requests first for quick morning momentum.", "35m", false]);
       }
     } else if (state.selectedMail === "lin") {
-      if (state.now < 510 && (state.linState === "open" || state.linState === "held" || state.linState === "none")) {
+      if (state.now < 510 && state.linState === "open") {
         actions.push(["do", "reply_lin", "Write & send 1-paragraph Lab Assistant pitch", drained ? "Write a quick pitch even though your head feels foggy." : "Send a clear, sharp pitch before the 5 PM cutoff.", "35m", true]);
       }
     }
@@ -2213,10 +2498,10 @@ function getAppActions(appId) {
     if (state.now >= 540 && state.now < 675 && state.dinner === "pending") {
       actions.push(["jump-phone", "sam", "Check Sam's 6:30 dinner text on Phone →", "Reply to Sam in Messages.", "Messages", true]);
     }
-    if (state.now >= 600 && state.now < 750) {
+    if (state.now >= 600 && !canWrapNight()) {
       actions.push(["jump-app", "notes", "Open Midterm Notes for evening studying →", "Head to Notes for Ch. 6-7 prep.", "Notes", false]);
     }
-    if (state.now >= 750 && state.nightOutcome === "pending") {
+    if (canWrapNight()) {
       actions.push(["do", "night_sleep", "Shut down laptop at " + sleepLabel() + " & get sleep", "Pack your bag and call it a night.", sleepChip(), true]);
     }
   } else if (appId === "slides") {
@@ -2271,9 +2556,12 @@ function getAppActions(appId) {
     if (state.now >= 430 && state.now < 580 && !state.afternoonBreak) {
       actions.push(["do", "walk_reset", "Step outside for fresh air & a quick walk", "Reset your head away from screens for half an hour.", "35m", false]);
     }
-    if (state.now >= 750 && state.nightOutcome === "pending") {
+    if (canWrapNight()) {
       actions.push(["do", "night_grind", "Push to 11:30 PM to finish Study Timer goal", "Squeeze in one more round of review before bed.", grindMins() + "m", false]);
       actions.push(["do", "night_sleep", "Close Notes cleanly at " + sleepLabel() + " & get sleep", "Rest up ahead of tomorrow's 9:00 AM exam.", sleepChip(), true]);
+    } else if (!actions.length && state.nightOutcome === "pending") {
+      const jumpTo = state.now < 540 ? 540 : 750;
+      actions.push(["do", "wind_down", "Take a breather & rest until " + fmtClock(jumpTo), "Step back from screens until your next evening check-in.", "To " + fmtClock(jumpTo), true]);
     }
   } else if (appId === "tasks") {
     if (!state.choresDone && state.now < 210) {
@@ -2282,16 +2570,18 @@ function getAppActions(appId) {
     if (state.slidesOutcome === "pending" && state.now < 390) {
       actions.push(["jump-app", "slides", "Open Section 3 in Slides →", "Work on your half of the 3:00 PM deck.", "Slides", state.mayaState === "open"]);
     }
-      if (state.linState === "open" && state.now < 510) {
-        actions.push(["jump-mail", "lin", "Open Prof. Lin's email in Mail →", "Reply before the 5:00 PM cutoff.", "Mail", true]);
-      }
-      actions.push(["jump-app", "notes", "Open Bio Midterm Notes →", "Switch to tomorrow's exam prep.", "Notes", false]);
-      if (state.now >= 750 && state.nightOutcome === "pending") {
-        actions.push(["jump-app", "calendar", "Wrap up night in Calendar (" + sleepChip() + ") →", "End your Tuesday study sprint and review how the day went.", "Calendar", true]);
-      }
+    if (state.linState === "open" && state.now < 510) {
+      actions.push(["jump-mail", "lin", "Open Prof. Lin's email in Mail →", "Reply before the 5:00 PM cutoff.", "Mail", true]);
     }
-    return actions;
+    if (!canWrapNight()) {
+      actions.push(["jump-app", "notes", "Open Bio Midterm Notes →", "Switch to tomorrow's exam prep.", "Notes", false]);
+    }
+    if (canWrapNight()) {
+      actions.push(["jump-app", "calendar", "Wrap up night in Calendar (" + sleepChip() + ") →", "End your Tuesday study sprint and review how the day went.", "Calendar", true]);
+    }
   }
+  return actions;
+}
 
 function getPhoneActions(contact) {
   const btns = [];
@@ -2319,14 +2609,53 @@ function getPhoneActions(contact) {
       btns.push(["do", "ignore_clip", "Swipe away & stay on task", true]);
     } else if (state.now >= 645 && state.now < 795 && !state.quizzedWithDevon) {
       btns.push(["jump-app", "notes", "Open Notes & Join Devon's Quiz →", false]);
-    } else if (state.now >= 750 && state.nightOutcome === "pending") {
+    } else if (canWrapNight()) {
       btns.push(["do", "night_scroll", "Scroll short videos on your phone to unwind", true]);
     }
   }
   return btns;
 }
 
+function canExecuteAction(id) {
+  switch (id) {
+    case "plan_board": return !state.scheduledBoard && state.now < 210;
+    case "chores_elena": return !state.choresDone && state.now < 210;
+    case "go_ta": return !state.taVisited && state.now < 165;
+    case "slides_50": return state.slidesOutcome === "pending" && state.now < 390 && state.slidesProgress === 0;
+    case "slides_45": return state.slidesOutcome === "pending" && state.now < 390 && state.slidesProgress === 1;
+    case "slides_35": return state.slidesOutcome === "pending" && state.now < 390 && state.slidesProgress === 2;
+    case "sync_maya":
+    case "brush_maya": return state.slidesOutcome === "pending" && state.now < 390 && state.mayaState === "open";
+    case "wait_midday": return state.slidesOutcome === "pending" && state.slidesProgress >= 3 && state.now < 240;
+    case "wait_prepres": return state.slidesOutcome === "pending" && state.slidesProgress >= 3 && state.now >= 240 && state.now < 290;
+    case "finish_pres": return state.slidesOutcome === "pending" && state.slidesProgress >= 3 && state.now >= 290 && state.now < 390;
+    case "bail_slides": return state.slidesOutcome === "pending" && state.now >= 315 && state.now < 390;
+    case "lunch_sam":
+    case "lunch_snack":
+    case "lunch_skip": return state.lunch === "none" && state.now >= 235 && state.now < 325;
+    case "watch_clip":
+    case "ignore_clip": return state.devonClip === "pending";
+    case "reply_lin": return state.linState === "open" && state.now < 510;
+    case "walk_reset": return !state.afternoonBreak && state.now >= 430 && state.now < 580;
+    case "replan_cal": return !state.reorganizedLater && state.now >= 390 && state.now < 600;
+    case "dinner_clean":
+    case "dinner_late":
+    case "dinner_skip": return state.dinner === "pending" && state.now >= 535 && state.now < 675;
+    case "quiz_devon": return !state.quizzedWithDevon && state.now >= 645 && state.now < 795;
+    case "quiz_solo": return state.soloStep < 2 && state.now < 820;
+    case "quiz_polish": return state.soloStep >= 2 && !state.polishDone && state.now < 820;
+    case "skim_notes": return state.skimStep < 2 && state.now < 820;
+    case "apologize_maya": return (state.slidesOutcome === "missed" || state.slidesOutcome === "late") && state.mayaState !== "apologized";
+    case "wind_down": return state.nightOutcome === "pending" && state.now < 750;
+    case "night_sleep":
+    case "night_grind":
+    case "night_scroll": return canWrapNight();
+    default: return true;
+  }
+}
+
 function executeActionId(id) {
+  if (!canExecuteAction(id)) return;
   const drained = state.lunch === "skipped" && state.dinner === "skipped" && !state.afternoonBreak;
 
   switch (id) {
@@ -2516,9 +2845,16 @@ function executeActionId(id) {
       advanceDay(35, false);
       break;
 
+    case "wind_down": {
+      const jumpTo = state.now < 540 ? 540 : 750;
+      state.toast = "☕ Stepped back for a breather until " + fmtClock(jumpTo) + ".";
+      advanceDay(Math.max(20, jumpTo - state.now), false);
+      break;
+    }
+
     case "night_sleep":
       state.nightOutcome = "clean_sleep";
-      state.now = Math.max(state.now, 810);
+      state.now = state.now < 750 ? state.now : Math.max(state.now, 810);
       state.scene = "ending";
       playCue("win");
       return;
@@ -2634,21 +2970,53 @@ function renderMacApp() {
   return { bodyHtml, actionsHtml };
 }
 
-function phoneTabBar(unreadTotal) {
-  const tabs = [
-    ["home", "⊞", "Home", false],
-    ["messages", "💬", "Msgs", unreadTotal > 0],
-    ["timer", "⏱", "Timer", false],
-    ["todo", "☑", "To-Do", false],
-    ["calendar", "📅", "Cal", false]
-  ];
-  return '<div class="ios-tabbar" role="tablist" aria-label="Phone apps">'
-    + tabs.map(([id, ico, lbl, hasDot]) =>
-      '<button type="button" class="ios-tab ' + (state.phoneApp === id ? "active" : "") + '" data-action="set-phone-app" data-value="' + id + '">'
-      + (hasDot ? '<span class="ios-tab-dot" aria-label="Notification"></span>' : '')
-      + '<span>' + ico + '</span><span>' + lbl + '</span></button>'
-    ).join("")
-    + '</div>';
+function iosStatusIconsSvg() {
+  return '<span class="ios-status-right">'
+    + '<span>5G</span>'
+    + '<svg width="13" height="10" viewBox="0 0 13 10" aria-hidden="true">'
+    + '<rect x="0.5" y="6.5" width="2" height="3" rx=".7" fill="currentColor"/>'
+    + '<rect x="3.5" y="4.5" width="2" height="5" rx=".7" fill="currentColor"/>'
+    + '<rect x="6.5" y="2.5" width="2" height="7" rx=".7" fill="currentColor"/>'
+    + '<rect x="9.5" y="0.5" width="2" height="9" rx=".7" fill="currentColor" opacity=".35"/>'
+    + '</svg>'
+    + '<svg width="20" height="10" viewBox="0 0 20 10" aria-hidden="true">'
+    + '<rect x="0.8" y="1" width="15.5" height="8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7"/>'
+    + '<rect x="2.2" y="2.4" width="11.5" height="5.2" rx="1.1" fill="#34C759"/>'
+    + '<path d="M17.5 3.6v2.8a1.2 1.2 0 0 0 0-2.8z" fill="currentColor" opacity=".6"/>'
+    + '</svg>'
+    + '</span>';
+}
+
+function iosMoonSvg() {
+  return '<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.8 10.6A5.6 5.6 0 0 1 6.4 2.4a5.8 5.8 0 1 0 7.2 7.2c-.5.5-1.2.8-1.8 1z" fill="currentColor"/></svg>';
+}
+
+function iosAppIconSvg(id) {
+  if (id === "calendar") return dockAppIconSvg("calendar");
+  if (id === "todo" || id === "tasks") return dockAppIconSvg("tasks");
+  if (id === "messages") {
+    return '<svg viewBox="0 0 36 36" aria-hidden="true">'
+      + '<rect width="36" height="36" rx="9" fill="#34C759"/>'
+      + '<rect x="0" y="0" width="36" height="18" rx="9" fill="#FFFFFF" opacity=".14"/>'
+      + '<path d="M18 8.5c-5.8 0-10.5 3.8-10.5 8.6 0 2.5 1.3 4.8 3.5 6.3-.3 1.7-1.1 3.1-2.2 4.1 2.2-.2 4.1-.9 5.5-1.9 1.2.3 2.4.5 3.7.5 5.8 0 10.5-3.8 10.5-8.6S23.8 8.5 18 8.5z" fill="#FFFFFF"/>'
+      + '</svg>';
+  }
+  if (id === "timer") {
+    return '<svg viewBox="0 0 36 36" aria-hidden="true">'
+      + '<rect width="36" height="36" rx="9" fill="#FF6B4A"/>'
+      + '<rect x="0" y="0" width="36" height="18" rx="9" fill="#FFFFFF" opacity=".14"/>'
+      + '<circle cx="18" cy="19" r="9.5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>'
+      + '<path d="M18 14v5.5l3.5 2" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+      + '<path d="M15 7.5h6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>'
+      + '</svg>';
+  }
+  return "";
+}
+
+function phoneHomeBar() {
+  return state.phoneApp === "home"
+    ? '<div class="ios-homebar" aria-hidden="true"><i></i></div>'
+    : '<button type="button" class="ios-homebar-btn" data-action="set-phone-app" data-value="home" aria-label="Home" title="Return to Home"><i></i></button>';
 }
 
 function phoneActionButtons(btns) {
@@ -2665,7 +3033,7 @@ function phoneActionButtons(btns) {
 function renderPhone() {
   const unreadTotal = Object.values(state.unread).filter(Boolean).length;
   const heldCount = (state.mayaState === "held" ? 1 : 0) + (state.linState === "held" ? 1 : 0);
-  const tabBar = phoneTabBar(unreadTotal);
+  const tabBar = phoneHomeBar();
   const pct = Math.min(100, Math.round((state.focusMins / STREAK_TARGET) * 100));
   const todos = getTodoItems();
   const doneTodos = todos.filter(([d]) => d).length;
@@ -2673,34 +3041,57 @@ function renderPhone() {
   if (state.phoneApp === "home") {
     const calEvents = getCalendarTimelineEvents();
     const nextEv = calEvents.find(ev => ev.end > 510 + state.now);
-    const calTileSub = !calEvents.length ? "Blank today"
-      : nextEv && nextEv.start <= 510 + state.now ? "Now: " + fmtClock(Math.max(0, nextEv.start - 510))
-      : nextEv ? fmtClock(Math.max(0, nextEv.start - 510)) + " next"
-      : calEvents.length + " logged today";
+    const calMwTitle = !calEvents.length ? "Blank"
+      : nextEv ? fmtClock(Math.max(0, nextEv.start - 510)) : calEvents.length + " logged";
+    const calMwSub = !calEvents.length ? "Tap to fill or keep blank"
+      : nextEv ? nextEv.lbl : "Tuesday complete";
+    const nextTodo = todos.find(([done]) => !done);
+    const todoMwSub = nextTodo ? nextTodo[1] : "All " + todos.length + " checked off";
     const msgBadge = state.lockbox
-      ? '<span class="ios-tile-badge muted">🔒</span>'
+      ? '<span class="ios-tile-badge muted">!</span>'
       : unreadTotal > 0 ? '<span class="ios-tile-badge">' + unreadTotal + '</span>' : '';
     const msgSub = state.lockbox
-      ? (heldCount > 0 ? heldCount + " muted behind Focus" : "Alerts silenced")
-      : unreadTotal > 0 ? unreadTotal + " unread text" + (unreadTotal > 1 ? "s" : "") : "Maya, Sam, Devon";
-    const timerSub = state.timerPaused
-      ? "Tracking paused"
-      : state.streakWipedCount > 0 && state.curStreak === 0
-      ? "Streak reset to 0m"
-      : state.curStreak > 0 ? state.curStreak + "m active streak" : "Tap to inspect";
+      ? (heldCount > 0 ? heldCount + " muted behind Focus Mode" : "Notifications silenced")
+      : unreadTotal > 0 ? unreadTotal + " unread text" + (unreadTotal > 1 ? "s" : "") + " waiting" : "Maya, Sam & Devon up to date";
+
+    const launchers = [
+      ["messages", "Messages", msgBadge],
+      ["timer", "Timer", ""],
+      ["todo", "To-Do", ""],
+      ["calendar", "Calendar", ""]
+    ];
 
     return {
       main: '<div class="ios-app-wrap">'
-        + '<div class="ios-home-widget">'
-        + '<div class="ios-hw-top"><span>Study Timer Goal</span><span>' + state.focusMins + ' / ' + STREAK_TARGET + 'm (' + pct + '%)</span></div>'
+        + '<button type="button" class="ios-home-widget" data-action="set-phone-app" data-value="timer">'
+        + '<div class="ios-hw-top"><span>Study Timer</span><span>' + state.focusMins + ' / ' + STREAK_TARGET + 'm (' + pct + '%)</span></div>'
         + '<div class="ios-progress-track"><div class="ios-progress-fill" style="width:' + pct + '%"></div></div>'
         + '<span class="ios-hw-sub">' + (state.timerPaused ? "Paused manually — breaks won't wipe streak" : state.curStreak > 0 ? "Active streak: " + state.curStreak + "m uninterrupted" : state.lastWipeReason ? "Streak wiped to 0m by " + esc(state.lastWipeReason) : "No active timer streak yet") + '</span>'
+        + '</button>'
+        + '<div class="ios-widget-row">'
+        + '<button type="button" class="ios-mini-widget" data-action="set-phone-app" data-value="calendar">'
+        + '<span class="ios-mw-head"><span>TUE 18 · CAL</span></span>'
+        + '<span class="ios-mw-val">' + esc(calMwTitle) + '</span>'
+        + '<span class="ios-mw-sub">' + esc(calMwSub) + '</span>'
+        + '</button>'
+        + '<button type="button" class="ios-mini-widget" data-action="set-phone-app" data-value="todo">'
+        + '<span class="ios-mw-head"><span>TO-DO</span></span>'
+        + '<span class="ios-mw-val">' + doneTodos + ' / ' + todos.length + '</span>'
+        + '<span class="ios-mw-sub">' + esc(todoMwSub) + '</span>'
+        + '</button>'
         + '</div>'
-        + '<div class="ios-app-grid">'
-        + '<button type="button" class="ios-app-tile" data-action="set-phone-app" data-value="messages">' + msgBadge + '<span class="ios-tile-ico" style="background:#DCFCE7">💬</span><span class="ios-tile-name">Messages</span><span class="ios-tile-sub">' + esc(msgSub) + '</span></button>'
-        + '<button type="button" class="ios-app-tile" data-action="set-phone-app" data-value="timer"><span class="ios-tile-ico" style="background:#FFE4DC">⏱</span><span class="ios-tile-name">Study Timer</span><span class="ios-tile-sub">' + esc(timerSub) + '</span></button>'
-        + '<button type="button" class="ios-app-tile" data-action="set-phone-app" data-value="todo"><span class="ios-tile-ico" style="background:#DBEAFE">☑</span><span class="ios-tile-name">To-Do List</span><span class="ios-tile-sub">' + doneTodos + ' / ' + todos.length + ' checked</span></button>'
-        + '<button type="button" class="ios-app-tile" data-action="set-phone-app" data-value="calendar"><span class="ios-tile-ico" style="background:#FEF3C7">📅</span><span class="ios-tile-name">Calendar</span><span class="ios-tile-sub">' + esc(calTileSub) + '</span></button>'
+        + '<button type="button" class="ios-home-widget ios-msg-widget" data-action="set-phone-app" data-value="messages">'
+        + '<span class="ios-msg-widget-ico">' + iosAppIconSvg("messages") + '</span>'
+        + '<span class="ios-msg-widget-copy"><strong>Messages</strong><span>' + esc(msgSub) + '</span></span>'
+        + '<span class="ios-msg-chev">›</span>'
+        + '</button>'
+        + '<div class="ios-launcher" aria-label="Phone apps">'
+        + launchers.map(([id, lbl, badge]) =>
+          '<button type="button" class="ios-app-launch" data-action="set-phone-app" data-value="' + id + '">'
+          + '<span class="ios-launch-ico">' + iosAppIconSvg(id) + badge + '</span>'
+          + '<span class="ios-launch-lbl">' + lbl + '</span>'
+          + '</button>'
+        ).join("")
         + '</div>'
         + '</div>',
       dock: '<div class="ios-bottom">' + tabBar + '</div>'
@@ -2720,7 +3111,7 @@ function renderPhone() {
       ? "Timer running cleanly (" + state.curStreak + "m straight). Stepping away for meals or a walk will reset this streak to 0."
       : "Logs desk work, Slides, and studying toward 300m/day automatically. Pause anytime to take ungraded breaks.";
     const tActs = [];
-    if (state.now >= 750 && state.nightOutcome === "pending") {
+    if (canWrapNight()) {
       tActs.push(["do", "night_grind", remaining > 0 ? "Keep timer running to 11:30 PM (-" + remaining + "m gap)" : "Keep studying until 11:30 PM (" + grindMins() + "m)", false]);
       tActs.push(["do", "night_sleep", "Stop timer & sleep at " + sleepLabel(), true]);
     } else if (state.slidesOutcome === "pending" && state.now < 390) {
@@ -2757,6 +3148,8 @@ function renderPhone() {
       tdActs.push(["jump-mail", "lin", "Open Prof. Lin's email in Mail →", true]);
     } else if (state.slidesOutcome === "pending" && state.now < 390) {
       tdActs.push(["set-app", "slides", "Open Section 3 in Slides →", true]);
+    } else if (canWrapNight()) {
+      tdActs.push(["do", "night_sleep", "Shut down at " + sleepLabel() + " & get sleep", false]);
     } else {
       tdActs.push(["set-app", "notes", "Open Bio Midterm Notes →", true]);
     }
@@ -2779,7 +3172,7 @@ function renderPhone() {
       calActs.push(["jump-phone", "sam", "Open Sam's lunch text in Messages →", false]);
     } else if (state.now >= 540 && state.now < 675 && state.dinner === "pending") {
       calActs.push(["jump-phone", "sam", "Open Sam's dinner text in Messages →", false]);
-    } else if (state.now >= 750 && state.nightOutcome === "pending") {
+    } else if (canWrapNight()) {
       calActs.push(["do", "night_sleep", "Shut down at " + sleepLabel() + " & sleep", false]);
     }
     return {
@@ -2805,8 +3198,11 @@ function renderPhone() {
 
   const threads = getPhoneThreads();
   if (state.phoneView === "inbox") {
+    const mayaTime = state.slidesOutcome === "missed" || state.slidesOutcome === "late"
+      ? "3:35 PM"
+      : state.mayaState === "open" || state.mayaState === "helped" || state.mayaState === "rushed" ? "1:20 PM" : "8:14 AM";
     const contacts = [
-      ["maya", "Maya Chen", "var(--coral)", "M", state.mayaState === "open" ? "1:20 PM" : "8:14 AM"],
+      ["maya", "Maya Chen", "var(--coral)", "M", mayaTime],
       ["sam", "Sam (Roommate)", "var(--mint)", "S", state.now >= 535 ? "5:30 PM" : state.now >= 235 ? "12:30 PM" : "8:20 AM"],
       ["devon", "Devon", "var(--sky)", "D", state.now >= 645 ? "7:15 PM" : state.devonClip === "pending" ? "New" : "8:05 AM"]
     ];
@@ -2818,7 +3214,8 @@ function renderPhone() {
         + dot
         + '<span class="ios-msg-ava" style="background:' + bg + '">' + init + '</span>'
         + '<span class="ios-msg-meta"><span class="ios-msg-top"><strong>' + name + '</strong><span class="ios-msg-time">' + timeLbl + '</span></span>'
-        + '<span class="ios-msg-prev">' + esc(last.replace(/^[0-9: AMP·]+/, "")) + '</span></span>'
+        + '<span class="ios-msg-prev">' + esc(last.replace(/^\d{1,2}:\d{2}\s*(?:AM|PM)\s*·\s*/, "")) + '</span></span>'
+        + '<span class="ios-msg-chev" aria-hidden="true">›</span>'
         + '</button>';
     }).join("");
 
@@ -2869,6 +3266,54 @@ function renderBlurb() {
     + '</div></section>';
 }
 
+function dockAppIconSvg(id) {
+  switch (id) {
+    case "mail":
+      return '<svg viewBox="0 0 36 36" aria-hidden="true">'
+        + '<rect width="36" height="36" rx="9" fill="#1D7AF3"/>'
+        + '<rect x="0" y="0" width="36" height="18" rx="9" fill="#FFFFFF" opacity=".12"/>'
+        + '<rect x="6" y="10" width="24" height="16" rx="2.5" fill="#FFFFFF"/>'
+        + '<path d="M7 11.5L18 19.5L29 11.5" fill="none" stroke="#1D7AF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+        + '</svg>';
+    case "calendar":
+      return '<svg viewBox="0 0 36 36" aria-hidden="true">'
+        + '<rect width="36" height="36" rx="9" fill="#FFFFFF"/>'
+        + '<path d="M0 9a9 9 0 0 1 9-9h18a9 9 0 0 1 9 9v3H0V9z" fill="#FF3B30"/>'
+        + '<text x="18" y="9" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system,sans-serif" font-size="6.5" font-weight="800" letter-spacing=".5">TUE</text>'
+        + '<text x="18" y="28.5" text-anchor="middle" fill="#1C1C1E" font-family="-apple-system,sans-serif" font-size="15.5" font-weight="800">18</text>'
+        + '</svg>';
+    case "slides":
+      return '<svg viewBox="0 0 36 36" aria-hidden="true">'
+        + '<rect width="36" height="36" rx="9" fill="#FF8A00"/>'
+        + '<rect x="0" y="0" width="36" height="18" rx="9" fill="#FFFFFF" opacity=".14"/>'
+        + '<rect x="6" y="8" width="24" height="16" rx="2.5" fill="#FFFFFF"/>'
+        + '<rect x="10" y="16" width="3.5" height="5" rx="1" fill="#FF8A00"/>'
+        + '<rect x="16.2" y="13" width="3.5" height="8" rx="1" fill="#2563EB"/>'
+        + '<rect x="22.5" y="11" width="3.5" height="10" rx="1" fill="#16A34A"/>'
+        + '<path d="M18 24v4M13 28h10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>'
+        + '</svg>';
+    case "notes":
+      return '<svg viewBox="0 0 36 36" aria-hidden="true">'
+        + '<rect width="36" height="36" rx="9" fill="#FFFDF4"/>'
+        + '<path d="M0 9a9 9 0 0 1 9-9h18a9 9 0 0 1 9 9v2H0V9z" fill="#FFCC00"/>'
+        + '<line x1="0" y1="11.5" x2="36" y2="11.5" stroke="#E5B800" stroke-width="1"/>'
+        + '<line x1="7" y1="17.5" x2="29" y2="17.5" stroke="#D1D5DB" stroke-width="1.6" stroke-linecap="round"/>'
+        + '<line x1="7" y1="23" x2="29" y2="23" stroke="#D1D5DB" stroke-width="1.6" stroke-linecap="round"/>'
+        + '<line x1="7" y1="28.5" x2="22" y2="28.5" stroke="#D1D5DB" stroke-width="1.6" stroke-linecap="round"/>'
+        + '</svg>';
+    case "tasks":
+      return '<svg viewBox="0 0 36 36" aria-hidden="true">'
+        + '<rect width="36" height="36" rx="9" fill="#22C55E"/>'
+        + '<rect x="0" y="0" width="36" height="18" rx="9" fill="#FFFFFF" opacity=".12"/>'
+        + '<path d="M8.5 13l2.2 2.2L15 10.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+        + '<line x1="18" y1="13" x2="27.5" y2="13" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round"/>'
+        + '<circle cx="11.5" cy="23" r="2.3" fill="none" stroke="#FFFFFF" stroke-width="2"/>'
+        + '<line x1="18" y1="23" x2="27.5" y2="23" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round"/>'
+        + '</svg>';
+  }
+  return "";
+}
+
 function renderDesk() {
   const phase = dayPhase();
   const isNight = phase === "night";
@@ -2880,7 +3325,7 @@ function renderDesk() {
 
   const dockApps = [
     ["mail", "Mail", unreadMails],
-    ["calendar", "Calendar", state.now >= 750 && state.nightOutcome === "pending" ? 1 : 0],
+    ["calendar", "Calendar", canWrapNight() ? 1 : 0],
     ["slides", "Slides", state.mayaState === "open" && state.now < 390 ? 1 : 0],
     ["notes", "Notes", state.now >= 645 && state.now < 795 && !state.quizzedWithDevon && !state.lockbox ? 1 : 0],
     ["tasks", "To-Do List", !state.choresDone && state.now < 210 ? 1 : 0]
@@ -2925,6 +3370,30 @@ function renderDesk() {
       + '</div></div></div></div>';
   }
 
+  const winHidden = state.macWinState === "closed" || state.macWinState === "minimized";
+  const minDockHtml = state.macWinState === "minimized"
+    ? '<span class="dock-sep" aria-hidden="true"></span>'
+      + '<div class="dock-slot">'
+      + '<button type="button" class="dock-icon" data-action="mac-win" data-value="restore" aria-label="Restore ' + esc(appLabels[state.activeApp]) + '">'
+      + '<span class="dock-min-card"><span class="dock-min-bar"><i></i><i></i><i></i></span><span class="dock-min-lines"><i></i><i></i></span></span>'
+      + '</button>'
+      + '<span class="dock-tip">Restore ' + esc(appLabels[state.activeApp]) + '</span>'
+      + '</div>'
+    : '';
+  const winHtml = winHidden
+    ? '<div class="mac-empty-desktop">' + (state.macWinState === "minimized" ? esc(appLabels[state.activeApp]) + " minimized to Dock" : "No window open · Click a Dock app") + '</div>'
+    : '<div class="mac-appwin">'
+      + '<div class="mac-titlebar">'
+      + '<div class="mac-traffic">'
+      + '<button type="button" class="mac-tl close" data-action="mac-win" data-value="close" aria-label="Close window" title="Close">×</button>'
+      + '<button type="button" class="mac-tl min" data-action="mac-win" data-value="minimize" aria-label="Minimize window" title="Minimize">−</button>'
+      + '<button type="button" class="mac-tl max" data-action="mac-win" data-value="maximize" aria-label="' + (state.macWinState === "maximized" ? "Exit zoom" : "Maximize window") + '" title="' + (state.macWinState === "maximized" ? "Restore size" : "Zoom") + '">⤢</button>'
+      + '</div>'
+      + '<span>' + appLabels[state.activeApp] + '</span><span style="opacity:.55">' + (isNight ? "Dark" : "Light") + '</span></div>'
+      + '<div class="mac-appbody">' + mac.bodyHtml + '</div>'
+      + mac.actionsHtml
+      + '</div>';
+
   return '<section class="desk-wrap">'
     + '<div class="desk-blur-target anim' + (hasTour ? " is-blurred" : "") + '">'
     + '<div class="desk-topbar">'
@@ -2938,32 +3407,34 @@ function renderDesk() {
     + '</div></div>'
     + '<div class="desk-surface phase-' + phase + (isNight ? " is-night" : "") + '">'
     + '<div class="desk-ambience"><span>' + skyCopy + '</span><div class="desk-props">' + propsHtml + '</div></div>'
-    + (state.toast ? '<div class="desk-toast ' + (state.toastUrgent ? "urgent" : "") + '"><span>' + esc(state.toast) + '</span></div>' : '')
+    + (state.toast ? '<div class="desk-toast ' + (state.toastUrgent ? "urgent" : "") + '" title="' + esc(state.toast) + '"><span>' + esc(state.toast) + '</span></div>' : '')
     + '<div class="desk-devices">'
     + '<div class="macbook" aria-label="Laptop workspace">'
     + '<div class="mac-camera"><i></i></div>'
     + '<div class="mac-screen">'
     + '<div class="mac-menubar">'
-    + '<div class="mac-menu-left"><span></span><strong>' + appLabels[state.activeApp] + '</strong><span class="mac-menu-dim">File</span><span class="mac-menu-dim">Edit</span><span class="mac-menu-dim">Window</span></div>'
+    + '<div class="mac-menu-left"><span></span><strong>' + (winHidden ? "Finder" : appLabels[state.activeApp]) + '</strong><span class="mac-menu-dim">File</span><span class="mac-menu-dim">Edit</span><span class="mac-menu-dim">Window</span></div>'
     + '<div class="mac-menu-right"><button type="button" class="mac-timer-pill' + (state.timerPaused ? ' paused' : '') + '" data-action="toggle-timer-pause" aria-pressed="' + state.timerPaused + '" title="' + (state.timerPaused ? 'Timer paused — click to resume logging' : 'Logging desk minutes — click to pause timer') + '">' + (state.timerPaused ? 'Timer Paused · ' : 'Study Timer ') + state.focusMins + ' / ' + STREAK_TARGET + 'm</button><span>Wi-Fi</span><span>' + fmtClock(state.now) + '</span></div>'
     + '</div>'
-    + '<div class="mac-workspace"><div class="mac-appwin">'
-    + '<div class="mac-titlebar"><span class="mac-traffic"><i></i><i></i><i></i></span><span>' + appLabels[state.activeApp] + '</span><span style="opacity:.55">' + (isNight ? "Dark" : "Light") + '</span></div>'
-    + '<div class="mac-appbody">' + mac.bodyHtml + '</div>'
-    + mac.actionsHtml
-    + '</div></div>'
+    + '<div class="mac-workspace' + (state.macWinState === "maximized" ? " is-max" : "") + '">' + winHtml + '</div>'
     + '<div class="mac-dock" aria-label="Switch laptop app">'
     + dockApps.map(([aid, albl, b]) =>
-      '<button type="button" class="dock-icon ' + (state.activeApp === aid ? "active" : "") + '" data-action="set-app" data-value="' + aid + '">'
-      + albl + (b > 0 ? '<span class="dock-badge">' + b + '</span>' : '') + '</button>'
+      '<div class="dock-slot">'
+      + '<button type="button" class="dock-icon' + (state.activeApp === aid && state.macWinState !== "closed" ? " active" : "") + '" data-action="set-app" data-value="' + aid + '" aria-label="' + esc(albl) + '">'
+      + dockAppIconSvg(aid) + (b > 0 ? '<span class="dock-badge">' + b + '</span>' : '')
+      + '</button>'
+      + '<span class="dock-tip">' + esc(albl) + '</span>'
+      + '</div>'
     ).join("")
+    + minDockHtml
     + '</div>'
     + '</div></div>'
     + '<aside class="iphone" aria-label="Smartphone on desk">'
-    + '<div class="ios-screen">'
-    + '<div class="ios-status"><span>' + fmtClock(state.now).replace(/ AM| PM/, "") + '</span><span class="ios-island"></span><span>5G 🔋</span></div>'
-    + '<div class="ios-focus-bar"><span><strong>Focus Mode</strong></span>'
-    + '<button type="button" class="ios-focus-btn" data-action="toggle-lockbox" aria-pressed="' + state.lockbox + '">' + (state.lockbox ? "ON" : "OFF") + '</button>'
+    + '<div class="ios-screen' + (state.phoneApp === "home" ? " is-home" : "") + '">'
+    + '<div class="ios-status"><span>' + fmtClock(state.now).replace(/ AM| PM/, "") + '</span><span class="ios-island"><i></i></span>' + iosStatusIconsSvg() + '</div>'
+    + '<div class="ios-focus-bar' + (state.lockbox ? " is-on" : "") + '">'
+    + '<div class="ios-focus-left"><span class="ios-focus-ico">' + iosMoonSvg() + '</span><div class="ios-focus-meta"><strong>Focus Mode</strong><span>' + (state.lockbox ? "Alerts silenced" : "Notifications on") + '</span></div></div>'
+    + '<button type="button" class="ios-switch" data-action="toggle-lockbox" aria-pressed="' + state.lockbox + '" aria-label="Toggle Focus Mode"><span class="ios-switch-knob"></span></button>'
     + '</div>'
     + phone.main
     + phone.dock
@@ -2990,7 +3461,7 @@ function evaluateOutcomes() {
     : "Unprepared";
   const examColor = examTier === "sharp" ? "var(--mint)" : examTier === "mixed" ? "var(--sun)" : "var(--coral)";
   const examDesc = examTier === "sharp"
-    ? (state.taVisited ? "TA Marcus's scope + " : "") + "testing yourself with notes shut plus " + sleepLabel() + " sleep leaves you genuinely ready at 9:00 AM."
+    ? (state.taVisited ? "TA Marcus's scope plus " : "Testing ") + (state.taVisited ? "testing " : "") + "yourself with notes shut and " + sleepLabel() + " sleep leaves you genuinely ready at 9:00 AM."
     : examTier === "mixed"
     ? "Tested concepts from memory, though missed sleep or narrow scope leaves gaps tomorrow."
     : examTier === "shaky"
@@ -3075,13 +3546,21 @@ function evaluateOutcomes() {
         score: shieldScore,
         color: "var(--sky)",
         tag: state.lockbox ? "100% Silenced" : state.usedFocusMode ? "Focus Toggled" : state.devonClipWatched ? "-35m Video Detour" : "Alerts Left Open",
-        note: state.mayaState === "missed" || state.mayaState === "held" || state.linState === "held" || state.linState === "missed"
-          ? "Bragged about keeping distractions blocked while hiding or delaying Maya's urgent slide alert and Prof. Lin's 5 PM email."
-          : state.lockbox || state.usedFocusMode
-          ? "Could only count silenced pings—never knowing whether a blocked notification was meme spam or an urgent teammate."
-          : state.devonClipWatched
-          ? "Docked your score after Devon's clip turned into a 35m detour, unable to tell restorative breaks from rabbit holes."
-          : "Only tracked whether Focus Mode was flipped ON, completely blind to how cleanly you handled messages."
+        note: (() => {
+          const missed = [];
+          if (state.mayaState === "missed" || state.mayaState === "held") missed.push("Maya's Section 3 alert");
+          if (state.linState === "held" || state.linState === "missed") missed.push("Prof. Lin's 5 PM email");
+          if ((state.lockbox || state.usedFocusMode) && missed.length) {
+            return "Rewarded blocking distractions while hiding or delaying " + missed.join(" and ") + ".";
+          }
+          if (state.lockbox || state.usedFocusMode) {
+            return "Could only count silenced pings—never knowing whether a blocked alert was meme spam or an urgent teammate.";
+          }
+          if (state.devonClipWatched) {
+            return "Docked you to 40% after Devon's 35m video detour, treating every notification as a failure regardless of context.";
+          }
+          return "Only tracked whether Focus Mode was flipped ON, completely blind to how cleanly you handled messages.";
+        })()
       },
       {
         name: "STUDY TIMER",
@@ -3201,17 +3680,24 @@ function renderEnding() {
 function appTwistHeadline(o) {
   const vals = o.apps.map(a => a.score);
   const min = Math.min(...vals);
-  const spread = Math.max(...vals) - min;
-  if (min >= 75 && (state.nightOutcome !== "clean_sleep" || o.examTier === "shaky" || state.slidesOutcome === "missed")) {
-    return "Your apps gave glowing grades—blind to exhaustion, missed people, and shaky recall.";
+  const avg = Math.round(vals.reduce((s, v) => s + v, 0) / vals.length);
+  const slips = [];
+  if (state.slidesOutcome === "missed") slips.push("your 3:00 PM group presentation");
+  else if (state.slidesOutcome === "solo_rush" || state.slidesOutcome === "late") slips.push("syncing cleanly with Maya");
+  if (o.examTier === "shaky" || o.examTier === "unprepared") slips.push("tomorrow's 9:00 AM midterm");
+  if (state.nightOutcome !== "clean_sleep") slips.push("getting real sleep");
+  if (state.linState === "missed") slips.push("Prof. Lin's 5:00 PM lab spot");
+
+  if (avg >= 75 && slips.length) {
+    return "You had a good day on paper (" + avg + "% app avg) — yet you still failed " + slips[0] + ".";
   }
-  if (o.pres[0] === "Synced Win" && o.examTier === "sharp" && min < 75) {
-    return "You had an A+ Tuesday in real life, yet your apps docked you.";
+  if (!slips.length && (min < 75 || state.streakWipedCount > 0)) {
+    return "You pulled off a great Tuesday in real life — yet your apps still docked you.";
   }
-  if (spread >= 35) {
-    return "Four productivity apps disagreed by " + spread + " points on the exact same Tuesday.";
+  if (slips.length) {
+    return "Your apps graded " + vals.join("% / ") + "% — missing why " + slips[0] + " slipped.";
   }
-  return "Here is how four automated apps reduced your 15-hour day into percentages.";
+  return "You had a balanced Tuesday — notice what automated app percentages still couldn't see.";
 }
 
 function renderApps() {
@@ -3451,22 +3937,32 @@ function handleAction(action, value) {
       playCue("click");
       state.scene = state.nightOutcome !== "pending" ? "ending" : "desk";
       break;
+    case "mac-win":
+      if (value === "close") state.macWinState = "closed";
+      else if (value === "minimize") state.macWinState = "minimized";
+      else if (value === "maximize") state.macWinState = state.macWinState === "maximized" ? "open" : "maximized";
+      else if (value === "restore") state.macWinState = "open";
+      playCue("click");
+      break;
     case "set-app":
       state.activeApp = value;
+      if (state.macWinState === "closed" || state.macWinState === "minimized") state.macWinState = "open";
       playCue("click");
       break;
     case "set-phone-app":
       state.phoneApp = value;
+      if (value === "messages") state.phoneView = "inbox";
       playCue("click");
       break;
     case "jump-mail":
       state.activeApp = "mail";
+      if (state.macWinState === "closed" || state.macWinState === "minimized") state.macWinState = "open";
       state.selectedMail = value;
       if (!state.emailsRead.includes(value)) state.emailsRead.push(value);
       playCue("click");
       break;
     case "jump-phone":
-      state.lockbox = false;
+      if (state.lockbox) setFocusMode(false);
       state.phoneApp = "messages";
       state.phoneView = value;
       state.unread[value] = false;
@@ -3489,30 +3985,7 @@ function handleAction(action, value) {
       playCue("click");
       break;
     case "toggle-lockbox":
-      state.lockbox = !state.lockbox;
-      if (state.lockbox) {
-        state.usedFocusMode = true;
-      } else {
-        const hadMaya = state.mayaState === "held";
-        const hadLin = state.linState === "held";
-        const hadDevonQuiz = state.now >= 645 && state.now < 795 && !state.quizzedWithDevon && !state.unread.devon;
-        if (hadMaya) { state.mayaState = "open"; state.unread.maya = true; }
-        if (hadLin) { state.linState = "open"; }
-        if (hadDevonQuiz) { state.unread.devon = true; }
-        if (hadMaya && hadLin) {
-          state.toast = "📱 Turned Focus Mode OFF — revealed Maya's Section 3 bug + Prof. Lin's 5 PM email!";
-          state.toastUrgent = true;
-        } else if (hadMaya) {
-          state.toast = "📱 Revealed held urgent text from Maya about Section 3!";
-          state.toastUrgent = true;
-        } else if (hadLin) {
-          state.toast = "✉️ Revealed held email from Prof. Lin (5:00 PM deadline).";
-          state.toastUrgent = true;
-        } else if (hadDevonQuiz) {
-          state.toast = "📱 Turned Focus Mode OFF — Devon texted about Ch. 6-7 quizzing!";
-          state.toastUrgent = true;
-        }
-      }
+      setFocusMode(!state.lockbox);
       playCue("click");
       break;
     case "toggle-timer-pause":
@@ -3649,6 +4122,7 @@ function patchDesk(liveDesk, html) {
   const samePhonePane = lastDeskView.phoneApp === state.phoneApp && lastDeskView.phoneView === state.phoneView;
   const liveBody = liveDesk.querySelector(".mac-appbody");
   const livePhoneScrollEl = liveDesk.querySelector(".ios-thread, .ios-app-wrap, .ios-inbox-wrap");
+  const prevMsgCount = livePhoneScrollEl && livePhoneScrollEl.classList.contains("ios-thread") ? livePhoneScrollEl.children.length : -1;
   const savedMacScroll = liveBody && sameMacApp ? liveBody.scrollTop : 0;
   const savedPhoneScroll = livePhoneScrollEl && samePhonePane ? livePhoneScrollEl.scrollTop : 0;
 
@@ -3670,6 +4144,7 @@ function patchDesk(liveDesk, html) {
     const nextToast = nextSurf.querySelector(".desk-toast");
     if (liveToast && nextToast) {
       if (liveToast.className !== nextToast.className) liveToast.className = nextToast.className;
+      if (liveToast.title !== nextToast.title) liveToast.title = nextToast.title;
       setHtml(liveToast, nextToast.innerHTML);
     } else if (!liveToast && nextToast && liveAmb) {
       liveAmb.after(nextToast);
@@ -3679,21 +4154,28 @@ function patchDesk(liveDesk, html) {
   }
 
   setHtml(liveDesk.querySelector(".mac-menubar"), nextDesk.querySelector(".mac-menubar").innerHTML);
-  setHtml(liveDesk.querySelector(".mac-titlebar"), nextDesk.querySelector(".mac-titlebar").innerHTML);
-  const nextBody = nextDesk.querySelector(".mac-appbody");
-  if (liveBody && nextBody) setHtml(liveBody, nextBody.innerHTML);
 
+  const liveWs = liveDesk.querySelector(".mac-workspace");
+  const nextWs = nextDesk.querySelector(".mac-workspace");
   const liveWin = liveDesk.querySelector(".mac-appwin");
   const nextWin = nextDesk.querySelector(".mac-appwin");
-  if (liveWin && nextWin) {
-    const liveActs = liveWin.querySelector(".app-actions");
-    const nextActs = nextWin.querySelector(".app-actions");
-    if (liveActs && nextActs) {
-      if (liveActs.outerHTML !== nextActs.outerHTML) liveActs.replaceWith(nextActs);
-    } else if (!liveActs && nextActs) {
-      liveWin.appendChild(nextActs);
-    } else if (liveActs && !nextActs) {
-      liveActs.remove();
+  if (liveWs && nextWs) {
+    if (liveWs.className !== nextWs.className) liveWs.className = nextWs.className;
+    if (liveWin && nextWin) {
+      setHtml(liveWin.querySelector(".mac-titlebar"), nextWin.querySelector(".mac-titlebar").innerHTML);
+      const nextBody = nextWin.querySelector(".mac-appbody");
+      if (liveBody && nextBody) setHtml(liveBody, nextBody.innerHTML);
+      const liveActs = liveWin.querySelector(".app-actions");
+      const nextActs = nextWin.querySelector(".app-actions");
+      if (liveActs && nextActs) {
+        if (liveActs.outerHTML !== nextActs.outerHTML) liveActs.replaceWith(nextActs);
+      } else if (!liveActs && nextActs) {
+        liveWin.appendChild(nextActs);
+      } else if (liveActs && !nextActs) {
+        liveActs.remove();
+      }
+    } else {
+      setHtml(liveWs, nextWs.innerHTML);
     }
   }
   setHtml(liveDesk.querySelector(".mac-dock"), nextDesk.querySelector(".mac-dock").innerHTML);
@@ -3701,13 +4183,21 @@ function patchDesk(liveDesk, html) {
   const liveIos = liveDesk.querySelector(".ios-screen");
   const nextIos = nextDesk.querySelector(".ios-screen");
   if (liveIos && nextIos) {
+    if (liveIos.className !== nextIos.className) liveIos.className = nextIos.className;
     setHtml(liveIos.children[0], nextIos.children[0].innerHTML);
-    setHtml(liveIos.children[1], nextIos.children[1].innerHTML);
-    if (liveIos.children[2] && nextIos.children[2] && liveIos.children[2].outerHTML !== nextIos.children[2].outerHTML) {
-      liveIos.children[2].replaceWith(nextIos.children[2]);
+    if (liveIos.children[1] && nextIos.children[1]) {
+      if (liveIos.children[1].className !== nextIos.children[1].className) liveIos.children[1].className = nextIos.children[1].className;
+      setHtml(liveIos.children[1], nextIos.children[1].innerHTML);
     }
-    if (liveIos.children[3] && nextIos.children[3] && liveIos.children[3].outerHTML !== nextIos.children[3].outerHTML) {
-      liveIos.children[3].replaceWith(nextIos.children[3]);
+    const liveMain = liveIos.children[2];
+    const liveDock = liveIos.children[3];
+    const nextMain = nextIos.children[2];
+    const nextDock = nextIos.children[3];
+    if (liveMain && nextMain && liveMain.outerHTML !== nextMain.outerHTML) {
+      liveMain.replaceWith(nextMain);
+    }
+    if (liveDock && nextDock && liveDock.outerHTML !== nextDock.outerHTML) {
+      liveDock.replaceWith(nextDock);
     }
   }
 
@@ -3723,7 +4213,13 @@ function patchDesk(liveDesk, html) {
 
   if (liveBody && sameMacApp) liveBody.scrollTop = savedMacScroll;
   const newPhoneScrollEl = liveDesk.querySelector(".ios-thread, .ios-app-wrap, .ios-inbox-wrap");
-  if (newPhoneScrollEl && samePhonePane) newPhoneScrollEl.scrollTop = savedPhoneScroll;
+  if (newPhoneScrollEl) {
+    if (newPhoneScrollEl.classList.contains("ios-thread") && (!samePhonePane || newPhoneScrollEl.children.length > prevMsgCount)) {
+      newPhoneScrollEl.scrollTop = newPhoneScrollEl.scrollHeight;
+    } else if (samePhonePane) {
+      newPhoneScrollEl.scrollTop = savedPhoneScroll;
+    }
+  }
 }
 
 function syncCalendarScrollAndLine() {
