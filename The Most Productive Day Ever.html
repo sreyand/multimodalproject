@@ -449,17 +449,142 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .mail-meta { font-size: .72rem; opacity: .68; }
 .mail-copy { font-size: .81rem; line-height: 1.45; opacity: .92; }
 
-.cal-grid { display: grid; gap: 5px; }
-.cal-row {
-  display: grid;
-  grid-template-columns: 58px minmax(0, 1fr);
-  align-items: center;
-  gap: 8px;
-  font-size: .74rem;
-  min-height: 24px;
+.cal-timeline-scroll {
+  --cal-hour-h: 32px;
+  --cal-gutter: 50px;
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 9px;
+  background: #FAFBFD;
+  padding: 6px 6px 8px 4px;
 }
-.cal-time { font-family: var(--mono); opacity: .64; font-size: .69rem; }
-.cal-slot { padding: 4px 8px; border-radius: 6px; font-weight: 600; font-size: .75rem; border-left: 3px solid; }
+.is-night .cal-timeline-scroll {
+  background: #1B1C24;
+  border-color: rgba(255,255,255,.09);
+}
+.cal-timeline-scroll.compact {
+  --cal-hour-h: 28px;
+  --cal-gutter: 44px;
+  max-height: 328px;
+  padding: 5px 5px 7px 2px;
+}
+.cal-timeline {
+  position: relative;
+  height: calc(16 * var(--cal-hour-h));
+}
+.cal-hour-row {
+  height: var(--cal-hour-h);
+  display: grid;
+  grid-template-columns: var(--cal-gutter) minmax(0, 1fr);
+  align-items: start;
+}
+.cal-hour-lbl {
+  font-family: var(--mono);
+  font-size: .63rem;
+  line-height: 1;
+  opacity: .56;
+  text-align: right;
+  padding-right: 7px;
+  transform: translateY(-4px);
+  user-select: none;
+}
+.compact .cal-hour-lbl { font-size: .59rem; padding-right: 5px; }
+.cal-hour-line { border-top: 1px solid rgba(0,0,0,.08); height: 100%; }
+.is-night .cal-hour-line { border-top-color: rgba(255,255,255,.08); }
+.cal-events {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  bottom: 0;
+  left: var(--cal-gutter);
+  pointer-events: none;
+}
+.cal-ev {
+  position: absolute;
+  left: 2px;
+  right: 0;
+  min-height: 20px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: .72rem;
+  line-height: 1.2;
+  border-left: 3px solid;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.compact .cal-ev { font-size: .66rem; padding: 2px 6px; min-height: 18px; }
+.cal-ev-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal-ev.is-past { opacity: .66; }
+.cal-empty-hint {
+  position: absolute;
+  top: calc(1.5 * var(--cal-hour-h));
+  left: 10px;
+  right: 10px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1.5px dashed rgba(0,0,0,.16);
+  background: rgba(255,255,255,.78);
+  text-align: center;
+  font-size: .74rem;
+  font-weight: 600;
+  color: #525763;
+}
+.is-night .cal-empty-hint {
+  border-color: rgba(255,255,255,.16);
+  background: rgba(27,28,36,.78);
+  color: #9CA3AF;
+}
+.cal-now-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  z-index: 6;
+  pointer-events: none;
+  transition: top .45s cubic-bezier(.22, 1, .36, 1);
+}
+.cal-now-badge {
+  position: absolute;
+  left: 2px;
+  top: 0;
+  transform: translateY(-50%);
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: #FF3B30;
+  color: #FFFFFF;
+  font-family: var(--mono);
+  font-size: .58rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+  box-shadow: 0 1px 3px rgba(255,59,48,.35);
+}
+.compact .cal-now-badge { font-size: .54rem; padding: 1px 3px; }
+.cal-now-bar {
+  position: absolute;
+  left: calc(var(--cal-gutter) - 3px);
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: #FF3B30;
+  box-shadow: 0 0 0 1px rgba(255,59,48,.16);
+}
+.cal-now-bar::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FF3B30;
+  transform: translateY(-50%);
+}
 .cal-blue { background: #E6F0FF; border-color: #2563EB; color: #163C8C; }
 .cal-green { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
 .cal-amber { background: #FEF3C7; border-color: #D97706; color: #78350F; }
@@ -1454,6 +1579,7 @@ const TOOL_CATEGORIES = [
 
 const app = document.querySelector("#app");
 let lastScreen = "";
+let lastCalNow = 0;
 let previousRun = null;
 let audioCtx = null;
 let state = freshState();
@@ -1568,15 +1694,146 @@ function getTodoItems() {
   return items;
 }
 
-function getCalendarRows() {
-  return [
-    ["10:00 AM", state.taVisited ? ["cal-green", "✓ TA Marcus Office Hours"] : state.now < 165 ? ["cal-blue", "TA Marcus Office Hours (BioHall 204)"] : ["cal-amber", "TA Office Hours (Ended)"], 90],
-    ["12:30 PM", state.lunch === "with_sam" ? ["cal-green", "✓ Ramen Lunch w/ Sam"] : state.scheduledBoard ? ["cal-purple", "Styled Focus Block (18 Subtasks)"] : ["cal-amber", "Lunch / Midday Gap"], 240],
-    ["3:00 PM", [state.slidesOutcome === "synced" ? "cal-green" : state.slidesOutcome === "missed" ? "cal-amber" : "cal-blue", "Bio Lab Presentation (" + (state.slidesOutcome === "pending" ? "Hard Cutoff" : state.slidesOutcome.replace("_", " ")) + ")"], 390],
-    ["5:00 PM", [state.linState === "applied_good" ? "cal-green" : "cal-amber", state.linState === "none" || state.linState === "held" ? "Evening Window" : "Prof. Lin Lab Cutoff"], 510],
-    ["6:30 PM", state.dinner === "clean_hour" || state.dinner === "stayed_late" ? ["cal-green", "✓ Sam's Hall Taco Dinner"] : ["cal-purple", state.reorganizedLater ? "Re-planned Night Sprint" : "Evening Study Block"], 600],
-    ["10:00 PM", ["cal-blue", "Lights Out / 8h Exam Sleep Target"], 810]
-  ];
+const CAL_START_MIN = 480; // 8:00 AM in minutes from midnight
+const CAL_TOTAL_HOURS = 16; // 8:00 AM -> 12:00 AM
+
+function calHourLabel(h24) {
+  const suf = h24 >= 12 ? "PM" : "AM";
+  const h12 = h24 === 0 ? 12 : h24 > 12 ? h24 - 12 : h24;
+  return h12 + " " + suf;
+}
+
+function getCalendarTimelineEvents() {
+  const curAbs = 510 + state.now;
+  const events = [];
+  if (state.scheduledBoard) {
+    events.push([540, 595, "cal-purple", "Slide Prep: Section 3"]);
+    events.push([
+      600,
+      660,
+      state.taVisited ? "cal-green" : state.now < 165 ? "cal-blue" : "cal-amber",
+      state.taVisited ? "✓ TA Marcus Office Hours" : state.now < 165 ? "TA Marcus Office Hours (BioHall 204)" : "TA Office Hours (Ended)"
+    ]);
+    events.push([665, 745, "cal-purple", "Mapped Focus: Bio Ch. 6–7"]);
+    events.push([
+      750,
+      810,
+      state.lunch === "with_sam" ? "cal-green" : "cal-purple",
+      state.lunch === "with_sam" ? "✓ Ramen Lunch w/ Sam" : "Styled Focus Block (18 Subtasks)"
+    ]);
+    events.push([815, 895, "cal-purple", "Pre-Seminar Polish Block"]);
+    events.push([
+      900,
+      950,
+      state.slidesOutcome === "synced" ? "cal-green" : state.slidesOutcome === "missed" ? "cal-amber" : "cal-blue",
+      "Bio Lab Presentation (" + (state.slidesOutcome === "pending" ? "Hard Cutoff" : state.slidesOutcome.replace("_", " ")) + ")"
+    ]);
+    events.push([
+      1020,
+      1065,
+      state.linState === "applied_good" ? "cal-green" : state.linState === "missed" ? "cal-amber" : "cal-purple",
+      state.linState === "none" || state.linState === "held" ? "Evening Study Buffer" : "Prof. Lin Lab Cutoff"
+    ]);
+    events.push([
+      1110,
+      state.dinner === "stayed_late" ? 1215 : 1170,
+      state.dinner === "clean_hour" || state.dinner === "stayed_late" ? "cal-green" : "cal-purple",
+      state.dinner === "clean_hour" || state.dinner === "stayed_late"
+        ? "✓ Sam's Hall Taco Dinner"
+        : state.reorganizedLater ? "Re-planned Night Sprint" : "Evening Study Block"
+    ]);
+    if (state.quizzedWithDevon) {
+      const qStart = state.dinner === "stayed_late" ? 1215 : 1170;
+      events.push([qStart, qStart + 55, "cal-green", "✓ Bio 204 Quiz w/ Devon"]);
+    }
+    if (state.reorganizedLater) {
+      const rStart = state.quizzedWithDevon ? (state.dinner === "stayed_late" ? 1272 : 1230) : 1235;
+      events.push([rStart, 1312, "cal-purple", "Reorganized Midterm Study Sprint"]);
+    }
+    events.push([1320, 1380, "cal-blue", "Lights Out / 8h Exam Sleep Target"]);
+  } else {
+    if (state.choresDone) {
+      events.push([540, 575, "cal-green", "✓ Elena Flyer & Quick Tasks"]);
+    }
+    if (state.taVisited) {
+      events.push([600, 655, "cal-green", "✓ TA Marcus Office Hours"]);
+    }
+    if (state.slidesProgress > 0 && state.slidesOutcome === "pending") {
+      events.push([665, 745, "cal-blue", "Bio Lab Section 3 Draft"]);
+    }
+    if (state.lunch === "with_sam") {
+      events.push([750, 785, "cal-green", "✓ Ramen Lunch w/ Sam"]);
+    } else if (state.lunch === "snack") {
+      events.push([750, 765, "cal-amber", "Desk Coffee & Snack"]);
+    }
+    if (state.slidesOutcome !== "pending") {
+      events.push([
+        900,
+        950,
+        state.slidesOutcome === "synced" ? "cal-green" : "cal-amber",
+        "Bio Lab Presentation (" + state.slidesOutcome.replace("_", " ") + ")"
+      ]);
+    }
+    if (state.linState === "applied_good" || state.linState === "applied_rush") {
+      events.push([1020, 1055, "cal-green", "✓ Sent Prof. Lin Pitch"]);
+    }
+    if (state.afternoonBreak) {
+      events.push([990, 1025, "cal-green", "✓ Fresh-Air Walk Reset"]);
+    }
+    if (state.dinner === "clean_hour" || state.dinner === "stayed_late") {
+      events.push([1110, state.dinner === "stayed_late" ? 1215 : 1170, "cal-green", "✓ Sam's Hall Taco Dinner"]);
+    }
+    if (state.quizzedWithDevon) {
+      const qStart = state.dinner === "stayed_late" ? 1215 : 1170;
+      events.push([qStart, qStart + 55, "cal-green", "✓ Bio 204 Quiz w/ Devon"]);
+    }
+    if (state.reorganizedLater) {
+      const rStart = state.quizzedWithDevon ? (state.dinner === "stayed_late" ? 1272 : 1230) : 1235;
+      events.push([rStart, 1312, "cal-purple", "Reorganized Midterm Study Sprint"]);
+    } else if (state.studyDepth > 0 || state.passiveMins > 0) {
+      events.push([1230, 1280, "cal-blue", state.studyDepth > 0 ? "✓ Bio 204 Cold Recall" : "Bio 204 Reading"]);
+    }
+  }
+  return events.map(([start, end, cls, lbl]) => ({
+    start,
+    end,
+    cls,
+    lbl,
+    past: curAbs >= end
+  }));
+}
+
+function calTopCalc(absMin) {
+  const clamped = Math.max(0, Math.min(CAL_TOTAL_HOURS * 60 - 4, absMin - CAL_START_MIN));
+  return "calc(" + (clamped / 60).toFixed(4) + " * var(--cal-hour-h))";
+}
+
+function renderCalendarTimeline(compact = false, prevNowMins = state.now) {
+  const curAbs = 510 + state.now;
+  const prevAbs = 510 + prevNowMins;
+  const hoursHtml = Array.from({ length: CAL_TOTAL_HOURS }, (_, idx) => {
+    const hourAbs = (8 + idx) * 60;
+    const hideLbl = Math.abs(hourAbs - curAbs) <= 18;
+    return '<div class="cal-hour-row"><span class="cal-hour-lbl"' + (hideLbl ? ' style="visibility:hidden"' : '') + '>' + calHourLabel(8 + idx) + '</span><div class="cal-hour-line"></div></div>';
+  }).join("");
+  const calEvents = getCalendarTimelineEvents();
+  const eventsHtml = calEvents.length
+    ? calEvents.map(ev => {
+      const top = calTopCalc(ev.start);
+      const hrs = Math.max(0.45, (ev.end - ev.start) / 60);
+      return '<div class="cal-ev ' + ev.cls + (ev.past ? " is-past" : "") + '" style="top:' + top + ';height:calc(' + hrs.toFixed(4) + ' * var(--cal-hour-h) - 2px)" title="' + esc(ev.lbl) + '">'
+        + '<span class="cal-ev-title">' + esc(ev.lbl) + '</span></div>';
+    }).join("")
+    : '<div class="cal-empty-hint">Blank Tuesday — fill it in now, or leave it blank and let real choices log themselves as you go.</div>';
+  const badgeTxt = fmtClock(state.now).replace(" AM", "a").replace(" PM", "p");
+  const nowLineHtml = '<div class="cal-now-line" data-cal-now="' + curAbs + '" style="top:' + calTopCalc(prevAbs) + '">'
+    + '<span class="cal-now-badge">' + badgeTxt + '</span><div class="cal-now-bar"></div></div>';
+  return '<div class="cal-timeline-scroll' + (compact ? " compact" : "") + '">'
+    + '<div class="cal-timeline">'
+    + hoursHtml
+    + '<div class="cal-events">' + eventsHtml + '</div>'
+    + nowLineHtml
+    + '</div></div>';
 }
 
 function sleepLabel() { return state.now <= 810 ? "10:00 PM" : fmtClock(state.now); }
@@ -1875,7 +2132,7 @@ function getAppActions(appId) {
     }
   } else if (appId === "calendar") {
     if (!state.scheduledBoard && state.now < 210) {
-      actions.push(["do", "plan_board", "Map & color-code your whole Tuesday schedule", "Break tasks into clean blocks so nothing sneaks up on you.", "20m", false]);
+      actions.push(["do", "plan_board", "Fill & color-code your whole Tuesday schedule", "Turn your empty calendar into color-coded time blocks & 18 subtasks.", "30m", false]);
     }
     if (state.now >= 240 && state.now < 315 && state.lunch === "none") {
       actions.push(["jump-phone", "sam", "Check Sam's 12:30 ramen text on Phone →", "Respond to Sam's lunch invite.", "Messages", true]);
@@ -2005,8 +2262,8 @@ function executeActionId(id) {
   switch (id) {
     case "plan_board":
       state.scheduledBoard = true;
-      state.toast = "📅 Calendar blocks color-coded and 18 subtasks mapped out.";
-      advanceDay(20, false);
+      state.toast = "📅 Blank calendar filled with color-coded blocks and 18 subtasks (-30m).";
+      advanceDay(30, false);
       break;
     case "chores_elena":
       state.choresDone = true;
@@ -2249,11 +2506,7 @@ function renderMacApp() {
       break;
     }
     case "calendar": {
-      bodyHtml = '<div class="cal-grid">'
-        + getCalendarRows().map(([t, [cls, lbl]]) =>
-          '<div class="cal-row"><span class="cal-time">' + t + '</span><div class="cal-slot ' + cls + '">' + lbl + '</div></div>'
-        ).join("")
-        + '</div>';
+      bodyHtml = renderCalendarTimeline(false, lastCalNow);
       break;
     }
     case "slides": {
@@ -2350,8 +2603,12 @@ function renderPhone() {
   const doneTodos = todos.filter(([d]) => d).length;
 
   if (state.phoneApp === "home") {
-    const calRows = getCalendarRows();
-    const nextBlock = calRows.find(([, , mins]) => mins >= state.now) || calRows[calRows.length - 1];
+    const calEvents = getCalendarTimelineEvents();
+    const nextEv = calEvents.find(ev => ev.end > 510 + state.now);
+    const calTileSub = !calEvents.length ? "Blank today"
+      : nextEv && nextEv.start <= 510 + state.now ? "Now: " + fmtClock(Math.max(0, nextEv.start - 510))
+      : nextEv ? fmtClock(Math.max(0, nextEv.start - 510)) + " next"
+      : calEvents.length + " logged today";
     const msgBadge = state.lockbox
       ? '<span class="ios-tile-badge muted">🔒</span>'
       : unreadTotal > 0 ? '<span class="ios-tile-badge">' + unreadTotal + '</span>' : '';
@@ -2373,7 +2630,7 @@ function renderPhone() {
         + '<button type="button" class="ios-app-tile" data-action="set-phone-app" data-value="messages">' + msgBadge + '<span class="ios-tile-ico" style="background:#DCFCE7">💬</span><span class="ios-tile-name">Messages</span><span class="ios-tile-sub">' + esc(msgSub) + '</span></button>'
         + '<button type="button" class="ios-app-tile" data-action="set-phone-app" data-value="timer"><span class="ios-tile-ico" style="background:#FFE4DC">⏱</span><span class="ios-tile-name">Study Timer</span><span class="ios-tile-sub">' + esc(timerSub) + '</span></button>'
         + '<button type="button" class="ios-app-tile" data-action="set-phone-app" data-value="todo"><span class="ios-tile-ico" style="background:#DBEAFE">☑</span><span class="ios-tile-name">To-Do List</span><span class="ios-tile-sub">' + doneTodos + ' / ' + todos.length + ' checked</span></button>'
-        + '<button type="button" class="ios-app-tile" data-action="set-phone-app" data-value="calendar"><span class="ios-tile-ico" style="background:#FEF3C7">📅</span><span class="ios-tile-name">Calendar</span><span class="ios-tile-sub">' + esc(nextBlock[0]) + ' next</span></button>'
+        + '<button type="button" class="ios-app-tile" data-action="set-phone-app" data-value="calendar"><span class="ios-tile-ico" style="background:#FEF3C7">📅</span><span class="ios-tile-name">Calendar</span><span class="ios-tile-sub">' + esc(calTileSub) + '</span></button>'
         + '</div>'
         + '</div>',
       dock: '<div class="ios-bottom">' + tabBar + '</div>'
@@ -2448,7 +2705,7 @@ function renderPhone() {
   if (state.phoneApp === "calendar") {
     const calActs = [];
     if (!state.scheduledBoard && state.now < 210) {
-      calActs.push(["do", "plan_board", "Color-code whole Tuesday schedule (20m)", false]);
+      calActs.push(["do", "plan_board", "Fill & color-code Tuesday schedule (30m)", false]);
     } else if (state.now >= 240 && state.now < 315 && state.lunch === "none") {
       calActs.push(["jump-phone", "sam", "Open Sam's lunch text in Messages →", false]);
     } else if (state.now >= 540 && state.now < 675 && state.dinner === "pending") {
@@ -2460,11 +2717,8 @@ function renderPhone() {
       main: '<div class="ios-chat-wrap">'
         + '<div class="ios-chat-head"><button type="button" class="ios-back-btn" data-action="set-phone-app" data-value="home">‹ Home</button><span>Today · Agenda</span><span style="width:44px"></span></div>'
         + '<div class="ios-app-wrap">'
-        + '<div class="cal-grid">'
-        + getCalendarRows().map(([t, [cls, lbl]]) =>
-          '<div class="cal-row" style="grid-template-columns:52px minmax(0,1fr);font-size:.7rem"><span class="cal-time">' + t + '</span><div class="cal-slot ' + cls + '" style="font-size:.7rem;padding:4px 7px">' + lbl + '</div></div>'
-        ).join("")
-        + '</div></div></div>',
+        + renderCalendarTimeline(true, lastCalNow)
+        + '</div></div>',
       dock: '<div class="ios-bottom">' + phoneActionButtons(calActs) + tabBar + '</div>'
     };
   }
@@ -2710,7 +2964,7 @@ function evaluateOutcomes() {
     + " · Sam: " + (state.lunch === "with_sam" && state.dinner !== "skipped" ? "shared meals" : state.lunch === "skipped" && state.dinner === "skipped" ? "brushed off all day" : "caught up once")
     + " · Devon: " + (devonQuizzed ? "quizzed together" : state.devonClipWatched ? "clip detour" : "mostly quiet") + ".";
 
-  const calScore = state.scheduledBoard ? 100 : state.reorganizedLater ? 90 : 75;
+  const calScore = state.scheduledBoard ? 100 : state.reorganizedLater ? 85 : 55;
   const todoItems = getTodoItems();
   const todoCount = todoItems.filter(([done]) => done).length;
   const todoTotal = todoItems.length;
@@ -2726,12 +2980,12 @@ function evaluateOutcomes() {
         name: "CALENDAR",
         score: calScore,
         color: "var(--sun)",
-        tag: state.scheduledBoard ? "18 subtasks styled" : state.reorganizedLater ? "Evening re-planned" : "Basic blocks",
+        tag: state.scheduledBoard ? "Full grid + 18 subtasks" : state.reorganizedLater ? "Evening re-planned" : "Left morning blank",
         note: state.scheduledBoard
-          ? "Celebrated 100% for color-coding your morning—never warning you that 20 minutes vanished before any real work started."
+          ? "Celebrated 100% for filling your empty grid with color-coded blocks—never warning you that 30 minutes vanished before real work started."
           : state.reorganizedLater
-          ? "Gave 90% for tidying evening blocks when stressed—mistaking prettier scheduling for progress."
-          : "Scored 75% just for holding time blocks on the grid, blind to your energy or interruptions."
+          ? "Gave 85% for building evening blocks when stressed—mistaking prettier scheduling for progress."
+          : "Docked you to 55% simply for leaving your morning grid unscheduled—completely blind to how well you handled the day."
       },
       {
         name: "TO-DO LIST",
@@ -3266,6 +3520,7 @@ function handleAction(action, value) {
       }
       playCue("click");
       state = freshState();
+      lastCalNow = 0;
       state.soundOn = keepSound;
       if (action === "replay") {
         state.tourStep = 0;
@@ -3276,6 +3531,24 @@ function handleAction(action, value) {
       break;
     }
   }
+}
+
+function syncCalendarScrollAndLine() {
+  const calScrolls = [...app.querySelectorAll(".cal-timeline-scroll")];
+  calScrolls.forEach(box => {
+    const line = box.querySelector(".cal-now-line");
+    if (!line) return;
+    const targetAbs = Number(line.dataset.calNow || (510 + state.now));
+    const hourH = parseFloat(getComputedStyle(box).getPropertyValue("--cal-hour-h")) || 30;
+    const clampedMin = Math.max(0, Math.min(CAL_TOTAL_HOURS * 60 - 4, targetAbs - CAL_START_MIN));
+    const targetPx = (clampedMin / 60) * hourH;
+    if (lastCalNow !== state.now) {
+      line.offsetHeight;
+      line.style.top = calTopCalc(targetAbs);
+    }
+    box.scrollTop = Math.max(0, targetPx - box.clientHeight * 0.36);
+  });
+  lastCalNow = state.now;
 }
 
 function render(action = "", value = "") {
@@ -3301,6 +3574,7 @@ function render(action = "", value = "") {
     debrief: renderDebrief
   };
   app.innerHTML = views[state.scene]();
+  syncCalendarScrollAndLine();
 
   if (!action) return;
   const sameBtn = !changed && [...app.querySelectorAll("button[data-action]")].find(

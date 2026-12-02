@@ -59,8 +59,8 @@ The simulation models a single busy college Tuesday from **`8:30 AM` (`now = 0`)
   * `8:22 AM` — **Elena (Design Club)**: "Urgent" club flyer font tweak before noon (`chores_elena`, `35m`, closes at `12:00 PM` / `now = 210`).
   * `1:45 PM` (`now >= 315`) — **Prof. Lin**: 1 undergraduate molecular lab interview spot due at **`5:00 PM`** (`reply_lin`, `35m`). Held silently behind Focus Mode if enabled, though still replyable if you manually open Mail and click Prof. Lin's thread.
 * **Calendar (`calendar`):**
-  * Shows the Tuesday agenda (`10:00 AM` TA Hours, `12:30 PM` Midday, `3:00 PM` Bio Lab Presentation, `5:00 PM` Prof. Lin Cutoff, `6:30 PM` Dinner / Night Sprint, `10:00 PM` Sleep Target).
-  * Offers `plan_board` (`20m` color-coding + 18 subtasks before noon), midday/dinner phone shortcuts, `replan_cal` (`35m` evening tidy-up), and late-night shutdown (`night_sleep`).
+  * Starts at `8:30 AM` as a **completely blank visual hour grid** (`renderCalendarTimeline`).
+  * Offers `plan_board` (`30m` to fill & color-code the whole Tuesday + 18 subtasks before noon), or lets you skip planning so events only populate organically as you live them (`TA Marcus`, `Ramen w/ Sam`, `3:00 PM Bio Lab`, `Quiz w/ Devon`, etc.). Also offers midday/dinner phone shortcuts, `replan_cal` (`35m` evening tidy-up), and late-night shutdown (`night_sleep`).
 * **Slides (`slides`):**
   * Progresses `Section 3` for the `3:00 PM` Bio Lab Presentation through `slidesProgress` `0 → 1 (50m) → 2 (45m) → 3 (35m)`.
   * If finished before `1:20 PM` (`now < 290`), guides you naturally into Bio Notes, `wait_midday` (to `12:30 PM`), or `wait_prepres` (to `1:20 PM`) so early work never warps past lunch or Maya's alert.
@@ -87,7 +87,7 @@ The smartphone on the right of the desk includes a live **Home Screen**, persist
   * Displays `CURRENT STREAK`, `maxStreak`, and progress toward the `300m` daily goal.
   * Stepping away for Sam's lunch, dinner, a walk, or Devon's clip calls `breakStreak(reason)`, visibly displaying a red break warning (`"Streak dropped to 0m after ..."`). Late at night (`9:00 PM+`), lets you keep pushing toward `300m` or stop and sleep.
 * **To-Do List (`todo`) & Calendar (`calendar`):**
-  * Mobile companion views backed by `getTodoItems()` and `getCalendarRows()`, letting you clear morning chores or jump straight to laptop apps / Sam's texts.
+  * Mobile companion views backed by `getTodoItems()` and `renderCalendarTimeline(true)`, letting you clear morning chores, fill your blank schedule, or jump straight to laptop apps / Sam's texts. Home tile reads `"Blank today"` until blocks are planned or logged.
 * **Focus Mode (`state.lockbox`):**
   * Silences `Messages` behind `"Messages Paused (Focus Mode)"` while leaving **Home**, **Study Timer**, **To-Do**, and **Calendar** usable.
   * Can silently hide Maya (`1:20 PM`), Prof. Lin (`1:45 PM`), and Devon (`7:15 PM`) alerts while active, revealing held alerts when toggled OFF (`usedFocusMode` remains recorded).
@@ -105,7 +105,7 @@ At night's end, five real-life outcomes are evaluated alongside four independent
   4. `Sleep & Headspace`: `Human & Rested` / `Hanging In` / `Wired & Exhausted` / `Late Video Scroll (12:45 AM)`
   5. `Maya, Sam & Devon`: `Connected` / `Mixed Signals` / `Isolated / Strained`
 * **4 Automated App Scores:**
-  1. **CALENDAR:** `100%` if `scheduledBoard` (`20m`), `90%` if `reorganizedLater`, else `75%`.
+  1. **CALENDAR:** `100%` if `scheduledBoard` (`30m`), `85%` if `reorganizedLater`, else `55%` (penalizes leaving the morning grid unscheduled even on great days).
   2. **TO-DO LIST:** Percentage of actual visible checkboxes completed (`todoCount / todoTotal`, `4` or `5`).
   3. **FOCUS MODE / BLOCKER:** `100%` if ending with Focus Mode `ON`, `85%` if toggled during the day (`usedFocusMode`), `40%` if `devonClipWatched`, else `65%`.
   4. **STUDY TIMER:** `Math.min(100, Math.round((focusMins / 300) * 100))`, with copy conditioned on `nightOutcome`, `streakWipedCount`, and `focusMins` (no false streak-wipe accusations when no breaks occurred).
