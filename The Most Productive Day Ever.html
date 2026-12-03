@@ -70,7 +70,7 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   width: min(1140px, calc(100% - 28px));
   margin: 0 auto;
   min-height: 100svh;
-  padding: clamp(12px, 2vh, 22px) 0 42px;
+  padding: clamp(18px, 2.8vh, 30px) 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: center;
@@ -1334,29 +1334,46 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .ios-lock-screen p { font-size: .75rem; color: #C7D2FE; }
 
 /* Ending & App Verdict */
-.ending-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.end-tile {
-  padding: 12px 14px;
-  border-radius: 11px;
+.reveal-card { width: 100%; }
+.reveal-body { padding: clamp(20px, 3vw, 30px); display: grid; gap: 22px; background: #FFFDF8; }
+.reveal-hero { display: grid; gap: 8px; padding-bottom: 16px; border-bottom: 2px dashed #E2D8C3; }
+.reveal-hero h1 { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 800; line-height: 1.12; max-width: 34ch; }
+.reveal-hero p { font-size: .98rem; color: #2D323B; max-width: 68ch; }
+.reveal-split { display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); gap: 18px; align-items: stretch; }
+.reveal-col {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
   border: var(--border);
-  background: #FFFDF8;
+  background: #FAF4E6;
+}
+.reveal-col-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.reveal-col-sub { font-family: var(--mono); font-size: .71rem; color: var(--muted); font-weight: 700; }
+.ending-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; align-content: start; }
+.end-tile {
+  padding: 11px 13px;
+  border-radius: 11px;
+  border: 1.5px solid #16181D;
+  background: #FFFFFF;
   display: grid;
   gap: 4px;
 }
 .end-tile-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.end-tile-top strong { font-size: .92rem; }
 .end-badge {
   padding: 2px 9px;
   border-radius: 999px;
   border: 1.5px solid #16181D;
   font-family: var(--mono);
-  font-size: .73rem;
+  font-size: .71rem;
   font-weight: 700;
 }
-.end-tile p { font-size: .89rem; color: var(--muted); }
+.end-tile p { font-size: .84rem; color: var(--muted); line-height: 1.42; }
 
-.score-wrap { max-width: 840px; margin: 0 auto; width: 100%; display: grid; gap: 18px; }
 .verdict-card { max-width: 680px; width: 100%; margin: 0 auto; }
-.verdict-body { padding: clamp(22px, 3.6vw, 34px); display: grid; gap: 16px; }
+.verdict-body { padding: clamp(22px, 3.6vw, 34px); display: grid; gap: 16px; background: #FFFDF8; }
 .verdict-body h1 { font-size: clamp(1.75rem, 3.3vw, 2.35rem); font-weight: 800; line-height: 1.1; }
 .verdict-choices { display: grid; gap: 10px; }
 .verdict-opt {
@@ -1365,7 +1382,7 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   padding: 13px 15px;
   border-radius: 12px;
   border: var(--border);
-  background: #FFFDF8;
+  background: #FFFFFF;
   box-shadow: var(--shadow-sm);
   display: grid;
   gap: 3px;
@@ -1374,24 +1391,32 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .verdict-opt:hover { transform: translate(-1px, -1px); background: var(--cream); }
 .verdict-opt strong { font-size: 1rem; }
 .verdict-opt span { font-size: .88rem; color: var(--muted); }
-.reveal-split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; align-items: start; }
-.reveal-col { display: grid; gap: 10px; align-content: start; }
-.reveal-col-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.reveal-col .ending-cards, .reveal-col .score-grid { grid-template-columns: minmax(0, 1fr); }
-.score-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+.score-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: stretch; }
 .score-tile {
-  padding: 15px;
-  border-radius: 13px;
-  border: var(--border);
-  box-shadow: var(--shadow-sm);
+  padding: 14px;
+  border-radius: 12px;
+  border: 1.5px solid #16181D;
+  box-shadow: 2px 2px 0 #16181D;
   display: grid;
+  grid-template-rows: auto auto 1fr;
   gap: 5px;
+  align-content: start;
 }
 .score-tile-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.score-tile-name { font-family: var(--mono); font-size: .78rem; font-weight: 700; text-transform: uppercase; }
-.score-tile-val { font-family: var(--display); font-size: 2.15rem; font-weight: 800; line-height: 1; }
-.score-tile-tag { font-family: var(--mono); font-size: .75rem; font-weight: 700; }
-.score-tile p { font-size: .88rem; color: #20242C; margin-top: 2px; }
+.score-tile-name { font-family: var(--mono); font-size: .74rem; font-weight: 700; text-transform: uppercase; }
+.score-tile-val { font-family: var(--display); font-size: 2.05rem; font-weight: 800; line-height: 1; }
+.score-tile-tag { font-family: var(--mono); font-size: .72rem; font-weight: 700; opacity: .88; }
+.score-tile p { font-size: .84rem; color: #1E222A; line-height: 1.42; margin-top: 2px; }
+.reveal-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 2px dashed #E2D8C3;
+}
 .compare-box {
   padding: 14px 16px;
   border-radius: 13px;
@@ -1403,29 +1428,109 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .compare-card { padding: 10px 12px; border-radius: 10px; border: 1.5px solid #16181D; background: #FFF; font-size: .88rem; display: grid; gap: 4px; }
 
-/* Exploratory Tool Field Guide */
-.guide-wrap { display: grid; gap: 20px; }
-.guide-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; }
-.guide-head-copy { display: grid; gap: 6px; max-width: 60ch; }
-.guide-head h1 { font-size: clamp(1.95rem, 3.8vw, 2.85rem); font-weight: 800; }
-.guide-head p { color: #2F343D; font-size: 1rem; }
-.guide-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-.filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Exploratory Tool Field Guide (Netflix-Style Shelf + Modal) */
+.guide-wrap { width: 100%; display: grid; gap: 18px; }
+.guide-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 18px;
+}
+.guide-head-copy { display: grid; gap: 6px; justify-items: start; }
+.guide-head h1 { font-size: clamp(1.85rem, 3.3vw, 2.55rem); font-weight: 800; }
+.guide-head p { color: #2F343D; font-size: .96rem; max-width: 58ch; }
+.guide-head-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.guide-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 2px;
+}
+.filter-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.carousel-meta { display: inline-flex; align-items: center; gap: 10px; }
+.carousel-count {
+  font-family: var(--mono);
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.carousel-dots { display: inline-flex; align-items: center; gap: 5px; }
+.carousel-dot {
+  width: 14px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(22,24,29,.2);
+  transition: width .18s ease, background-color .18s ease;
+}
+.carousel-dot.active { width: 24px; background: #16181D; }
 .keycap {
-  padding: 7px 14px;
-  border-radius: 10px;
+  padding: 6px 13px;
+  border-radius: 9px;
   border: var(--border);
   background: var(--surface);
   box-shadow: 2px 2px 0 #16181D;
   font-weight: 700;
-  font-size: .86rem;
+  font-size: .83rem;
   transition: transform .1s ease, background-color .12s ease;
 }
 .keycap:hover { background: var(--cream); transform: translate(-1px, -1px); }
 .keycap[aria-pressed="true"] { background: var(--cobalt); color: #FFFFFF; }
 
-.shelf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 16px; }
+.carousel-shell { position: relative; min-width: 0; }
+.carousel-track {
+  display: flex;
+  justify-content: safe center;
+  align-items: stretch;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 4px;
+  padding: 10px 8px 14px 4px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-paddle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 52px;
+  z-index: 8;
+  border: var(--border);
+  border-radius: 12px;
+  background: rgba(255, 253, 248, .96);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-sm);
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  color: #16181D;
+  transition: opacity .15s ease, transform .12s ease, background-color .12s ease;
+}
+.carousel-paddle.prev { left: -50px; }
+.carousel-paddle.next { right: -50px; }
+.carousel-paddle:hover:not(:disabled) { background: var(--sun); transform: translateY(-50%) scale(1.06); }
+.carousel-paddle.is-edge { opacity: 0; pointer-events: none; }
+.carousel-shell.at-end::after { opacity: 0; }
+.carousel-shell::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 0;
+  bottom: 14px;
+  width: 48px;
+  pointer-events: none;
+  z-index: 4;
+  background: linear-gradient(90deg, rgba(255,249,238,0) 0%, rgba(255,249,238,.86) 100%);
+}
 .tool-card {
+  flex: 0 0 292px;
+  scroll-snap-align: start;
   text-align: left;
   padding: 0;
   border-radius: 15px;
@@ -1435,62 +1540,119 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   overflow: hidden;
   display: grid;
   grid-template-rows: auto 1fr;
-  transition: transform .12s ease, box-shadow .12s ease;
+  transform-origin: center center;
+  transition: transform .16s cubic-bezier(.22, 1, .36, 1), box-shadow .16s ease, border-color .14s ease;
 }
-.tool-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #16181D; }
-.tool-card:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #16181D; }
-.tool-card-top {
+.tool-card:hover {
+  transform: translateY(-5px) scale(1.025);
+  box-shadow: 7px 9px 0 #16181D;
+  z-index: 5;
+}
+.tool-card:active { transform: translateY(-1px) scale(1.0); box-shadow: 2px 2px 0 #16181D; }
+.tool-card.is-selected { border-color: var(--cobalt); box-shadow: 6px 6px 0 var(--cobalt); }
+.tool-poster {
+  padding: 10px 13px 12px;
+  height: 112px;
+  border-bottom: var(--border);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 6px;
+}
+.tool-poster-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 14px;
-  border-bottom: var(--border);
   font-family: var(--mono);
-  font-size: .74rem;
+  font-size: .68rem;
   font-weight: 700;
 }
-.tool-card-body { padding: 15px; display: grid; gap: 10px; align-content: space-between; }
-.tool-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.tool-card h2 { font-size: 1.24rem; font-weight: 800; }
-.tool-badge-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
+.tool-poster-tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.78);
   border: 1.5px solid #16181D;
-  background: #FFFDF8;
+}
+.tool-poster-art {
   display: grid;
   place-items: center;
-  flex: none;
 }
-.tool-hook { font-size: .9rem; color: var(--muted); line-height: 1.45; }
-.mini-apps { display: flex; flex-wrap: wrap; gap: 5px; }
+.tool-badge-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
+  border: 2px solid #16181D;
+  background: #FFFDF8;
+  box-shadow: 2px 2px 0 #16181D;
+  display: grid;
+  place-items: center;
+}
+.tool-card-body {
+  padding: 13px 14px 14px;
+  display: grid;
+  grid-template-rows: 46px 42px 48px 1fr;
+  gap: 8px;
+  align-content: start;
+}
+.tool-card h2 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.18;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  align-self: start;
+}
+.tool-hook {
+  font-size: .84rem;
+  color: var(--muted);
+  line-height: 1.42;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mini-apps { display: flex; flex-wrap: wrap; gap: 5px; align-content: start; }
 .mini-app {
-  padding: 3px 8px;
+  padding: 2px 7px;
   border-radius: 6px;
   border: 1.5px solid #16181D;
   background: #FFF9EE;
-  font-size: .76rem;
+  font-size: .7rem;
   font-weight: 700;
+  white-space: nowrap;
 }
 .tool-card-foot {
+  align-self: end;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding-top: 8px;
   border-top: 1.5px dashed #CFC6B2;
-  font-size: .82rem;
+  font-size: .78rem;
   font-weight: 700;
 }
 
-/* Spotlight Detail Window */
-.spot-wrap { max-width: 840px; margin: 0 auto; width: 100%; display: grid; gap: 16px; }
-.spot-body { padding: clamp(18px, 3vw, 28px); display: grid; gap: 18px; }
+/* Netflix Spotlight Detail Modal */
+.spot-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(22, 24, 29, .48);
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  overflow-y: auto;
+}
+.spot-modal { max-width: 820px; width: 100%; max-height: 92svh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.spot-body { padding: clamp(18px, 3vw, 26px); display: grid; gap: 15px; background: #FFFDF8; overflow-y: auto; }
 .spot-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
-.spot-head h1 { font-size: clamp(1.75rem, 3.4vw, 2.4rem); font-weight: 800; }
-.spot-target { font-size: 1.02rem; color: #2B303A; margin-top: 6px; max-width: 56ch; }
+.spot-head h2 { font-size: clamp(1.5rem, 2.8vw, 2.05rem); font-weight: 800; }
+.spot-target { font-size: .98rem; color: #2B303A; margin-top: 5px; max-width: 60ch; }
 .spot-icon-lg {
-  width: 64px;
-  height: 64px;
+  width: 58px;
+  height: 58px;
   border-radius: 14px;
   border: var(--border);
   box-shadow: var(--shadow-sm);
@@ -1499,31 +1661,37 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   flex: none;
 }
 .pc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.pc-card { padding: 15px; border-radius: 12px; border: var(--border); display: grid; gap: 8px; align-content: start; }
-.pc-card h3 { font-size: .92rem; font-family: var(--mono); text-transform: uppercase; }
-.pc-card ul { padding-left: 18px; display: grid; gap: 7px; font-size: .93rem; }
+.pc-card { padding: 14px 15px; border-radius: 12px; border: var(--border); display: grid; gap: 8px; align-content: start; }
+.pc-card h3 { font-size: .88rem; font-family: var(--mono); text-transform: uppercase; }
+.pc-card ul { padding-left: 18px; display: grid; gap: 6px; font-size: .9rem; }
 .reality-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.reality-pill { padding: 12px 14px; border-radius: 11px; border: var(--border); background: #FFFDF8; display: grid; gap: 3px; }
-.reality-pill span { font-family: var(--mono); font-size: .74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-.reality-pill strong { font-size: .96rem; }
-.study-panel { padding: 16px; border-radius: 13px; border: var(--border); background: var(--cream); display: grid; gap: 12px; }
+.reality-pill { padding: 11px 14px; border-radius: 11px; border: var(--border); background: #FFFFFF; display: grid; gap: 3px; }
+.reality-pill span { font-family: var(--mono); font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+.reality-pill strong { font-size: .94rem; }
+.study-panel { padding: 15px 16px; border-radius: 13px; border: var(--border); background: var(--cream); display: grid; gap: 11px; }
 .study-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 .study-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .stat-card { padding: 12px 14px; border-radius: 10px; border: var(--border); background: #FFFFFF; display: grid; gap: 3px; }
-.stat-card strong { font-family: var(--display); font-size: 1.55rem; font-weight: 800; line-height: 1.1; }
-.stat-card span { font-size: .85rem; color: var(--muted); }
+.stat-card strong { font-family: var(--display); font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
+.stat-card span { font-size: .84rem; color: var(--muted); }
 .bar-rows { display: grid; gap: 9px; }
 .bar-row { display: grid; grid-template-columns: 185px minmax(80px, 1fr) auto; align-items: center; gap: 10px; font-size: .88rem; }
 .bar-track { height: 14px; border-radius: 999px; border: 1.5px solid #16181D; background: #FFF; overflow: hidden; }
 .bar-fill { height: 100%; background: var(--cobalt); transition: width .25s ease; }
 .bar-fill.soft { background: var(--coral); }
 
-/* Debrief */
-.debrief-wrap { max-width: 900px; margin: 0 auto; width: 100%; display: grid; gap: 20px; }
-.debrief-head { display: grid; gap: 8px; }
-.debrief-head h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; }
-.debrief-head p { font-size: 1.04rem; color: #2E333D; max-width: 62ch; }
-.takeaway-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+/* Debrief / Main Takeaway */
+.debrief-wrap { width: 100%; display: grid; gap: 18px; }
+.debrief-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px;
+}
+.debrief-head-copy { display: grid; gap: 7px; max-width: 64ch; justify-items: start; }
+.debrief-head h1 { font-size: clamp(1.85rem, 3.4vw, 2.55rem); font-weight: 800; }
+.debrief-head p { font-size: .98rem; color: #2E333D; }
+.takeaway-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
 .tk-card {
   border-radius: 14px;
   border: var(--border);
@@ -1533,40 +1701,54 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   display: grid;
   grid-template-rows: auto 1fr;
 }
-.tk-head { padding: 9px 14px; border-bottom: var(--border); font-family: var(--mono); font-size: .75rem; font-weight: 700; }
+.tk-head { padding: 9px 14px; border-bottom: var(--border); font-family: var(--mono); font-size: .74rem; font-weight: 700; }
 .tk-body { padding: 15px; display: grid; gap: 7px; align-content: start; }
-.tk-body h2 { font-size: 1.2rem; font-weight: 800; }
-.tk-body p { font-size: .91rem; color: #313640; }
-.reset-box { padding: 20px; display: grid; gap: 14px; }
-.pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.tk-body h2 { font-size: 1.15rem; font-weight: 800; }
+.tk-body p { font-size: .89rem; color: #313640; line-height: 1.48; }
+.reset-box { padding: clamp(18px, 2.8vw, 24px); display: grid; gap: 14px; background: #FFFDF8; }
+.reset-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 18px; align-items: start; }
+.reset-pickers { display: grid; gap: 14px; }
+.reset-q { display: grid; gap: 8px; }
+.reset-q-label { font-weight: 700; font-size: .9rem; }
+.reset-preview { display: grid; gap: 10px; }
+.pill-group { display: flex; flex-wrap: wrap; gap: 7px; }
 .rule-output {
   padding: 14px 16px;
   border-radius: 11px;
   border: var(--border);
   background: var(--mint);
-  font-size: .98rem;
+  font-size: .95rem;
+  line-height: 1.48;
   font-weight: 500;
 }
 textarea {
   width: 100%;
-  min-height: 78px;
-  padding: 11px 13px;
+  min-height: 82px;
+  padding: 10px 12px;
   border-radius: 10px;
   border: var(--border);
-  background: #FFFDF8;
+  background: #FFFFFF;
+  font-size: .9rem;
   resize: vertical;
 }
 
+@media (max-width: 1260px) {
+  .carousel-paddle.prev { left: 4px; }
+  .carousel-paddle.next { right: 4px; }
+}
 @media (max-width: 920px) {
   .desk-devices { grid-template-columns: minmax(0, 1fr); }
   .macbook { height: 530px; }
   .iphone { height: 560px; max-width: 390px; width: 100%; margin: 0 auto; }
-  .intro-grid, .takeaway-cards, .reveal-split { grid-template-columns: minmax(0, 1fr); }
+  .intro-grid, .takeaway-cards, .reveal-split, .reset-grid, .guide-head, .debrief-head { grid-template-columns: minmax(0, 1fr); }
+  .guide-head-actions { justify-content: flex-start; }
 }
 @media (max-width: 680px) {
   .anchors-strip, .mail-split, .slides-wrap, .ending-cards, .score-grid, .compare-grid, .pc-grid, .reality-pair, .study-stats {
     grid-template-columns: minmax(0, 1fr);
   }
+  .tool-card { flex: 0 0 82%; }
+  .carousel-paddle { width: 36px; font-size: 1.3rem; }
   .mail-list { border-right: 0; border-bottom: 1px solid rgba(0,0,0,.08); padding-right: 0; padding-bottom: 6px; }
   .mac-dock { flex-wrap: wrap; justify-content: center; }
   .bar-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
@@ -3661,20 +3843,24 @@ function renderEnding() {
   return '<section class="desk-wrap anim">'
     + '<div class="desk-topbar"><span class="clock-chip">' + fmtClock(state.now) + '</span>'
     + '<div class="actions">' + compareToggle + btn("Change gut check", "reset-verdict", "", { cls: "btn-sm" }) + btn("Sound: " + (state.soundOn ? "On" : "Off"), "toggle-sound", "", { cls: "btn-sm" }) + '</div></div>'
-    + '<div class="win">'
+    + '<div class="win reveal-card">'
     + '<div class="win-bar" style="background:var(--sun)"><span class="win-dots"><i></i><i></i><i></i></span><span>TUESDAY REVEAL · REAL LIFE VS. APP SCORES</span><span>' + fmtClock(state.now) + '</span></div>'
-    + '<div class="desk-body">'
+    + '<div class="reveal-body">'
+    + '<div class="reveal-hero">'
     + '<h1 data-focus tabindex="-1">' + headline + '</h1>'
-    + '<p style="font-size:.98rem;color:#2A2E37">' + lead + '</p>'
+    + '<p>' + lead + '</p>'
+    + '</div>'
     + compareHtml
     + '<div class="reveal-split">'
-    + '<div class="reveal-col"><div class="reveal-col-head"><span class="sticker" style="background:var(--mint)">WHAT ACTUALLY HAPPENED</span></div><div class="ending-cards">' + realCards + '</div></div>'
-    + '<div class="reveal-col"><div class="reveal-col-head"><span class="sticker" style="background:var(--coral)">WHAT YOUR 4 APPS GRADED</span></div><div class="score-grid">' + appTiles + '</div></div>'
+    + '<div class="reveal-col"><div class="reveal-col-head"><span class="sticker" style="background:var(--mint)">WHAT ACTUALLY HAPPENED</span><span class="reveal-col-sub">5 OUTCOMES</span></div><div class="ending-cards">' + realCards + '</div></div>'
+    + '<div class="reveal-col"><div class="reveal-col-head"><span class="sticker" style="background:var(--coral)">WHAT YOUR 4 APPS GRADED</span><span class="reveal-col-sub">AUTOMATED SCORES</span></div><div class="score-grid">' + appTiles + '</div></div>'
     + '</div>'
-    + '<div class="actions" style="justify-content:space-between">'
-    + btn("Explore the 10-Tool Field Guide →", "go-explorer", "", { cls: "btn-primary" })
-    + btn("Play another run", "replay")
-    + '</div></div></div></section>';
+    + '<div class="reveal-foot">'
+    + '<div class="actions">' + btn("Play another run", "replay") + '</div>'
+    + '<div class="actions">'
+    + btn("Browse 10-Tool Carousel", "go-explorer")
+    + btn("Main Takeaway →", "go-debrief", "", { cls: "btn-primary" })
+    + '</div></div></div></div></section>';
 }
 
 function appTwistHeadline(o) {
@@ -3770,45 +3956,6 @@ function renderStudyPanel(cat) {
 
 function renderExplorer() {
   const ex = state.explorer;
-  if (ex.selectedId) {
-    const idx = TOOL_CATEGORIES.findIndex(c => c.id === ex.selectedId);
-    const cat = TOOL_CATEGORIES[idx >= 0 ? idx : 0];
-    const prev = TOOL_CATEGORIES[(idx - 1 + TOOL_CATEGORIES.length) % TOOL_CATEGORIES.length];
-    const next = TOOL_CATEGORIES[(idx + 1) % TOOL_CATEGORIES.length];
-    const saved = ex.starred.includes(cat.id);
-
-    return '<section class="spot-wrap anim">'
-      + '<div class="actions" style="justify-content:space-between">'
-      + btn("← Back to all 10 tools", "ex-close")
-      + '<div class="actions">'
-      + btn("← " + prev.name.split(" ")[0], "ex-open", prev.id, { cls: "btn-sm" })
-      + btn(next.name.split(" ")[0] + " →", "ex-open", next.id, { cls: "btn-sm" })
-      + btn("Main Takeaway →", "go-debrief", "", { cls: "btn-primary btn-sm" })
-      + '</div></div>'
-      + '<article class="win">'
-      + '<div class="win-bar" style="background:' + cat.color + '"><span class="win-dots"><i></i><i></i><i></i></span><span>' + esc(cat.groupLabel.toUpperCase()) + '</span><span>' + (idx + 1) + ' OF ' + TOOL_CATEGORIES.length + '</span></div>'
-      + '<div class="spot-body">'
-      + '<div class="spot-head">'
-      + '<div><h1 data-focus tabindex="-1">' + esc(cat.name) + '</h1><p class="spot-target">' + esc(cat.target) + '</p></div>'
-      + '<div class="spot-icon-lg" style="background:' + cat.color + '">' + toolIconSvg(cat.id) + '</div>'
-      + '</div>'
-      + '<div class="mini-apps"><span style="font-weight:700;font-size:.86rem;align-self:center;margin-right:4px">Popular apps:</span>' + cat.apps.map(a => '<span class="mini-app">' + esc(a) + '</span>').join("") + '</div>'
-      + '<div class="reality-pair">'
-      + '<div class="reality-pill"><span>Best at</span><strong>' + esc(cat.bestAt) + '</strong></div>'
-      + '<div class="reality-pill"><span>Watch out for</span><strong>' + esc(cat.badAt) + '</strong></div>'
-      + '</div>'
-      + '<div class="pc-grid">'
-      + '<div class="pc-card" style="background:#EAFFF4"><h3>+ Pros</h3><ul>' + cat.pros.map(p => '<li>' + esc(p) + '</li>').join("") + '</ul></div>'
-      + '<div class="pc-card" style="background:#FFF0EC"><h3>- Cons</h3><ul>' + cat.cons.map(c => '<li>' + esc(c) + '</li>').join("") + '</ul></div>'
-      + '</div>'
-      + renderStudyPanel(cat)
-      + '<div class="actions" style="justify-content:space-between">'
-      + btn(saved ? "★ Saved in toolkit" : "☆ Save to toolkit (" + ex.starred.length + "/3)", "ex-star", cat.id, { attrs: ' aria-pressed="' + saved + '"' })
-      + btn("Go to Main Takeaway →", "go-debrief", "", { cls: "btn-cobalt" })
-      + '</div>'
-      + '</div></article></section>';
-  }
-
   const filters = [
     ["all", "All (10)"],
     ["plan", "Planning (4)"],
@@ -3817,6 +3964,8 @@ function renderExplorer() {
     ["learn", "Memory (2)"]
   ];
   const visible = ex.filter === "all" ? TOOL_CATEGORIES : TOOL_CATEGORIES.filter(c => c.group === ex.filter);
+  const selectedIdx = ex.selectedId ? visible.findIndex(c => c.id === ex.selectedId) : -1;
+  const activeCat = selectedIdx >= 0 ? visible[selectedIdx] : null;
 
   const filterBtns = filters.map(([val, lbl]) =>
     '<button type="button" class="keycap" data-action="ex-filter" data-value="' + val + '" aria-pressed="' + (ex.filter === val) + '">' + lbl + '</button>'
@@ -3825,33 +3974,90 @@ function renderExplorer() {
   const cards = visible.map(cat => {
     const visited = ex.explored.includes(cat.id);
     const saved = ex.starred.includes(cat.id);
-    return '<button type="button" class="tool-card" data-action="ex-open" data-value="' + cat.id + '">'
-      + '<div class="tool-card-top" style="background:' + cat.color + '"><span>' + esc(cat.groupLabel.toUpperCase()) + '</span><span>' + (cat.study ? "RESEARCH + PROS/CONS" : "PROS / CONS") + '</span></div>'
+    const isSel = activeCat && activeCat.id === cat.id;
+    const statusPill = saved ? "★ SAVED" : cat.study ? "RESEARCH" : "TRADE-OFF";
+    return '<button type="button" class="tool-card' + (isSel ? " is-selected" : "") + '" data-action="ex-open" data-value="' + cat.id + '">'
+      + '<div class="tool-poster" style="background:' + cat.color + '">'
+      + '<div class="tool-poster-top"><span class="tool-poster-tag">' + esc(cat.groupLabel.toUpperCase()) + '</span><span>' + statusPill + '</span></div>'
+      + '<div class="tool-poster-art"><span class="tool-badge-icon">' + toolIconSvg(cat.id) + '</span></div>'
+      + '</div>'
       + '<div class="tool-card-body">'
-      + '<div class="tool-card-head"><h2>' + esc(cat.name) + '</h2><span class="tool-badge-icon">' + toolIconSvg(cat.id) + '</span></div>'
+      + '<h2>' + esc(cat.name) + '</h2>'
       + '<p class="tool-hook">' + esc(cat.hook) + '</p>'
-      + '<div class="mini-apps">' + cat.apps.map(a => '<span class="mini-app">' + esc(a) + '</span>').join("") + '</div>'
-      + '<div class="tool-card-foot"><span>' + (saved ? "★ Saved" : visited ? "Opened ✓" : "Tap to inspect") + '</span><span>Open →</span></div>'
+      + '<div class="mini-apps">' + cat.apps.slice(0, 3).map(a => '<span class="mini-app">' + esc(a) + '</span>').join("") + '</div>'
+      + '<div class="tool-card-foot"><span>' + (saved ? "★ In toolkit" : visited ? "Explored ✓" : "Quick view") + '</span><span>Inspect ›</span></div>'
       + '</div></button>';
   }).join("");
+
+  let spotHtml = "";
+  if (activeCat) {
+    const prev = visible[(selectedIdx - 1 + visible.length) % visible.length];
+    const next = visible[(selectedIdx + 1) % visible.length];
+    const saved = ex.starred.includes(activeCat.id);
+    spotHtml = '<div class="spot-backdrop" role="dialog" aria-modal="true" aria-label="' + esc(activeCat.name) + '">'
+      + '<article class="win spot-modal anim">'
+      + '<div class="win-bar" style="background:' + activeCat.color + '"><span class="win-dots"><i></i><i></i><i></i></span><span>' + esc(activeCat.groupLabel.toUpperCase()) + ' · ' + (selectedIdx + 1) + ' OF ' + visible.length + '</span>'
+      + '<div class="actions">'
+      + btn("‹ Prev", "ex-open", prev.id, { cls: "btn-sm" })
+      + btn("Next ›", "ex-open", next.id, { cls: "btn-sm" })
+      + btn("Close ×", "ex-close", "", { cls: "btn-sm" })
+      + '</div></div>'
+      + '<div class="spot-body">'
+      + '<div class="spot-head">'
+      + '<div><h2 data-focus tabindex="-1">' + esc(activeCat.name) + '</h2><p class="spot-target">' + esc(activeCat.target) + '</p></div>'
+      + '<div class="spot-icon-lg" style="background:' + activeCat.color + '">' + toolIconSvg(activeCat.id) + '</div>'
+      + '</div>'
+      + '<div class="mini-apps"><span style="font-weight:700;font-size:.86rem;align-self:center;margin-right:4px">Popular apps:</span>' + activeCat.apps.map(a => '<span class="mini-app">' + esc(a) + '</span>').join("") + '</div>'
+      + '<div class="reality-pair">'
+      + '<div class="reality-pill"><span>Best at</span><strong>' + esc(activeCat.bestAt) + '</strong></div>'
+      + '<div class="reality-pill"><span>Watch out for</span><strong>' + esc(activeCat.badAt) + '</strong></div>'
+      + '</div>'
+      + '<div class="pc-grid">'
+      + '<div class="pc-card" style="background:#EAFFF4"><h3>+ Pros</h3><ul>' + activeCat.pros.map(p => '<li>' + esc(p) + '</li>').join("") + '</ul></div>'
+      + '<div class="pc-card" style="background:#FFF0EC"><h3>- Cons</h3><ul>' + activeCat.cons.map(c => '<li>' + esc(c) + '</li>').join("") + '</ul></div>'
+      + '</div>'
+      + renderStudyPanel(activeCat)
+      + '<div class="actions" style="justify-content:space-between">'
+      + btn(saved ? "★ Saved in toolkit" : "☆ Save to toolkit (" + ex.starred.length + "/3)", "ex-star", activeCat.id, { attrs: ' aria-pressed="' + saved + '"' })
+      + btn("Main Takeaway →", "go-debrief", "", { cls: "btn-primary" })
+      + '</div>'
+      + '</div></article></div>';
+  }
+
+  const backActionBtn = state.now > 0
+    ? btn(state.nightOutcome !== "pending" ? "← Back to results" : "← Back to my desk", "resume-desk", "", { cls: "btn-sm" })
+    : state.scene === "explorer" && state.nightOutcome === "pending"
+    ? btn("Play the desk sim", "start", "", { cls: "btn-sm" })
+    : "";
+
+  const dotCount = Math.max(1, Math.ceil(visible.length / 3));
+  const dotsHtml = Array.from({ length: dotCount }, (_, i) =>
+    '<span class="carousel-dot' + (i === 0 ? " active" : "") + '"></span>'
+  ).join("");
 
   return '<section class="guide-wrap anim">'
     + '<header class="guide-head">'
     + '<div class="guide-head-copy">'
     + '<span class="sticker" style="background:var(--sun)">PRODUCTIVITY TOOL FIELD GUIDE</span>'
     + '<h1 data-focus tabindex="-1">Every app solves one thing—and misses something else</h1>'
-    + '<p>Pick any category to compare market-leading tools, real pros and cons, and what studies show.</p>'
+    + '<p>Browse the shelf sideways and click any card to inspect real pros, cons, and research.</p>'
     + '</div>'
-    + '<div class="actions">'
+    + '<div class="guide-head-actions">'
     + '<span class="sticker" style="background:var(--mint)">Explored ' + ex.explored.length + '/10</span>'
-    + btn("Main Takeaway →", "go-debrief", "", { cls: "btn-cobalt" })
+    + backActionBtn
+    + btn("Main Takeaway →", "go-debrief", "", { cls: "btn-primary btn-sm" })
     + '</div>'
     + '</header>'
     + '<div class="guide-controls">'
     + '<div class="filter-row" aria-label="Filter tool categories">' + filterBtns + '</div>'
-    + (state.now > 0 ? btn(state.nightOutcome !== "pending" ? "← Back to results" : "← Back to my desk", "resume-desk", "", { cls: "btn-sm" }) : btn("Play the desk sim", "start", "", { cls: "btn-sm" }))
+    + '<div class="carousel-meta"><span class="carousel-count">' + visible.length + ' tools</span><div class="carousel-dots" aria-hidden="true">' + dotsHtml + '</div></div>'
     + '</div>'
-    + '<div class="shelf-grid">' + cards + '</div>'
+    + '<div class="carousel-shell">'
+    + '<button type="button" class="carousel-paddle prev is-edge" data-action="carousel-step" data-value="-1" aria-label="Scroll carousel left">‹</button>'
+    + '<div class="carousel-track" role="region" aria-label="Tool categories carousel">' + cards + '</div>'
+    + '<button type="button" class="carousel-paddle next" data-action="carousel-step" data-value="1" aria-label="Scroll carousel right">›</button>'
+    + '</div>'
+    + spotHtml
     + '</section>';
 }
 
@@ -3886,9 +4092,16 @@ function renderDebrief() {
 
   return '<section class="debrief-wrap anim">'
     + '<header class="debrief-head">'
+    + '<div class="debrief-head-copy">'
     + '<span class="sticker" style="background:var(--sun)">MAIN TAKEAWAY</span>'
     + '<h1 data-focus tabindex="-1">No productivity tool is a catch-all—keep human judgment in charge</h1>'
     + '<p>' + esc(sub) + '</p>'
+    + '</div>'
+    + '<div class="actions">'
+    + (state.nightOutcome !== "pending" ? btn("← Back to results", "resume-desk", "", { cls: "btn-sm" }) : "")
+    + btn("← Tool Carousel", "go-explorer", "", { cls: "btn-sm" })
+    + btn("Play another run", "replay", "", { cls: "btn-primary btn-sm" })
+    + '</div>'
     + '</header>'
     + '<div class="takeaway-cards">'
     + '<article class="tk-card"><div class="tk-head" style="background:var(--sun)">01 · TRADE-OFFS</div><div class="tk-body"><h2>Every tool fixes one narrow job</h2><p>Calendars beat starting dread, blockers stop scrolling, checklists calm nagging thoughts, and flashcards sharpen memory—yet every tool breaks if forced to manage everything.</p></div></article>'
@@ -3898,16 +4111,18 @@ function renderDebrief() {
     + '<div class="win">'
     + '<div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>MY_TOOLKIT_RULE.TXT</span><span>CUSTOM</span></div>'
     + '<div class="reset-box">'
-    + '<h2 style="font-size:1.35rem">Build your 2-Rule Reset</h2>'
-    + '<div><p style="font-weight:700;margin-bottom:8px;font-size:.92rem">1. Keep one habit a tool genuinely helps with:</p><div class="pill-group">' + jobPills + '</div></div>'
-    + '<div><p style="font-weight:700;margin-bottom:8px;font-size:.92rem">2. Ignore the app score whenever:</p><div class="pill-group">' + boundPills + '</div></div>'
+    + '<h2 style="font-size:1.3rem">Build your 2-Rule Reset</h2>'
+    + '<div class="reset-grid">'
+    + '<div class="reset-pickers">'
+    + '<div class="reset-q"><span class="reset-q-label">1. Keep one habit a tool genuinely helps with:</span><div class="pill-group">' + jobPills + '</div></div>'
+    + '<div class="reset-q"><span class="reset-q-label">2. Ignore the app score whenever:</span><div class="pill-group">' + boundPills + '</div></div>'
+    + '</div>'
+    + '<div class="reset-preview">'
     + '<div class="rule-output">My rule: use tools for <strong>' + jobs[state.debrief.toolJob][1] + '</strong>, and ignore app percentages whenever <strong>' + bounds[state.debrief.boundary][1] + '</strong>.</div>'
     + '<textarea id="reflection-input" aria-label="Optional reflection" placeholder="Optional: write one thing that makes an afternoon feel genuinely good to you...">' + esc(state.debrief.reflection) + '</textarea>'
     + '</div></div>'
-    + '<div class="actions" style="justify-content:space-between">'
-    + btn("← Back to Tool Guide", "go-explorer")
-    + btn("Play another run", "replay", "", { cls: "btn-primary" })
-    + '</div></section>';
+    + '</div></div>'
+    + '</section>';
 }
 
 function handleAction(action, value) {
@@ -4045,6 +4260,10 @@ function handleAction(action, value) {
       break;
     case "ex-filter":
       state.explorer.filter = value;
+      if (value !== "all" && state.explorer.selectedId) {
+        const sel = TOOL_CATEGORIES.find(c => c.id === state.explorer.selectedId);
+        if (sel && sel.group !== value) state.explorer.selectedId = null;
+      }
       playCue("click");
       break;
     case "ex-open":
@@ -4249,8 +4468,7 @@ function syncCalendarScrollAndLine() {
 
 function render(action = "", value = "") {
   const key = state.scene
-    + (state.scene === "ending" ? ":" + (state.helpVerdict || "ask") : "")
-    + (state.scene === "explorer" && state.explorer.selectedId ? ":" + state.explorer.selectedId : "");
+    + (state.scene === "ending" ? ":" + (state.helpVerdict || "ask") : "");
   const changed = key !== lastScreen;
   lastScreen = key;
 
@@ -4258,7 +4476,7 @@ function render(action = "", value = "") {
     document.body.className = "sky-" + dayPhase();
   }
 
-  app.className = "page" + (["apps", "explorer", "debrief"].includes(state.scene) || (state.scene === "ending" && state.helpVerdict) ? " top-align" : "");
+  app.className = "page";
 
   const views = {
     intro: renderIntro,
@@ -4274,33 +4492,88 @@ function render(action = "", value = "") {
     patchDesk(app.firstElementChild, views.desk());
   } else {
     const keepY = !changed && typeof window !== "undefined" ? window.scrollY : 0;
+    const prevTrack = app.querySelector(".carousel-track");
+    const keepCarouselX = !changed && state.scene === "explorer" && action !== "ex-filter" && prevTrack ? prevTrack.scrollLeft : 0;
     app.innerHTML = views[state.scene]();
     if (!changed && app.firstElementChild) {
       app.firstElementChild.classList.remove("anim");
       if (typeof window !== "undefined" && keepY) window.scrollTo(0, keepY);
+      const nextTrack = app.querySelector(".carousel-track");
+      if (nextTrack && keepCarouselX) nextTrack.scrollLeft = keepCarouselX;
+      if (nextTrack && action === "ex-open") {
+        const selCard = nextTrack.querySelector(".tool-card.is-selected");
+        if (selCard) selCard.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+      }
     }
   }
   lastDeskView = state.scene === "desk"
     ? { activeApp: state.activeApp, phoneApp: state.phoneApp, phoneView: state.phoneView }
     : { activeApp: "", phoneApp: "", phoneView: "" };
   syncCalendarScrollAndLine();
+  syncCarouselNav();
 
   if (!action) return;
-  const sameBtn = !changed && [...app.querySelectorAll("button[data-action]")].find(
+  const modalFocus = action === "ex-open" ? app.querySelector(".spot-modal [data-focus]") : null;
+  const sameBtn = !changed && !modalFocus && [...app.querySelectorAll("button[data-action]")].find(
     b => !b.disabled && b.dataset.action === action && (b.dataset.value || "") === value
   );
-  const target = sameBtn || app.querySelector("[data-focus]") || app.querySelector("button");
+  const target = modalFocus || sameBtn || app.querySelector("[data-focus]") || app.querySelector("button");
   if (target) target.focus({ preventScroll: true });
   if (changed && typeof window !== "undefined") window.scrollTo(0, 0);
 }
 
+function syncCarouselNav() {
+  const track = app.querySelector(".carousel-track");
+  if (!track) return;
+  const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+  const prevBtn = app.querySelector('.carousel-paddle.prev');
+  const nextBtn = app.querySelector('.carousel-paddle.next');
+  if (prevBtn) prevBtn.classList.toggle("is-edge", track.scrollLeft <= 6);
+  const atEnd = maxScroll <= 6 || track.scrollLeft >= maxScroll - 6;
+  if (nextBtn) nextBtn.classList.toggle("is-edge", atEnd);
+  const shell = track.closest(".carousel-shell");
+  if (shell) shell.classList.toggle("at-end", atEnd);
+  const dots = [...app.querySelectorAll(".carousel-dot")];
+  if (dots.length) {
+    const idx = maxScroll <= 6 ? 0 : Math.min(dots.length - 1, Math.round((track.scrollLeft / maxScroll) * (dots.length - 1)));
+    dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+  }
+  if (!track.dataset.navBound) {
+    track.dataset.navBound = "1";
+    track.addEventListener("scroll", () => syncCarouselNav(), { passive: true });
+  }
+}
+
 app.addEventListener("click", event => {
+  if (event.target.classList.contains("spot-backdrop")) {
+    handleAction("ex-close", "");
+    render("ex-close", "");
+    return;
+  }
   const control = event.target.closest("button[data-action]");
   if (!control || control.disabled) return;
   const { action, value = "" } = control.dataset;
+  if (action === "carousel-step") {
+    const track = app.querySelector(".carousel-track");
+    if (track) {
+      const step = Math.max(300, Math.round(track.clientWidth * 0.78)) * (Number(value) || 1);
+      track.scrollBy({ left: step, behavior: "smooth" });
+    }
+    playCue("click");
+    return;
+  }
   handleAction(action, value);
   render(action, value);
 });
+
+if (typeof window !== "undefined") {
+  window.addEventListener("keydown", event => {
+    if (event.key === "Escape" && state.scene === "explorer" && state.explorer.selectedId) {
+      handleAction("ex-close", "");
+      render("ex-close", "");
+    }
+  });
+}
 
 app.addEventListener("input", event => {
   if (event.target.id === "reflection-input") {
