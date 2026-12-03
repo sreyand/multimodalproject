@@ -235,7 +235,7 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .cast-row p { color: var(--muted); font-size: .81rem; margin-top: 1px; }
 
 /* Full-Day Desk Stage (Peppy Outer Shell + Realistic macOS Laptop & iOS Phone) */
-.desk-wrap { width: 100%; display: grid; gap: 12px; }
+.desk-wrap { width: 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .desk-topbar {
   display: flex;
   justify-content: space-between;
@@ -269,12 +269,14 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 }
 
 .desk-surface {
+  min-width: 0;
   border: var(--border);
   border-radius: 18px;
   box-shadow: var(--shadow);
   padding: 14px;
   background: linear-gradient(180deg, #E8F3FF 0%, #F6E9D2 44%, #EAD5B5 100%);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   transition: background .5s ease;
 }
@@ -321,12 +323,14 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 
 /* Realistic macOS Laptop Dupe */
 .macbook {
+  min-width: 0;
   background: #1B1D22;
   border-radius: 18px;
   padding: 10px 10px 12px;
   border: 2px solid #111318;
   box-shadow: 0 12px 26px rgba(18, 20, 28, .28);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
   height: 590px;
   gap: 0;
@@ -348,8 +352,10 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   border-radius: 10px;
   overflow: hidden;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
   height: 100%;
+  min-width: 0;
   min-height: 0;
   color: #1D1D1F;
   font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", sans-serif;
@@ -391,7 +397,7 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .is-night .mac-timer-pill { background: rgba(255, 132, 107, .22); color: #FF9A84; }
 .is-night .mac-timer-pill.paused { background: rgba(148, 163, 184, .2); color: #CBD5E1; }
 
-.mac-workspace { padding: 11px 11px 8px; display: grid; grid-template-rows: minmax(0, 1fr); min-height: 0; transition: padding .16s ease; }
+.mac-workspace { padding: 11px 11px 8px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); min-width: 0; min-height: 0; transition: padding .16s ease; }
 .mac-workspace.is-max { padding: 0 0 6px; }
 .mac-appwin {
   background: #FFFFFF;
@@ -400,8 +406,10 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
   box-shadow: 0 8px 20px rgba(0,0,0,.12);
   overflow: hidden;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
   height: 100%;
+  min-width: 0;
   min-height: 0;
 }
 .mac-workspace.is-max .mac-appwin {
@@ -767,7 +775,7 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .is-night .choice-dur { background: #263A63; color: #93C5FD; }
 
 .unread-chip { background: #FFD6C9; color: #5C1808; border-color: #16181D; }
-.desk-blur-target { display: grid; gap: 12px; transition: filter .2s ease; }
+.desk-blur-target { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; transition: filter .2s ease; }
 .desk-blur-target.is-blurred { filter: blur(5px) brightness(.94); pointer-events: none; user-select: none; }
 .tour-backdrop {
   position: fixed;
@@ -1333,6 +1341,32 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .ios-lock-screen strong { font-size: .92rem; }
 .ios-lock-screen p { font-size: .75rem; color: #C7D2FE; }
 
+.ios-loop-card {
+  margin: 8px 10px;
+  padding: 14px 12px;
+  border-radius: 16px;
+  background: linear-gradient(165deg, #161822 0%, #261B38 100%);
+  color: #F8FAFC;
+  border: 1px solid rgba(255,255,255,.14);
+  display: grid;
+  gap: 8px;
+  align-content: center;
+}
+.ios-loop-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: .64rem; color: #FDA4AF; font-weight: 700; }
+.ios-loop-frame {
+  padding: 16px 10px;
+  border-radius: 11px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.1);
+  display: grid;
+  gap: 5px;
+  text-align: center;
+}
+.ios-loop-play { font-size: 1.35rem; line-height: 1; }
+.ios-loop-frame strong { font-size: .81rem; line-height: 1.25; }
+.ios-loop-frame span { font-size: .68rem; color: #CBD5E1; line-height: 1.3; }
+.ios-loop-next { font-size: .67rem; color: #FDE68A; background: rgba(251,191,36,.12); padding: 5px 8px; border-radius: 8px; line-height: 1.3; }
+
 /* Ending & App Verdict */
 .reveal-card { width: 100%; }
 .reveal-body { padding: clamp(20px, 3vw, 30px); display: grid; gap: 22px; background: #FFFDF8; }
@@ -1747,10 +1781,18 @@ textarea {
   .anchors-strip, .mail-split, .slides-wrap, .ending-cards, .score-grid, .compare-grid, .pc-grid, .reality-pair, .study-stats {
     grid-template-columns: minmax(0, 1fr);
   }
+  .desk-surface { padding: 10px; }
+  .desk-toast span { white-space: normal; }
+  .macbook { padding: 7px 7px 9px; height: 520px; }
+  .mac-menubar { padding: 4px 8px; font-size: .69rem; }
+  .mac-menu-left, .mac-menu-right { gap: 6px; }
+  .mac-menu-dim, .mac-menu-right > span:first-of-type { display: none; }
+  .mac-timer-pill { padding: 1px 6px; font-size: .63rem; }
+  .mac-dock { max-width: calc(100% - 12px); overflow-x: auto; gap: 6px; padding: 5px 8px 7px; }
+  .iphone { max-width: 100%; }
   .tool-card { flex: 0 0 82%; }
   .carousel-paddle { width: 36px; font-size: 1.3rem; }
   .mail-list { border-right: 0; border-bottom: 1px solid rgba(0,0,0,.08); padding-right: 0; padding-bottom: 6px; }
-  .mac-dock { flex-wrap: wrap; justify-content: center; }
   .bar-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
 </style>
@@ -1934,7 +1976,7 @@ const TOOL_CATEGORIES = [
     ],
     study: {
       cite: "Roediger & Karpicke, 2006 · Psychological Science",
-      url: "https://psychnet.wustl.edu/memory/wp-content/uploads/2018/04/Roediger-Karpicke-2006_PsychSci.pdf",
+      url: "https://pubmed.ncbi.nlm.nih.gov/16507066/",
       what: "Why are logged study hours misleading? Students spent equal minutes either rereading a passage or testing themselves from memory, then took a surprise quiz later.",
       kind: "recallToggle",
       why: "An hour tracker logs 30 minutes identically either way. Rereading feels smoother right away (which is why cramming feels productive), yet self-testing retains 61% vs. 40% a week later."
@@ -1961,7 +2003,7 @@ const TOOL_CATEGORIES = [
     ],
     study: {
       cite: "Etkin, 2016 · Journal of Consumer Research",
-      url: "https://academic.oup.com/jcr/article-abstract/42/6/967/2359337",
+      url: "https://doi.org/10.1093/jcr/ucv095",
       what: "Across six experiments, some participants wore step counters while walking or tracked how much they read/colored, while others did the exact same activities untracked.",
       kind: "tiles",
       tiles: [
@@ -1992,7 +2034,7 @@ const TOOL_CATEGORIES = [
     ],
     study: {
       cite: "Roediger & Karpicke, 2006 · Psychological Science",
-      url: "https://psychnet.wustl.edu/memory/wp-content/uploads/2018/04/Roediger-Karpicke-2006_PsychSci.pdf",
+      url: "https://pubmed.ncbi.nlm.nih.gov/16507066/",
       what: "Students studied the same reading passage for equal minutes—half by rereading it repeatedly, half by closing the text and recalling what they knew—then got tested 1 week later.",
       kind: "bars",
       rows: [
@@ -2054,12 +2096,26 @@ const TOOL_CATEGORIES = [
   }
 ];
 
+const STORAGE_KEY = "mpde_tuesday_v1";
+const DEBRIEF_JOBS = {
+  concrete: ["Write one specific first step", "naming one small first move on my calendar or list"],
+  filter: ["Mute noisy feeds only", "blocking distracting feeds while leaving real people open"],
+  timer: ["Use timers only to start", "using a timer to start, then pausing whenever I feel drained"],
+  recall: ["End study blocks with recall", "checking what I remember with my notes closed"]
+};
+const DEBRIEF_BOUNDS = {
+  rest: ["I need food or rest", "I need food, sleep, or a real break"],
+  people: ["Someone needs me", "a teammate, friend, or family member needs me"],
+  enough: ["I already got it", "I actually understand the material without hitting an arbitrary minute target"]
+};
+
 const app = document.querySelector("#app");
 let lastScreen = "";
 let lastCalNow = 0;
 let lastDeskView = { activeApp: "", phoneApp: "", phoneView: "" };
 let previousRun = null;
 let audioCtx = null;
+let copiedRule = false;
 let state = freshState();
 
 function freshState() {
@@ -2088,6 +2144,8 @@ function freshState() {
     dinner: "pending", // pending | clean_hour | stayed_late | skipped
     devonClip: "none", // none | pending | watched | ignored
     devonClipWatched: false,
+    clipStage: 0, // 0 none | 1 viewing 0:42 clip inside Loop
+    nightScrollStage: 0, // 0 none | 1 inside late-night Loop feed
     studyMode: "none", // none | devon_quiz | solo_recall | passive_skim
     quizzedWithDevon: false,
     soloStep: 0,
@@ -2124,6 +2182,44 @@ function freshState() {
     }
   };
 }
+
+function saveProgress() {
+  if (typeof localStorage === "undefined") return;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ state, previousRun }));
+  } catch {}
+}
+
+function clearSavedProgress() {
+  if (typeof localStorage === "undefined") return;
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {}
+}
+
+function loadSavedProgress() {
+  if (typeof localStorage === "undefined") return;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (parsed && parsed.state && typeof parsed.state.scene === "string") {
+      const base = freshState();
+      state = {
+        ...base,
+        ...parsed.state,
+        unread: { ...base.unread, ...(parsed.state.unread || {}) },
+        manualChecks: { ...(parsed.state.manualChecks || {}) },
+        explorer: { ...base.explorer, ...(parsed.state.explorer || {}) },
+        debrief: { ...base.debrief, ...(parsed.state.debrief || {}) }
+      };
+      lastCalNow = state.now;
+    }
+    if (parsed && parsed.previousRun) previousRun = parsed.previousRun;
+  } catch {}
+}
+
+loadSavedProgress();
 
 function esc(v) {
   return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -2519,6 +2615,8 @@ function getPhoneThreads() {
   }
   if (state.devonClipWatched) {
     devon.push(["me", "wait how did watching one clip turn into 35 minutes"]);
+  } else if (state.devonClip === "watched") {
+    devon.push(["me", "haha okay watched that clip & closed Loop right away"]);
   }
   if (state.now >= 645) {
     devon.push(["them", "7:15 PM · hopping on Discord to quiz each other on Ch 6-7 with notes shut—in?"]);
@@ -2552,6 +2650,7 @@ function advanceDay(mins, isFocusWork) {
   }
   if (state.now >= 210 && state.devonClip === "pending") {
     state.devonClip = "ignored";
+    state.clipStage = 0;
     state.unread.devon = false;
   }
 
@@ -2785,13 +2884,22 @@ function getPhoneActions(contact) {
       btns.push(["do", "dinner_skip", "Order desk takeout & keep studying", true]);
     }
   } else if (contact === "devon") {
-    if (state.devonClip === "pending") {
-      btns.push(["do", "watch_clip", "Watch the 42-second clip", false]);
+    if (state.clipStage === 1) {
+      btns.push(["do", "clip_stop", "Put phone down now (+5m total)", false]);
+      btns.push(["do", "clip_binge", "Watch 'just 5 more mins' autoplay (+30m)", true]);
+    } else if (state.nightScrollStage === 1) {
+      btns.push(["do", "night_sleep", "Put phone down & sleep (" + fmtClock(state.now) + ")", false]);
+      btns.push(["do", "night_scroll_finish", "Keep scrolling Loop clips (to 12:45 AM)", true]);
+    } else if (state.devonClip === "pending") {
+      btns.push(["do", "watch_clip_open", "Watch the 42-second clip", false]);
       btns.push(["do", "ignore_clip", "Swipe away & stay on task", true]);
-    } else if (state.now >= 645 && state.now < 795 && !state.quizzedWithDevon) {
-      btns.push(["jump-app", "notes", "Open Notes & Join Devon's Quiz →", false]);
-    } else if (canWrapNight()) {
-      btns.push(["do", "night_scroll", "Scroll short videos on your phone to unwind", true]);
+    } else {
+      if (state.now >= 645 && state.now < 795 && !state.quizzedWithDevon) {
+        btns.push(["jump-app", "notes", "Open Notes & Join Devon's Quiz →", false]);
+      }
+      if (canWrapNight()) {
+        btns.push(["do", "night_scroll_start", "Scroll short videos on your phone to unwind", true]);
+      }
     }
   }
   return btns;
@@ -2814,8 +2922,11 @@ function canExecuteAction(id) {
     case "lunch_sam":
     case "lunch_snack":
     case "lunch_skip": return state.lunch === "none" && state.now >= 235 && state.now < 325;
+    case "watch_clip_open":
     case "watch_clip":
-    case "ignore_clip": return state.devonClip === "pending";
+    case "ignore_clip": return state.devonClip === "pending" && state.clipStage === 0;
+    case "clip_stop":
+    case "clip_binge": return state.clipStage === 1;
     case "reply_lin": return state.linState === "open" && state.now < 510;
     case "walk_reset": return !state.afternoonBreak && state.now >= 430 && state.now < 580;
     case "replan_cal": return !state.reorganizedLater && state.now >= 390 && state.now < 540;
@@ -2829,8 +2940,10 @@ function canExecuteAction(id) {
     case "apologize_maya": return (state.slidesOutcome === "missed" || state.slidesOutcome === "late") && state.mayaState !== "apologized";
     case "wind_down": return state.nightOutcome === "pending" && state.now < 750;
     case "night_sleep":
-    case "night_grind":
-    case "night_scroll": return canWrapNight();
+    case "night_grind": return canWrapNight();
+    case "night_scroll_start":
+    case "night_scroll": return canWrapNight() && state.nightScrollStage === 0;
+    case "night_scroll_finish": return state.nightScrollStage === 1;
     default: return true;
   }
 }
@@ -2927,15 +3040,30 @@ function executeActionId(id) {
       advanceDay(10, true);
       break;
 
+    case "watch_clip_open":
     case "watch_clip":
       state.devonClip = "watched";
-      state.devonClipWatched = true;
+      state.clipStage = 1;
       state.unread.devon = false;
+      state.toast = "📱 Opened Devon's 0:42 clip in Loop (+5m).";
+      advanceDay(5, false);
+      break;
+    case "clip_stop":
+      state.clipStage = 0;
+      state.devonClip = "watched";
+      breakStreak("watching Loop clip");
+      state.toast = "📱 Closed Loop right after the 0:42 clip (+5m total).";
+      break;
+    case "clip_binge":
+      state.clipStage = 0;
+      state.devonClip = "watched";
+      state.devonClipWatched = true;
       breakStreak("watching video clips");
-      state.toast = "📱 'Just 5 minutes' watching clips turned into 35 minutes.";
-      advanceDay(35, false);
+      state.toast = "📱 'Just 5 more mins' turned into 30 extra minutes (35m lost).";
+      advanceDay(30, false);
       break;
     case "ignore_clip":
+      state.clipStage = 0;
       state.devonClip = "ignored";
       state.unread.devon = false;
       state.toast = "Swiped Devon's clip away, though breaking focus cost 12m.";
@@ -3034,6 +3162,7 @@ function executeActionId(id) {
     }
 
     case "night_sleep":
+      state.nightScrollStage = 0;
       state.nightOutcome = "clean_sleep";
       state.now = Math.max(state.now, 810);
       state.scene = "ending";
@@ -3041,6 +3170,7 @@ function executeActionId(id) {
       return;
     case "night_grind": {
       const minsLeft = grindMins();
+      state.nightScrollStage = 0;
       state.timerPaused = false;
       state.nightOutcome = "midnight_grind";
       addFocus(minsLeft);
@@ -3050,7 +3180,14 @@ function executeActionId(id) {
       playCue("win");
       return;
     }
+    case "night_scroll_start":
     case "night_scroll":
+      state.nightScrollStage = 1;
+      state.now = Math.max(state.now, 825);
+      state.toast = "📱 Scrolling Loop on your phone — notice Study Timer is blind once you leave your desk.";
+      break;
+    case "night_scroll_finish":
+      state.nightScrollStage = 0;
       state.nightOutcome = "revenge_scroll";
       state.now = 975;
       state.scene = "ending";
@@ -3128,6 +3265,11 @@ function renderMacApp() {
     case "notes": {
       const ch6Ok = state.soloStep >= 1 || state.quizzedWithDevon;
       const ch7Ok = state.soloStep >= 2 || state.quizzedWithDevon;
+      const depthTxt = state.studyDepth >= 3
+        ? "Strong (" + state.studyDepth + "/3 depth) — Ch. 6 &amp; 7 both tested cold."
+        : state.studyDepth > 0
+        ? "In progress (" + state.studyDepth + "/3 depth) — run " + (3 - state.studyDepth) + " more cold test step" + (3 - state.studyDepth > 1 ? "s" : "") + " for full readiness."
+        : "0/3 depth — closed-book recall hasn't started yet.";
       bodyHtml = '<div class="notes-sheet">'
         + '<div class="note-line"><strong>Bio 204 Midterm — Tomorrow 9:00 AM</strong></div>'
         + (state.taVisited
@@ -3136,6 +3278,7 @@ function renderMacApp() {
         + '<div class="note-line ' + (ch6Ok ? "note-qa" : "") + '">' + (ch6Ok ? "☑ <strong>Ch. 6 Pathways:</strong> sketched cleanly from memory." : "☐ <strong>Ch. 6 Pathways:</strong> not tested with notes closed yet.") + '</div>'
         + '<div class="note-line ' + (ch7Ok ? "note-qa" : "") + '">' + (ch7Ok ? (state.quizzedWithDevon ? "☑ <strong>Ch. 7 Loops:</strong> quizzed out loud with Devon." : "☑ <strong>Ch. 7 Loops:</strong> tested cold on blank paper.") : "☐ <strong>Ch. 7 Loops:</strong> not tested with notes closed yet.") + '</div>'
         + (state.polishDone ? '<div class="note-line note-qa">☑ <strong>Timed Mock Check:</strong> free-response pacing verified.</div>' : '')
+        + '<div class="note-line ' + (state.studyDepth >= 3 ? "note-qa" : "") + '"><strong>Exam Depth:</strong> ' + depthTxt + '</div>'
         + (state.passiveMins > 0
           ? '<div class="note-line"><span class="note-hl">Highlighted reading (' + state.passiveMins + 'm):</span> feels familiar on screen, fades unless tested cold.</div>'
           : '')
@@ -3410,6 +3553,26 @@ function renderPhone() {
   const msgs = threads[state.phoneView] || [];
   const pActs = getPhoneActions(state.phoneView);
 
+  if (state.phoneView === "devon" && (state.clipStage === 1 || state.nightScrollStage === 1)) {
+    const isNightLoop = state.nightScrollStage === 1;
+    const loopCard = '<div class="ios-loop-card">'
+      + '<div class="ios-loop-top"><span>● LOOP REELS</span><span>' + (isNightLoop ? "AUTOPLAY ON" : "0:42 CLIP") + '</span></div>'
+      + '<div class="ios-loop-frame">'
+      + '<span class="ios-loop-play" aria-hidden="true">' + (isNightLoop ? "📱" : "▶") + '</span>'
+      + '<strong>' + (isNightLoop ? "Unwinding in bed · Study Timer stopped" : "Robotics arm launches beaker into ceiling fan") + '</strong>'
+      + '<span>' + (isNightLoop ? "Your laptop timer reads " + state.focusMins + "m—it sees zero minutes of what happens next." : "Shared by Devon · 24.8K laughs") + '</span>'
+      + '</div>'
+      + '<div class="ios-loop-next">' + (isNightLoop ? "Up next in 2s: 14 'must-watch' exam memes · 9:00 AM midterm gets closer" : "Up next in 3s: Top 10 Finals Week Fails (auto-queues next 30m)") + '</div>'
+      + '</div>';
+    return {
+      main: '<div class="ios-chat-wrap">'
+        + '<div class="ios-chat-head"><button type="button" class="ios-back-btn" data-action="back-inbox">‹ Messages</button><span>' + (isNightLoop ? "Loop · Night Feed" : "Loop · Clip") + '</span><span style="width:44px"></span></div>'
+        + '<div class="ios-app-wrap" style="justify-content:center">' + loopCard + '</div>'
+        + '</div>',
+      dock: '<div class="ios-bottom">' + phoneActionButtons(pActs) + tabBar + '</div>'
+    };
+  }
+
   return {
     main: '<div class="ios-chat-wrap">'
       + '<div class="ios-chat-head"><button type="button" class="ios-back-btn" data-action="back-inbox">‹ Messages</button><span>' + names[state.phoneView] + '</span><span style="width:44px"></span></div>'
@@ -3588,7 +3751,7 @@ function renderDesk() {
     + '</div></div>'
     + '<div class="desk-surface phase-' + phase + (isNight ? " is-night" : "") + '">'
     + '<div class="desk-ambience"><span>' + skyCopy + '</span><div class="desk-props">' + propsHtml + '</div></div>'
-    + (state.toast ? '<div class="desk-toast ' + (state.toastUrgent ? "urgent" : "") + '" title="' + esc(state.toast) + '"><span>' + esc(state.toast) + '</span></div>' : '')
+    + (state.toast ? '<div class="desk-toast ' + (state.toastUrgent ? "urgent" : "") + '" role="status" aria-live="polite" title="' + esc(state.toast) + '"><span>' + esc(state.toast) + '</span></div>' : '')
     + '<div class="desk-devices">'
     + '<div class="macbook" aria-label="Laptop workspace">'
     + '<div class="mac-camera"><i></i></div>'
@@ -3832,11 +3995,27 @@ function renderEnding() {
     + '<p>' + esc(a.note) + '</p></div>'
   ).join("");
 
+  const curSummary = {
+    scores: o.apps.map(a => a.score),
+    pres: o.pres[0],
+    exam: o.examBadge,
+    lin: o.linBadge,
+    people: o.peopleBadge,
+    night: o.bodyBadge,
+    streakWipes: state.streakWipedCount,
+    manualTodos: o.manualTodoCount
+  };
+  const renderCompareCard = (label, r) => '<div class="compare-card">'
+    + '<strong>' + label + '</strong>'
+    + '<span><strong>App scores:</strong> ' + (r.scores || []).join("% / ") + '%</span>'
+    + '<span><strong>Work:</strong> ' + esc(r.pres || "—") + ' · ' + esc(r.exam || "—") + (r.lin ? " · " + esc(r.lin) : "") + '</span>'
+    + '<span><strong>Life:</strong> ' + esc(r.night || "—") + (r.people ? " · " + esc(r.people) : "") + ' · Streak wipes: ' + (r.streakWipes || 0) + (r.manualTodos > 0 ? " · Fake ✓: " + r.manualTodos : "") + '</span>'
+    + '</div>';
   const compareToggle = previousRun ? btn(state.showCompare ? "Hide previous run" : "Compare with previous Tuesday", "toggle-compare", "", { cls: "btn-sm" }) : "";
   const compareHtml = previousRun && state.showCompare
     ? '<div class="compare-box"><strong>Two runs side-by-side</strong><div class="compare-grid">'
-      + '<div class="compare-card"><strong>Previous run</strong><span>Apps: ' + previousRun.scores.join("% / ") + '%</span><span>Slides: ' + previousRun.pres + ' · Exam: ' + previousRun.exam + ' · Sleep: ' + previousRun.night + '</span></div>'
-      + '<div class="compare-card"><strong>This run</strong><span>Apps: ' + o.apps.map(a => a.score).join("% / ") + '%</span><span>Slides: ' + o.pres[0] + ' · Exam: ' + o.examBadge + ' · Sleep: ' + state.nightOutcome.replace("_", " ") + '</span></div>'
+      + renderCompareCard("Previous run", previousRun)
+      + renderCompareCard("This run", curSummary)
       + '</div></div>'
     : "";
 
@@ -3875,7 +4054,7 @@ function appTwistHeadline(o) {
   if (state.linState === "missed") slips.push("Prof. Lin's 5:00 PM lab spot");
 
   if (avg >= 75 && slips.length) {
-    return "You had a good day on paper (" + avg + "% app avg) — yet you still failed " + slips[0] + ".";
+    return "You had a good day on paper (" + avg + "% app avg) — yet you still fell short on " + slips[0] + ".";
   }
   if (!slips.length && o.manualTodoCount > 0) {
     return "Your apps missed that " + o.manualTodoCount + " To-Do box" + (o.manualTodoCount > 1 ? "es were" : " was") + " checked manually without finishing the work.";
@@ -4061,19 +4240,23 @@ function renderExplorer() {
     + '</section>';
 }
 
-function renderDebrief() {
-  const jobs = {
-    concrete: ["Write one specific first step", "naming one small first move on my calendar or list"],
-    filter: ["Mute noisy feeds only", "blocking distracting feeds while leaving real people open"],
-    timer: ["Use timers only to start", "using a timer to start, then pausing whenever I feel drained"],
-    recall: ["End study blocks with recall", "checking what I remember with my notes closed"]
-  };
-  const bounds = {
-    rest: ["I need food or rest", "I need food, sleep, or a real break"],
-    people: ["Someone needs me", "a teammate, friend, or family member needs me"],
-    enough: ["I already got it", "I actually understand the material without hitting an arbitrary minute target"]
-  };
+function buildRuleExportText() {
+  const savedNames = state.explorer.starred
+    .map(id => TOOL_CATEGORIES.find(c => c.id === id))
+    .filter(Boolean)
+    .map(c => c.name);
+  const job = (DEBRIEF_JOBS[state.debrief.toolJob] || DEBRIEF_JOBS.concrete)[1];
+  const bound = (DEBRIEF_BOUNDS[state.debrief.boundary] || DEBRIEF_BOUNDS.rest)[1];
+  const lines = [
+    "My 2-Rule Productivity Reset (The Most Productive Day Ever)",
+    "Rule: Use tools for " + job + ", and ignore app percentages whenever " + bound + "."
+  ];
+  if (savedNames.length) lines.push("Saved toolkit: " + savedNames.join(", "));
+  if (state.debrief.reflection.trim()) lines.push("What makes an afternoon feel good: " + state.debrief.reflection.trim());
+  return lines.join("\n");
+}
 
+function renderDebrief() {
   const savedNames = state.explorer.starred
     .map(id => TOOL_CATEGORIES.find(c => c.id === id))
     .filter(Boolean)
@@ -4083,10 +4266,10 @@ function renderDebrief() {
     + (savedNames.length ? " (saved: " + savedNames.join(", ") + ")" : "")
     + ". Here is the bottom line.";
 
-  const jobPills = Object.entries(jobs).map(([k, [lbl]]) =>
+  const jobPills = Object.entries(DEBRIEF_JOBS).map(([k, [lbl]]) =>
     '<button type="button" class="keycap" data-action="pick-job" data-value="' + k + '" aria-pressed="' + (state.debrief.toolJob === k) + '">' + lbl + '</button>'
   ).join("");
-  const boundPills = Object.entries(bounds).map(([k, [lbl]]) =>
+  const boundPills = Object.entries(DEBRIEF_BOUNDS).map(([k, [lbl]]) =>
     '<button type="button" class="keycap" data-action="pick-bound" data-value="' + k + '" aria-pressed="' + (state.debrief.boundary === k) + '">' + lbl + '</button>'
   ).join("");
 
@@ -4118,8 +4301,11 @@ function renderDebrief() {
     + '<div class="reset-q"><span class="reset-q-label">2. Ignore the app score whenever:</span><div class="pill-group">' + boundPills + '</div></div>'
     + '</div>'
     + '<div class="reset-preview">'
-    + '<div class="rule-output">My rule: use tools for <strong>' + jobs[state.debrief.toolJob][1] + '</strong>, and ignore app percentages whenever <strong>' + bounds[state.debrief.boundary][1] + '</strong>.</div>'
+    + '<div class="rule-output">My rule: use tools for <strong>' + DEBRIEF_JOBS[state.debrief.toolJob][1] + '</strong>, and ignore app percentages whenever <strong>' + DEBRIEF_BOUNDS[state.debrief.boundary][1] + '</strong>.</div>'
     + '<textarea id="reflection-input" aria-label="Optional reflection" placeholder="Optional: write one thing that makes an afternoon feel genuinely good to you...">' + esc(state.debrief.reflection) + '</textarea>'
+    + '<div class="actions" style="justify-content:flex-end">'
+    + btn(copiedRule ? "Copied rule ✓" : "Copy my 2-Rule Reset", "copy-rule", "", { cls: copiedRule ? "btn-mint btn-sm" : "btn-sm" })
+    + '</div>'
     + '</div></div>'
     + '</div></div>'
     + '</section>';
@@ -4169,6 +4355,7 @@ function handleAction(action, value) {
       break;
     case "set-phone-app":
       state.phoneApp = value;
+      state.nightScrollStage = 0;
       if (value === "messages") state.phoneView = "inbox";
       playCue("click");
       break;
@@ -4200,6 +4387,7 @@ function handleAction(action, value) {
     case "back-inbox":
       state.phoneApp = "messages";
       state.phoneView = "inbox";
+      state.nightScrollStage = 0;
       playCue("click");
       break;
     case "toggle-lockbox":
@@ -4296,25 +4484,52 @@ function handleAction(action, value) {
       break;
     case "pick-job":
       state.debrief.toolJob = value;
+      copiedRule = false;
       playCue("click");
       break;
     case "pick-bound":
       state.debrief.boundary = value;
+      copiedRule = false;
       playCue("click");
       break;
+    case "copy-rule": {
+      const txt = buildRuleExportText();
+      if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+        copiedRule = true;
+      } else if (typeof document !== "undefined") {
+        const tmp = document.createElement("textarea");
+        tmp.value = txt;
+        tmp.style.position = "fixed";
+        tmp.style.opacity = "0";
+        document.body.appendChild(tmp);
+        tmp.select();
+        try { copiedRule = document.execCommand("copy"); } catch {}
+        tmp.remove();
+      }
+      playCue("win");
+      break;
+    }
     case "restart":
     case "replay": {
       const keepSound = state.soundOn;
-      if (state.nightOutcome !== "pending") {
+      if (action === "replay" && state.nightOutcome !== "pending") {
         const o = evaluateOutcomes();
         previousRun = {
           scores: o.apps.map(a => a.score),
           pres: o.pres[0],
           exam: o.examBadge,
-          night: state.nightOutcome.replace("_", " ")
+          lin: o.linBadge,
+          people: o.peopleBadge,
+          night: o.bodyBadge,
+          streakWipes: state.streakWipedCount,
+          manualTodos: o.manualTodoCount
         };
+      } else if (action === "restart") {
+        previousRun = null;
       }
       playCue("click");
+      copiedRule = false;
       state = freshState();
       lastCalNow = 0;
       lastDeskView = { activeApp: "", phoneApp: "", phoneView: "" };
@@ -4324,6 +4539,7 @@ function handleAction(action, value) {
         state.scene = "desk";
       } else {
         state.scene = "intro";
+        clearSavedProgress();
       }
       break;
     }
@@ -4511,6 +4727,7 @@ function render(action = "", value = "") {
     : { activeApp: "", phoneApp: "", phoneView: "" };
   syncCalendarScrollAndLine();
   syncCarouselNav();
+  saveProgress();
 
   if (!action) return;
   const modalFocus = action === "ex-open" ? app.querySelector(".spot-modal [data-focus]") : null;
@@ -4568,9 +4785,13 @@ app.addEventListener("click", event => {
 
 if (typeof window !== "undefined") {
   window.addEventListener("keydown", event => {
-    if (event.key === "Escape" && state.scene === "explorer" && state.explorer.selectedId) {
+    if (event.key !== "Escape") return;
+    if (state.scene === "explorer" && state.explorer.selectedId) {
       handleAction("ex-close", "");
       render("ex-close", "");
+    } else if (state.scene === "desk" && state.tourStep > 0) {
+      handleAction("tour-skip", "");
+      render("tour-skip", "");
     }
   });
 }
@@ -4578,6 +4799,8 @@ if (typeof window !== "undefined") {
 app.addEventListener("input", event => {
   if (event.target.id === "reflection-input") {
     state.debrief.reflection = event.target.value;
+    copiedRule = false;
+    saveProgress();
   }
 });
 
