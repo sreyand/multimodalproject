@@ -1944,15 +1944,15 @@ const TOOL_CATEGORIES = [
       "Logs chair minutes equally whether you worked smart or skimmed tiredly."
     ],
     study: {
-      cite: "Göksu, Wiradhany, & de Bruin, 2026 · Behavioral Sciences",
-      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13405840/",
-      what: "176 students studied reading passages under two break styles: half followed a strict forced countdown timer (Pomodoro breaks), and half chose whenever to pause.",
+      cite: "Biwer et al., 2023 · British J. Educational Psych",
+      url: "https://doi.org/10.1111/bjep.12593",
+      what: "87 college students spent a day of real self-study either choosing breaks on their own or following preset timer intervals (24m study / 6m break Pomodoro cycles, or 12m / 3m cycles).",
       kind: "tiles",
       tiles: [
-        ["Reading quiz scores", "Identical — forced timer breaks gave zero learning edge over self-paced pauses"],
-        ["Energy & motivation", "Higher — students who listened to their own fatigue stayed sharper"]
+        ["Lower fatigue & drift", "Students using preset intervals felt less drained and distracted, and reported higher concentration and motivation"],
+        ["Same work in less time", "Timer groups finished the same task workload in shorter overall sessions instead of dragging out marathon blocks"]
       ],
-      why: "Timers help you get started, yet obeying rigid clock breaks when you are in flow—or pushing past real tiredness to finish a bell—does not beat pacing yourself."
+      why: "Interval timers shine on long, unstructured study days—by nudging you to pause before mental fatigue quietly builds up, you get the same work done while feeling sharper."
     }
   },
   {
@@ -3597,12 +3597,12 @@ function renderIntro() {
 }
 
 function renderBlurb() {
-  return '<section class="win blurb-card anim" aria-label="Tuesday introduction">'
-    + '<div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>TUESDAY_830AM.TXT</span><span>BEFORE YOU START</span></div>'
+  return '<section class="win blurb-card anim" aria-label="Introduction">'
+    + '<div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>INTRODUCTION.TXT</span><span style="width:45px" aria-hidden="true"></span></div>'
     + '<div class="blurb-body">'
-    + '<h1 data-focus tabindex="-1">How much do productivity apps actually help?</h1>'
-    + '<p>Have you ever checked twenty tiny things off a to-do list and still felt like you got zero real work done? Or had the opposite happen, where you felt guilty for taking breaks and falling behind your schedule even though you finished everything that mattered?</p>'
-    + '<p>Productivity apps only track what\'s easy to count, like hours logged and boxes checked, so they miss how your day actually went. To see how well they hold up in real life, try getting through one busy Tuesday yourself. You\'ll use your laptop, your phone, and four everyday tools (Calendar, To-Do List, Focus Mode, and a Study Timer) to get from 8:30 AM to bedtime.</p>'
+    + '<h1 data-focus tabindex="-1">How much do productivity apps REALLY help?</h1>'
+    + '<p>Students are busy, so using productivity apps makes sense—and they genuinely help with starting work and feeling less overwhelmed. The catch is that most people use them without knowing each app\'s upsides and blind spots, so it\'s easy to chase hours, streaks, or checkmarks while sleep, real learning, and the people around you slip.</p>'
+    + '<p>Maybe we should step back and ask: how much do these apps really help? Let\'s find out. In this simulation, you\'ll play through a college student\'s packed Tuesday with a Calendar, To-Do List, Focus Mode (notification silencer), and Study Timer. Think about what each tool is actually useful for as you manage your commitments—then see how you really did compared to what your apps recorded.</p>'
     + '<div class="actions" style="justify-content:space-between;margin-top:6px">'
     + btn("← Back", "back-intro")
     + btn("Open your laptop (8:30 AM) →", "start", "", { cls: "btn-primary" })
@@ -4277,7 +4277,7 @@ function renderDebrief() {
     + '<header class="debrief-head">'
     + '<div class="debrief-head-copy">'
     + '<span class="sticker" style="background:var(--sun)">MAIN TAKEAWAY</span>'
-    + '<h1 data-focus tabindex="-1">No productivity tool is a catch-all—keep human judgment in charge</h1>'
+    + '<h1 data-focus tabindex="-1">Productivity apps should be narrow helpers—never the judge of your day</h1>'
     + '<p>' + esc(sub) + '</p>'
     + '</div>'
     + '<div class="actions">'
@@ -4287,9 +4287,9 @@ function renderDebrief() {
     + '</div>'
     + '</header>'
     + '<div class="takeaway-cards">'
-    + '<article class="tk-card"><div class="tk-head" style="background:var(--sun)">01 · TRADE-OFFS</div><div class="tk-body"><h2>Every tool fixes one narrow job</h2><p>Calendars beat starting dread, blockers stop scrolling, checklists calm nagging thoughts, and flashcards sharpen memory—yet every tool breaks if forced to manage everything.</p></div></article>'
-    + '<article class="tk-card"><div class="tk-head" style="background:var(--sky)">02 · BLIND SPOTS</div><div class="tk-body"><h2>Apps track what is easy to count</h2><p>Code counts minutes, boxes checked, and alerts blocked because software cannot feel fatigue, measure deep understanding, or tell when helping a friend mattered most.</p></div></article>'
-    + '<article class="tk-card"><div class="tk-head" style="background:var(--coral)">03 · THE CATCH</div><div class="tk-body"><h2>Never let a streak grade your day</h2><p>Chasing daily targets pushes short-term output up while turning rest into guilt and curiosity into a chore. Keep apps as helpers—never as judges.</p></div></article>'
+    + '<article class="tk-card"><div class="tk-head" style="background:var(--sun)">01 · TRADE-OFFS</div><div class="tk-body"><h2>Give each tool one narrow job</h2><p>Calendars help you start, blockers cut noisy feeds, checklists quiet nagging tasks, and self-quizzing builds memory—none of them work as a full life manager.</p></div></article>'
+    + '<article class="tk-card"><div class="tk-head" style="background:var(--sky)">02 · BLIND SPOTS</div><div class="tk-body"><h2>Apps only measure what is easy to count</h2><p>Software counts minutes, boxes checked, and blocked pings because it cannot feel tiredness, measure real understanding, or know when a friend or teammate needs you.</p></div></article>'
+    + '<article class="tk-card"><div class="tk-head" style="background:var(--coral)">03 · THE BOUNDARY</div><div class="tk-body"><h2>Human judgment always beats the score</h2><p>Good tools respect breaks and never punish rest. Treat streaks and daily targets as rough signals, and ignore them whenever sleep, food, or people come first.</p></div></article>'
     + '</div>'
     + '<div class="win">'
     + '<div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>MY_TOOLKIT_RULE.TXT</span><span>CUSTOM</span></div>'
