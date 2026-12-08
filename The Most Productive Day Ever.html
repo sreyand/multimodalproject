@@ -1813,28 +1813,27 @@ const TOOL_CATEGORIES = [
     color: "var(--sun)",
     name: "Calendars & Time-Blockers",
     hook: "Locks tasks onto actual clock slots instead of floating wish lists.",
-    target: "Turning 'I should do this sometime' into an actual start time.",
     apps: ["Google Calendar", "Notion Calendar", "Sunsama"],
-    bestAt: "Breaking starting paralysis and exposing overloaded days.",
-    badAt: "Surviving surprises—one late meeting knocks every block over.",
+    bestAt: "Helping you remember what to do and breaking starting paralysis barriers",
+    badAt: "Unexpected events",
     pros: [
-      "Naming a concrete time slot makes it much easier to start.",
-      "Forces you to see whether 8 hours of plans fit into 5 free hours."
+      "Naming concrete time slots makes it much easier to start",
+      "Using time blocking helps you maximally optimize your day"
     ],
     cons: [
-      "Assumes your energy and schedule stay predictable all day.",
-      "Tempts people to pack every spare gap until meals and breaks disappear."
+      "Keeping everything on a schedule assumes you and your life stays predictable 24/7",
+      "Falling into the trap of overscheduling might not leave time for meals and breaks"
     ],
     study: {
       cite: "Baker et al., 2019 · Research in Higher Education",
       url: "https://doi.org/10.1007/s11162-018-9521-3",
-      what: "In an online college class, researchers prompted half the students to schedule their weekly lecture times on a calendar and left the rest unprompted.",
+      what: "A study on the effectiveness of digital calendars was conducted on an online college class, in which researchers asked half the class to schedule their weekly lectures while not telling the other to do anything.",
       kind: "tiles",
       tiles: [
-        ["+1 pt (out of 15)", "higher on Quiz 1 for students prompted to schedule their lectures"],
-        ["Boost faded", "no clear grade difference remained by the final course grade"]
+        ["+1 pt (out of 15)", "scored on the first quiz by students prompted to schedule lectures"],
+        ["No difference", "when comparing course grades between the two groups at the end of the course"]
       ],
-      why: "Calendars are great at getting you started early on, yet scheduling time slots alone does not fix heavy workloads or carry grades all semester."
+      why: "Calendars are great for helping you get started, but they aren’t a complete solution"
     }
   },
   {
@@ -1844,28 +1843,27 @@ const TOOL_CATEGORIES = [
     color: "var(--mint)",
     name: "To-Do Lists & Task Apps",
     hook: "Gets nagging errands and study tasks out of your head and onto paper.",
-    target: "Quieting the mental noise of everything unfinished.",
     apps: ["Todoist", "TickTick", "Apple Reminders"],
-    bestAt: "Clearing working memory so unfinished tasks stop nagging you.",
-    badAt: "Telling a 2-minute chore apart from a 3-hour study block.",
+    bestAt: "Cognitive offloading",
+    badAt: "Knowing how much time each task actually deserves",
     pros: [
-      "Writing a real next step stops tasks from looping in your brain.",
-      "Fast capture keeps small deadlines from slipping away."
+      "Writing a real next step stops tasks from looping in your brain",
+      "To-do lists help you remember the little things"
     ],
     cons: [
-      "Weights easy check-offs identically to deep, hard work.",
-      "Overdue badges stack up into low-grade daily guilt."
+      "The little things are weighted the same as extremely hard tasks",
+      "Overdue tasks can stack itself as daily guilt"
     ],
     study: {
       cite: "Masicampo & Baumeister, 2011 · J. Personality & Social Psych",
       url: "https://pubmed.ncbi.nlm.nih.gov/21668124/",
-      what: "Researchers paused people partway through an unfinished task. Half wrote down a concrete plan (when, where, and how they would finish); half moved on without planning.",
+      what: "A study on task tracking asked two groups to complete an identical task, and paused both partway through it. Half of the participants were asked to write a concrete plan, and the other half were told to move on without planning.",
       kind: "tiles",
       tiles: [
-        ["Without a plan", "unfinished work kept triggering distracting thoughts and hurt the next task"],
-        ["With a written plan", "distracting thoughts stopped and focus on unrelated work bounced back"]
+        ["Without a plan…", "Participants experienced more distracting thoughts and had a harder time completing subtasks"],
+        ["With a written plan…", "Participants were less distracted and retained higher focus"]
       ],
-      why: "Your brain keeps nagging you about unfinished tasks until it sees a concrete plan. Writing down your next step clears mental space—even before the task is done."
+      why: "Pair task tracking with concrete plans to make the most out of this toolset. Writing down a clear plan makes complicated tasks immediately more approachable."
     }
   },
   {
@@ -1875,22 +1873,20 @@ const TOOL_CATEGORIES = [
     color: "var(--sky)",
     name: "Kanban Boards & Workspaces",
     hook: "Tracks big multi-step projects visually across stages.",
-    target: "Organizing shared group work, drafts, links, and deadlines.",
     apps: ["Notion", "Trello", "Asana"],
-    bestAt: "Seeing big multi-week projects clearly at a glance.",
-    badAt: "Simple afternoons—spending 45 minutes styling a board instead of studying.",
+    bestAt: "Visualizing complex, multi-week projects at a glance",
+    badAt: "Wasting hours customizing a whiteboard instead of getting on task",
     pros: [
-      "Shows To Do, Doing, and Done clearly for group projects.",
-      "Keeps links, drafts, and notes together in one workspace."
+      "Shows task statuses clearly for group projects",
+      "Keeps links, drafts, and notes together in a singular workspace"
     ],
     cons: [
-      "High tinkering trap: fiddling with templates feels like real progress.",
-      "Overbuilt for basic daily errands or solo homework."
+      "You might waste a ton of time fiddling with templates",
+      "These tools are completely overbuilt for basic daily errands or solo work"
     ],
     study: null,
     practical: {
-      bestRule: "Limit setup tweaks to 10 minutes—a plain list beats a color-coded dashboard you spend an hour polishing.",
-      skipWhen: "Skip building a workspace if the project finishes today."
+      summary: "Limit your setup time to 10-15 minutes, and generally avoid using these tools if your task is simple and can be completed quickly."
     }
   },
   {
@@ -1900,28 +1896,27 @@ const TOOL_CATEGORIES = [
     color: "var(--coral)",
     name: "App & Website Blockers",
     hook: "Puts friction between your thumb and endless feeds.",
-    target: "Interrupting autopilot scrolling and shopping alerts.",
     apps: ["Opal", "Freedom", "Cold Turkey"],
-    bestAt: "Silencing algorithmic feeds so your attention actually settles.",
-    badAt: "Rigid all-or-nothing lockouts that clash with normal daily life.",
+    bestAt: "Eliminating digital distractions",
+    badAt: "Eliminating your sanity",
     pros: [
-      "Active users report sharper focus, calmer mood, and less phone drift.",
-      "Removes the willpower tax of saying no 30 times an hour."
+      "Users often report feeling more focused and having a calmer mood",
+      "Makes the decision of saying “no” to distractions for you"
     ],
     cons: [
-      "Hard lockouts block urgent messages and normal logistics on shared phones.",
-      "Frustrating walls make many people turn blockers off completely."
+      "Full lockouts can block actually important urgent messages or normal, everyday logistics",
+      "Blocking methods are often frustrating and often lead to users turning them off completely"
     ],
     study: {
       cite: "Castelo et al., 2025 · PNAS Nexus",
       url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11834938/",
-      what: "467 people tried a 2-week experiment blocking all mobile internet on their phones while keeping phone calls and text messages open.",
+      what: "A study on app blockers asked a group of 467 people to block the internet on their phones completely for 2 weeks.",
       kind: "bars",
       rows: [
-        ["Felt sharper or calmer (active users)", 90, "90%+ improved"],
-        ["Actually kept blocker on 10+ days", 25, "119 of 467 (~25%)"]
+        ["Percent of users that felt sharper or calmer (active users)", 90, "90%+ improved"],
+        ["Percent of users that actually kept blocker on 10+ days", 25, "~25%"]
       ],
-      why: "Compare those two bars: blocking noisy feeds genuinely improves attention and mood, yet 3 out of 4 people quit early because rigid all-or-nothing blocks clash with daily phone use."
+      why: "App blockers have real benefits for focus and mood, but they can be tedious to deal with, which often ends up preventing long-term user retention. It’s important to configure blockers to maximize their productive benefits while minimizing the frustration that comes with them."
     }
   },
   {
@@ -1931,28 +1926,27 @@ const TOOL_CATEGORIES = [
     color: "var(--sun)",
     name: "Focus & Interval Timers",
     hook: "Frames short work sprints so starting feels less daunting.",
-    target: "Lowering starting dread with a clear, bounded clock.",
     apps: ["Forest", "Pomofocus", "Focus Keeper"],
-    bestAt: "Making 'just 25 minutes' feel manageable when you are procrastinating.",
-    badAt: "Respecting natural energy—forced break bells can break deep flow.",
+    bestAt: "Helping break your procrastination by making short-burst productive stints feel possible",
+    badAt: "Disrupting your natural ability to work with forced stop/start windows",
     pros: [
-      "Gives a clean finish line so open-ended studying feels concrete.",
-      "Visualizes elapsed work time instead of letting hours blur."
+      "Gives you a concrete goal that helps make open-ended studying more manageable",
+      "Visualizing elapsed work time can help you stay on task"
     ],
     cons: [
-      "Fixed intervals—like a strict Pomodoro timer (timed sprints followed by forced short breaks)—ignore when you are on a roll or actually exhausted.",
-      "Logs chair minutes equally whether you worked smart or skimmed tiredly."
+      "Fixed-interval timers can’t interpret whether you’re full of energy or exhausted",
+      "Logs treat minutes equally regardless of whether you were fully focused or distracted"
     ],
     study: {
       cite: "Biwer et al., 2023 · British J. Educational Psych",
       url: "https://doi.org/10.1111/bjep.12593",
-      what: "87 college students spent a day of real self-study either choosing breaks on their own or following preset timer intervals (24m study / 6m break Pomodoro cycles, or 12m / 3m cycles).",
+      what: "87 college students were asked to self-study for a day either self-studying and choosing breaks when they wanted to or utilizing preset timer intervals.",
       kind: "tiles",
       tiles: [
-        ["Lower fatigue & drift", "Students using preset intervals felt less drained and distracted, and reported higher concentration and motivation"],
-        ["Same work in less time", "Timer groups finished the same task workload in shorter overall sessions instead of dragging out marathon blocks"]
+        ["Lower fatigue & drift", "Students studying with timers reported higher concentration and motivation while feeling less drained and distracted"],
+        ["Faster task completion", "The group using timers was able to finish the same amount of work in shorter overall sessions compared to the unstructured group"]
       ],
-      why: "Interval timers shine on long, unstructured study days—by nudging you to pause before mental fatigue quietly builds up, you get the same work done while feeling sharper."
+      why: "Interval timers can be really useful on long, unstructured days for studying. Understanding what intervals work for you can help you catch mental fatigue and push you to take breaks before you become slower."
     }
   },
   {
@@ -1960,26 +1954,25 @@ const TOOL_CATEGORIES = [
     group: "track",
     groupLabel: "Tracking",
     color: "var(--lilac)",
-    name: "Time & Screen Trackers",
+    name: "Time & Screen Time Trackers",
     hook: "Shows honestly where your hours and screen taps actually went.",
-    target: "Replacing 'I worked all day' guesses with real time logs.",
     apps: ["RescueTime", "Toggl Track", "Apple Screen Time"],
-    bestAt: "Spotting sneaky time leaks without relying on memory.",
-    badAt: "Measuring learning depth—rereading and real recall log identical minutes.",
+    bestAt: "Understanding and visualizing how all the minutes add up",
+    badAt: "Measuring learning depth",
     pros: [
-      "Exposes invisible scrolling patterns automatically.",
-      "Helps you estimate how long real tasks actually take next time."
+      "Exposes invisible scrolling patterns",
+      "Helps you estimate how long your repeated tasks actually take next time"
     ],
     cons: [
-      "Measures duration, never retention, clarity, or creativity.",
-      "Makes thinking time, breaks, or resting look like zero-output gaps."
+      "Trackers only measure duration, not your retention or clarity",
+      "They can make your breaks or thinking time look like gaps where you were doing nothing"
     ],
     study: {
       cite: "Roediger & Karpicke, 2006 · Psychological Science",
       url: "https://pubmed.ncbi.nlm.nih.gov/16507066/",
-      what: "Why are logged study hours misleading? Students spent equal minutes either rereading a passage or testing themselves from memory, then took a surprise quiz later.",
+      what: "In a study attempting to understand how logged hours can be misleading, two groups of students spent equal minutes either rereading a passage or testing themselves from memory (and took a surprise quiz later).",
       kind: "recallToggle",
-      why: "An hour tracker logs 30 minutes identically either way. Rereading feels smoother right away (which is why cramming feels productive), yet self-testing retains 61% vs. 40% a week later."
+      why: "One hour of re-reading vs. self-testing is logged identically in both scenarios. But this study illustrates self-testing is far more effective long-term as a studying method, and that the efficacy of your studying method matters more than how long you do it."
     }
   },
   {
@@ -1989,28 +1982,27 @@ const TOOL_CATEGORIES = [
     color: "var(--coral)",
     name: "Habit Trackers & Streaks",
     hook: "Turns consistency into chains, badges, and daily streaks.",
-    target: "Making tiny positive routines feel rewarding early on.",
     apps: ["Habitica", "Streaks", "Finch"],
-    bestAt: "Giving a quick motivational boost during Week 1 of a new habit.",
-    badAt: "Keeping hobbies fun—streaks quietly turn play into a daily quota.",
+    bestAt: "Helping boost motivation in the early phases of maintaining habits",
+    badAt: "Shifting your motivation from why you originally started the habit to protecting your streak",
     pros: [
-      "Visual chains make building basic anchors (water, reading, walks) playful.",
-      "Reduces daily decision fatigue around tiny routines."
+      "Visualizations can make simple, mundane activities feel fun",
+      "Reduction of daily decision fatigue around tiny parts of your routine"
     ],
     cons: [
-      "Missing one sick or busy day snaps a streak and sparks guilt.",
-      "Shifts motivation from enjoying the habit to protecting a number."
+      "Missing one day might snap your streak and induce guilt",
+      "Becoming overly dependent on habit trackers for motivation might make you start finding things less fun"
     ],
     study: {
       cite: "Etkin, 2016 · Journal of Consumer Research",
       url: "https://doi.org/10.1093/jcr/ucv095",
-      what: "Across six experiments, some participants wore step counters while walking or tracked how much they read/colored, while others did the exact same activities untracked.",
+      what: "Six experiments on individuals trying to develop habits compared their activity when those habits were being tracked vs. untracked.",
       kind: "tiles",
       tiles: [
-        ["Amount done went UP", "People walked more steps and read more pages when numbers were tracked"],
-        ["Enjoyment went DOWN", "Counting turned hobbies into work, and interest dropped once tracking stopped"]
+        ["Tracking generally improved output", "Results generally found that tracking things like step counts, pages read, or even just daily check-ins was associated with increased output"],
+        ["Tracking reduced activity enjoyment", "Tracking made activities “feel like a 9-to-5” and often resulted in reduced interest when tracking was stopped"]
       ],
-      why: "That is the hidden cost of streak counters and daily quotas: measuring boosts short-term output while quietly making enjoyable habits feel like chores."
+      why: "When using these tools, it’s extremely important to recognize their effects on how you approach an activity and how they might change your motivations for pursuing that activity. Using these tools with these effects in mind can help you maximize their utility."
     }
   },
   {
@@ -2020,78 +2012,26 @@ const TOOL_CATEGORIES = [
     color: "var(--sky)",
     name: "Active Recall & Note Tools",
     hook: "Tests your memory directly instead of letting notes look familiar.",
-    target: "Keeping what you study actually usable days or weeks later.",
     apps: ["Anki", "Quizlet", "Obsidian"],
-    bestAt: "Testing what is actually stuck in memory vs. what just looks familiar.",
-    badAt: "Low-maintenance simplicity—giant card backlogs feel overwhelming fast.",
+    bestAt: "Forcing you to self-test what’s in your memory",
+    badAt: "Feeling overwhelmed by giant backlogs of “untested” cards",
     pros: [
-      "Spaced self-quizzing matches how human memory strengthens.",
-      "Builds searchable notes you can reuse across classes."
+      "Spaced self-quizzing is ideal for strengthening your memory",
+      "Building searchable notes is extremely useful for reuse across classes"
     ],
     cons: [
-      "Steep setup curve; easy to spend hours formatting cards instead of studying.",
-      "Waking up to '340 cards due' turns helpful review into dread."
+      "Steep setup curve"
     ],
     study: {
       cite: "Roediger & Karpicke, 2006 · Psychological Science",
       url: "https://pubmed.ncbi.nlm.nih.gov/16507066/",
-      what: "Students studied the same reading passage for equal minutes—half by rereading it repeatedly, half by closing the text and recalling what they knew—then got tested 1 week later.",
+      what: "Two groups of students were asked to study for a test by either re-reading a passage repeatedly or taking breaks, closing the text and recalling what they knew. Both were tested 1 week later.",
       kind: "bars",
       rows: [
         ["Closed-book recall (1 week later)", 61, "61% remembered"],
         ["Repeated rereading (1 week later)", 40, "40% remembered"]
       ],
-      why: "Struggling to pull an answer out of memory strengthens recall far better than rereading familiar sentences—as long as you do not burn hours customizing flashcard themes."
-    }
-  },
-  {
-    id: "environments",
-    group: "learn",
-    groupLabel: "Memory",
-    color: "var(--mint)",
-    name: "Body-Doubling & Focus Audio",
-    hook: "Uses quiet company or soundscapes to make sitting down easier.",
-    target: "Beating solo desk resistance without piling on metrics.",
-    apps: ["Focusmate", "Brain.fm", "Endel"],
-    bestAt: "Gentle accountability and low-guilt atmosphere for solo work.",
-    badAt: "Spontaneity—relying on exact playlists or scheduled video rooms to work.",
-    pros: [
-      "Co-working sessions ease loneliness on frustrating assignments.",
-      "Usually skips annoying streaks, scores, and daily percentages."
-    ],
-    cons: [
-      "Live video co-working can feel awkward; audio tools often cost monthly.",
-      "Easy to delay starting if your exact focus ritual is unavailable."
-    ],
-    study: null,
-    practical: {
-      bestRule: "Use co-working or audio strictly to start a session, not as a prerequisite to do small tasks.",
-      skipWhen: "Skip paid audio or booked sessions if quiet headphones already get you moving."
-    }
-  },
-  {
-    id: "ai",
-    group: "plan",
-    groupLabel: "Planning",
-    color: "var(--lilac)",
-    name: "AI Auto-Schedulers",
-    hook: "Packs and reshuffles tasks automatically into every open gap.",
-    target: "Handling shifting deadlines without dragging calendar blocks manually.",
-    apps: ["Motion", "Reclaim", "Clockwise"],
-    bestAt: "Rebalancing messy calendars when meetings or due dates move.",
-    badAt: "Leaving breathing room—algorithms treat every spare 20 min as work.",
-    pros: [
-      "Saves manual calendar re-arranging when plans shift mid-week.",
-      "Flags impossible deadlines early before everything collides."
-    ],
-    cons: [
-      "Treats every open gap like billable labor, squeezing out unscheduled rest.",
-      "Offers tidy automation when the real fix is doing fewer things."
-    ],
-    study: null,
-    practical: {
-      bestRule: "Always protect unscheduled buffers first so the algorithm cannot pack rest away.",
-      skipWhen: "Skip auto-scheduling when saying no to one task works better than reshuffling ten."
+      why: "As long as you don’t spend countless hours customizing flashcard themes or getting the formatting of your cards right, active-recall flashcard and note tools can be an extremely powerful way to help you study."
     }
   }
 ];
@@ -3591,7 +3531,7 @@ function renderIntro() {
     + '<h1 data-focus tabindex="-1">The Most Productive <span>Day Ever</span></h1>'
     + '<div class="actions" style="margin-top:16px">'
     + btn("Start →", "go-blurb", "", { cls: "btn-primary" })
-    + btn("Browse the 10-Tool Guide", "go-explorer")
+    + btn("Browse the 8-Tool Guide", "go-explorer")
     + '</div>'
     + '</section>';
 }
@@ -4037,7 +3977,7 @@ function renderEnding() {
     + '<div class="reveal-foot">'
     + '<div class="actions">' + btn("Play another run", "replay") + '</div>'
     + '<div class="actions">'
-    + btn("Browse 10-Tool Carousel", "go-explorer")
+    + btn("Browse 8-Tool Carousel", "go-explorer")
     + btn("Main Takeaway →", "go-debrief", "", { cls: "btn-primary" })
     + '</div></div></div></div></section>';
 }
@@ -4081,9 +4021,7 @@ function toolIconSvg(id) {
     timers: '<circle cx="12" cy="13" r="8" fill="#FFF" stroke="#16181D" stroke-width="2"/><path d="M12 13V7.5A5.5 5.5 0 0 1 17.5 13z" fill="#FF785A"/><line x1="9" y1="3" x2="15" y2="3" stroke="#16181D" stroke-width="2"/>',
     trackers: '<rect x="3" y="4" width="18" height="16" rx="2" fill="#FFF" stroke="#16181D" stroke-width="2"/><rect x="6" y="12" width="3" height="5" fill="#72C3FF"/><rect x="10.5" y="8" width="3" height="9" fill="#2357E8"/><rect x="15" y="10" width="3" height="7" fill="#FF785A"/>',
     habits: '<path d="M12 3c2.5 3.5 5 5.5 5 9a5 5 0 1 1-10 0c0-2.2 1-4 2.4-5.5.4 1.8 1.1 2.4 1.8 2.4.6-2.2.8-3.7.8-5.9z" fill="#FF785A" stroke="#16181D" stroke-width="2"/>',
-    recall: '<rect x="5" y="6" width="15" height="12" rx="2" fill="#C9A9FF" stroke="#16181D" stroke-width="1.8"/><rect x="3" y="4" width="15" height="12" rx="2" fill="#FFF" stroke="#16181D" stroke-width="2"/><line x1="6" y1="9" x2="15" y2="9" stroke="#16181D" stroke-width="2"/>',
-    environments: '<path d="M5 14a7 7 0 0 1 14 0" fill="none" stroke="#16181D" stroke-width="2"/><rect x="3" y="13" width="4" height="6" rx="1.5" fill="#5BE3A8" stroke="#16181D" stroke-width="1.8"/><rect x="17" y="13" width="4" height="6" rx="1.5" fill="#5BE3A8" stroke="#16181D" stroke-width="1.8"/>',
-    ai: '<rect x="3" y="4" width="18" height="16" rx="2" fill="#FFF" stroke="#16181D" stroke-width="2"/><rect x="6" y="8" width="8" height="3" fill="#2357E8"/><rect x="6" y="13" width="12" height="3" fill="#FFD447"/>'
+    recall: '<rect x="5" y="6" width="15" height="12" rx="2" fill="#C9A9FF" stroke="#16181D" stroke-width="1.8"/><rect x="3" y="4" width="15" height="12" rx="2" fill="#FFF" stroke="#16181D" stroke-width="2"/><line x1="6" y1="9" x2="15" y2="9" stroke="#16181D" stroke-width="2"/>'
   };
   return '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">' + (paths[id] || paths.calendars) + '</svg>';
 }
@@ -4093,8 +4031,10 @@ function renderStudyPanel(cat) {
   if (!s && cat.practical) {
     return '<div class="study-panel">'
       + '<div class="study-top"><span class="sticker" style="background:var(--sun)">PRACTICAL RULE OF THUMB</span><span style="font-family:var(--mono);font-size:.76rem;color:var(--muted)">EVERYDAY TRADE-OFF</span></div>'
-      + '<p style="font-size:.94rem"><strong>Best boundary:</strong> ' + esc(cat.practical.bestRule) + '</p>'
-      + '<p style="font-size:.93rem"><strong>When to skip it:</strong> ' + esc(cat.practical.skipWhen) + '</p>'
+      + (cat.practical.summary
+        ? '<p style="font-size:.94rem">' + esc(cat.practical.summary) + '</p>'
+        : '<p style="font-size:.94rem"><strong>Best boundary:</strong> ' + esc(cat.practical.bestRule) + '</p>'
+          + '<p style="font-size:.93rem"><strong>When to skip it:</strong> ' + esc(cat.practical.skipWhen) + '</p>')
       + '</div>';
   }
   if (!s) return "";
@@ -4109,25 +4049,21 @@ function renderStudyPanel(cat) {
       '<div class="stat-card"><strong>' + big + '</strong><span>' + txt + '</span></div>'
     ).join("") + '</div>';
   } else if (s.kind === "recallToggle") {
-    const five = state.explorer.recallWindow === "five";
+    const showWeek = state.explorer.recallWindow !== "hidden";
     inner = '<div class="actions">'
-      + btn("Tested 5 min later", "toggle-recall-study", "five", { cls: "btn-sm", attrs: ' aria-pressed="' + five + '"' })
-      + btn("Tested 1 week later", "toggle-recall-study", "week", { cls: "btn-sm", attrs: ' aria-pressed="' + !five + '"' })
+      + btn("How did students perform after studying with both methods for a week for equal hours?", "toggle-recall-study", "toggle", { cls: "btn-sm", attrs: ' aria-pressed="' + showWeek + '"' })
       + '</div>'
-      + (five
-        ? '<div class="study-stats">'
-          + '<div class="stat-card"><strong>Slightly higher</strong><span>Rereading group — fresh words on the page gave quick short-term familiarity</span></div>'
-          + '<div class="stat-card"><strong>Slightly lower</strong><span>Self-testing group — pulling ideas from memory felt harder right away</span></div>'
-          + '</div>'
-        : '<div class="bar-rows">'
+      + (showWeek
+        ? '<div class="bar-rows">'
           + '<div class="bar-row"><span>Self-testing (closed book)</span><div class="bar-track"><div class="bar-fill" style="width:61%"></div></div><strong>61% remembered</strong></div>'
           + '<div class="bar-row"><span>Repeated rereading</span><div class="bar-track"><div class="bar-fill soft" style="width:40%"></div></div><strong>40% remembered</strong></div>'
-          + '</div>');
+          + '</div>'
+        : '');
   }
 
   return '<div class="study-panel">'
     + '<div class="study-top"><span class="sticker" style="background:var(--sun)">RESEARCH CHECK</span><a href="' + s.url + '" target="_blank" rel="noopener noreferrer" style="font-size:.82rem">' + esc(s.cite) + '</a></div>'
-    + (s.what ? '<p style="font-size:.93rem"><strong>What the study tested:</strong> ' + esc(s.what) + '</p>' : '')
+    + (s.what ? '<p style="font-size:.93rem">' + esc(s.what) + '</p>' : '')
     + inner
     + '<p style="font-size:.93rem"><strong>What this tells you:</strong> ' + esc(s.why) + '</p>'
     + '</div>';
@@ -4135,12 +4071,15 @@ function renderStudyPanel(cat) {
 
 function renderExplorer() {
   const ex = state.explorer;
+  const validIds = new Set(TOOL_CATEGORIES.map(c => c.id));
+  const exploredList = ex.explored.filter(id => validIds.has(id));
+  const starredList = ex.starred.filter(id => validIds.has(id));
   const filters = [
-    ["all", "All (10)"],
-    ["plan", "Planning (4)"],
+    ["all", "All (8)"],
+    ["plan", "Planning (3)"],
     ["focus", "Focus (2)"],
     ["track", "Tracking (2)"],
-    ["learn", "Memory (2)"]
+    ["learn", "Memory (1)"]
   ];
   const visible = ex.filter === "all" ? TOOL_CATEGORIES : TOOL_CATEGORIES.filter(c => c.group === ex.filter);
   const selectedIdx = ex.selectedId ? visible.findIndex(c => c.id === ex.selectedId) : -1;
@@ -4151,8 +4090,8 @@ function renderExplorer() {
   ).join("");
 
   const cards = visible.map(cat => {
-    const visited = ex.explored.includes(cat.id);
-    const saved = ex.starred.includes(cat.id);
+    const visited = exploredList.includes(cat.id);
+    const saved = starredList.includes(cat.id);
     const isSel = activeCat && activeCat.id === cat.id;
     const statusPill = saved ? "★ SAVED" : cat.study ? "RESEARCH" : "TRADE-OFF";
     return '<button type="button" class="tool-card' + (isSel ? " is-selected" : "") + '" data-action="ex-open" data-value="' + cat.id + '">'
@@ -4172,7 +4111,7 @@ function renderExplorer() {
   if (activeCat) {
     const prev = visible[(selectedIdx - 1 + visible.length) % visible.length];
     const next = visible[(selectedIdx + 1) % visible.length];
-    const saved = ex.starred.includes(activeCat.id);
+    const saved = starredList.includes(activeCat.id);
     spotHtml = '<div class="spot-backdrop" role="dialog" aria-modal="true" aria-label="' + esc(activeCat.name) + '">'
       + '<article class="win spot-modal anim">'
       + '<div class="win-bar" style="background:' + activeCat.color + '"><span class="win-dots"><i></i><i></i><i></i></span><span>' + esc(activeCat.groupLabel.toUpperCase()) + ' · ' + (selectedIdx + 1) + ' OF ' + visible.length + '</span>'
@@ -4183,7 +4122,7 @@ function renderExplorer() {
       + '</div></div>'
       + '<div class="spot-body">'
       + '<div class="spot-head">'
-      + '<div><h2 data-focus tabindex="-1">' + esc(activeCat.name) + '</h2><p class="spot-target">' + esc(activeCat.target) + '</p></div>'
+      + '<div><h2 data-focus tabindex="-1">' + esc(activeCat.name) + '</h2></div>'
       + '<div class="spot-icon-lg" style="background:' + activeCat.color + '">' + toolIconSvg(activeCat.id) + '</div>'
       + '</div>'
       + '<div class="mini-apps"><span style="font-weight:700;font-size:.86rem;align-self:center;margin-right:4px">Popular apps:</span>' + activeCat.apps.map(a => '<span class="mini-app">' + esc(a) + '</span>').join("") + '</div>'
@@ -4197,7 +4136,7 @@ function renderExplorer() {
       + '</div>'
       + renderStudyPanel(activeCat)
       + '<div class="actions" style="justify-content:space-between">'
-      + btn(saved ? "★ Saved in toolkit" : "☆ Save to toolkit (" + ex.starred.length + "/3)", "ex-star", activeCat.id, { attrs: ' aria-pressed="' + saved + '"' })
+      + btn(saved ? "★ Saved in toolkit" : "☆ Save to toolkit (" + starredList.length + "/3)", "ex-star", activeCat.id, { attrs: ' aria-pressed="' + saved + '"' })
       + btn("Main Takeaway →", "go-debrief", "", { cls: "btn-primary" })
       + '</div>'
       + '</div></article></div>';
@@ -4217,12 +4156,12 @@ function renderExplorer() {
   return '<section class="guide-wrap anim">'
     + '<header class="guide-head">'
     + '<div class="guide-head-copy">'
-    + '<span class="sticker" style="background:var(--sun)">PRODUCTIVITY TOOL FIELD GUIDE</span>'
-    + '<h1 data-focus tabindex="-1">Every app solves one thing—and misses something else</h1>'
-    + '<p>Browse the shelf sideways and click any card to inspect real pros, cons, and research.</p>'
+    + '<span class="sticker" style="background:var(--sun)">TOOL GUIDE</span>'
+    + '<h1 data-focus tabindex="-1">Different tools have different strengths!</h1>'
+    + '<p>Click a card to inspect the various benefits and weaknesses of different productivity tools.</p>'
     + '</div>'
     + '<div class="guide-head-actions">'
-    + '<span class="sticker" style="background:var(--mint)">Explored ' + ex.explored.length + '/10</span>'
+    + '<span class="sticker" style="background:var(--mint)">Explored ' + exploredList.length + '/8</span>'
     + backActionBtn
     + btn("Main Takeaway →", "go-debrief", "", { cls: "btn-primary btn-sm" })
     + '</div>'
@@ -4262,7 +4201,9 @@ function renderDebrief() {
     .filter(Boolean)
     .map(c => c.name);
 
-  const sub = "You explored " + state.explorer.explored.length + " of " + TOOL_CATEGORIES.length + " tool types"
+  const validIds = new Set(TOOL_CATEGORIES.map(c => c.id));
+  const exploredCount = state.explorer.explored.filter(id => validIds.has(id)).length;
+  const sub = "You explored " + exploredCount + " of " + TOOL_CATEGORIES.length + " tool types"
     + (savedNames.length ? " (saved: " + savedNames.join(", ") + ")" : "")
     + ". Here is the bottom line.";
 
@@ -4464,6 +4405,8 @@ function handleAction(action, value) {
       playCue("click");
       break;
     case "ex-star": {
+      const validIds = new Set(TOOL_CATEGORIES.map(c => c.id));
+      state.explorer.starred = state.explorer.starred.filter(id => validIds.has(id));
       const list = state.explorer.starred;
       const idx = list.indexOf(value);
       if (idx >= 0) list.splice(idx, 1);
@@ -4475,7 +4418,7 @@ function handleAction(action, value) {
       break;
     }
     case "toggle-recall-study":
-      state.explorer.recallWindow = value;
+      state.explorer.recallWindow = state.explorer.recallWindow === "hidden" ? "week" : "hidden";
       playCue("click");
       break;
     case "go-debrief":
