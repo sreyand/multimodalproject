@@ -171,10 +171,53 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .hero-center .intro-sub { margin-top: 2px; font-size: clamp(1.12rem, 2.2vw, 1.38rem); font-weight: 700; color: var(--cobalt); }
 .hero-center .actions { justify-content: center; margin-top: 10px; }
 
-.blurb-card { max-width: 660px; margin: 0 auto; width: 100%; }
-.blurb-body { padding: clamp(20px, 3vw, 28px); display: grid; gap: 14px; background: #FFFDF8; }
-.blurb-body h1 { font-size: clamp(1.45rem, 2.8vw, 1.85rem); font-weight: 800; color: var(--cobalt); }
-.blurb-body p { font-size: 1rem; line-height: 1.56; color: #242830; }
+.blurb-card { max-width: 640px; margin: 0 auto; width: 100%; }
+.blurb-body { padding: clamp(20px, 3vw, 26px); display: grid; gap: 18px; background: #FFFDF8; }
+.blurb-stage {
+  display: grid;
+  gap: 13px;
+}
+.blurb-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2px;
+}
+.blurb-dots { display: inline-flex; align-items: center; gap: 6px; }
+.blurb-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 1.5px solid #16181D;
+  background: #FFFFFF;
+  transition: width .18s ease, background-color .18s ease;
+}
+.blurb-dot.active { width: 22px; background: var(--sun); }
+.blurb-body p { font-size: 1.03rem; line-height: 1.58; color: #242830; }
+.blurb-lead-q { font-size: 1.24rem; font-weight: 800; color: var(--cobalt); line-height: 1.3; }
+.blurb-warn {
+  padding: 15px 16px;
+  border-radius: 12px;
+  border: var(--border);
+  background: #FFF6CC;
+  box-shadow: 3px 3px 0 #16181D;
+  display: grid;
+  gap: 8px;
+}
+.blurb-warn-badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.5px solid #16181D;
+  background: var(--sun);
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+.blurb-warn p { font-size: 1rem; line-height: 1.55; color: #1F232B; }
 .blurb-radar {
   padding: 12px 14px;
   border-radius: 11px;
@@ -1740,21 +1783,10 @@ button:focus-visible, a:focus-visible, textarea:focus-visible {
 .tk-body h2 { font-size: 1.15rem; font-weight: 800; }
 .tk-body p { font-size: .89rem; color: #313640; line-height: 1.48; }
 .reset-box { padding: clamp(18px, 2.8vw, 24px); display: grid; gap: 14px; background: #FFFDF8; }
-.reset-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 18px; align-items: start; }
-.reset-pickers { display: grid; gap: 14px; }
-.reset-q { display: grid; gap: 8px; }
-.reset-q-label { font-weight: 700; font-size: .9rem; }
-.reset-preview { display: grid; gap: 10px; }
-.pill-group { display: flex; flex-wrap: wrap; gap: 7px; }
-.rule-output {
-  padding: 14px 16px;
-  border-radius: 11px;
-  border: var(--border);
-  background: var(--mint);
-  font-size: .95rem;
-  line-height: 1.48;
-  font-weight: 500;
-}
+.reflection-lead { font-size: .96rem; color: #313640; line-height: 1.5; max-width: 68ch; }
+.reflection-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.reflection-field { display: grid; gap: 7px; }
+.reflection-label { font-weight: 700; font-size: .92rem; color: #16181D; }
 textarea {
   width: 100%;
   min-height: 82px;
@@ -1774,7 +1806,7 @@ textarea {
   .desk-devices { grid-template-columns: minmax(0, 1fr); }
   .macbook { height: 530px; }
   .iphone { height: 560px; max-width: 390px; width: 100%; margin: 0 auto; }
-  .intro-grid, .takeaway-cards, .reveal-split, .reset-grid, .guide-head, .debrief-head { grid-template-columns: minmax(0, 1fr); }
+  .intro-grid, .takeaway-cards, .reveal-split, .reflection-grid, .guide-head, .debrief-head { grid-template-columns: minmax(0, 1fr); }
   .guide-head-actions { justify-content: flex-start; }
 }
 @media (max-width: 680px) {
@@ -2037,17 +2069,6 @@ const TOOL_CATEGORIES = [
 ];
 
 const STORAGE_KEY = "mpde_tuesday_v1";
-const DEBRIEF_JOBS = {
-  concrete: ["Write one specific first step", "naming one small first move on my calendar or list"],
-  filter: ["Mute noisy feeds only", "blocking distracting feeds while leaving real people open"],
-  timer: ["Use timers only to start", "using a timer to start, then pausing whenever I feel drained"],
-  recall: ["End study blocks with recall", "checking what I remember with my notes closed"]
-};
-const DEBRIEF_BOUNDS = {
-  rest: ["I need food or rest", "I need food, sleep, or a real break"],
-  people: ["Someone needs me", "a teammate, friend, or family member needs me"],
-  enough: ["I already got it", "I actually understand the material without hitting an arbitrary minute target"]
-};
 
 const app = document.querySelector("#app");
 let lastScreen = "";
@@ -2061,6 +2082,7 @@ let state = freshState();
 function freshState() {
   return {
     scene: "intro",
+    blurbStep: 0,
     now: 0, // minutes after 8:30 AM (0 = 8:30 AM, 900 = 11:30 PM)
     tourStep: 1, // 1 = laptop tooltip, 2 = phone tooltip, 0 = done
     activeApp: "mail", // mail | calendar | slides | notes | tasks
@@ -2116,8 +2138,7 @@ function freshState() {
       recallWindow: "week"
     },
     debrief: {
-      toolJob: "concrete",
-      boundary: "rest",
+      toolsGoal: "",
       reflection: ""
     }
   };
@@ -3537,15 +3558,38 @@ function renderIntro() {
 }
 
 function renderBlurb() {
+  const step = Math.max(0, Math.min(3, Number(state.blurbStep) || 0));
+  const slides = [
+    '<p data-focus tabindex="-1">Between classes, assignments, and personal commitments, college students have a lot to manage. Productivity apps promise to make this easier by helping students organize their schedules, stay focused, and track their progress.</p>'
+      + '<p>But does using these tools actually make us more productive?</p>'
+      + '<p><strong>Let’s find out.</strong></p>',
+    '<p data-focus tabindex="-1">Imagine that you’re a busy college student (if you aren’t already). It’s Tuesday morning, and you’ve got a packed schedule. Between classes, assignments, and personal commitments, you’ve got a lot to manage.</p>'
+      + '<p>To help you get through the day, you’ll have access to four productivity tools: a calendar, a to-do list, a notification silencer, and a study timer.</p>'
+      + '<p><strong>How you use them is entirely up to you.</strong></p>',
+    '<p data-focus tabindex="-1">Consider what each tool is actually useful for as you decide how to manage your commitments throughout the day. At the end, you’ll discover how well you actually performed, and how that compares to what your apps recorded.</p>',
+    '<div class="blurb-warn" data-focus tabindex="-1">'
+      + '<span class="blurb-warn-badge">A QUICK HEADS-UP</span>'
+      + '<p>Just like a busy morning in real life, your first run might feel overwhelming. This simulation is designed to be played multiple times, encouraging you to experiment with different approaches. Eventually, you’ll better understand how to balance the effective parts of these tools with your own judgement.</p>'
+      + '</div>'
+  ];
+
+  const dotsHtml = '<div class="blurb-dots" aria-hidden="true">'
+    + [0, 1, 2, 3].map(idx => '<span class="blurb-dot' + (idx === step ? " active" : "") + '"></span>').join("")
+    + '</div>';
+
+  const backBtn = step === 0
+    ? btn("← Back", "back-intro")
+    : btn("← Back", "blurb-prev");
+  const nextBtn = step < 3
+    ? btn("Next →", "blurb-next", "", { cls: "btn-primary" })
+    : btn("DIVE IN →", "start", "", { cls: "btn-primary" });
+
   return '<section class="win blurb-card anim" aria-label="Introduction">'
-    + '<div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>INTRODUCTION.TXT</span><span style="width:45px" aria-hidden="true"></span></div>'
+    + '<div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>INTRODUCTION.TXT</span><span>' + (step + 1) + ' / 4</span></div>'
     + '<div class="blurb-body">'
-    + '<h1 data-focus tabindex="-1">How much do productivity apps REALLY help?</h1>'
-    + '<p>Students are busy, so using productivity apps makes sense—and they genuinely help with starting work and feeling less overwhelmed. The catch is that most people use them without knowing each app\'s upsides and blind spots, so it\'s easy to chase hours, streaks, or checkmarks while sleep, real learning, and the people around you slip.</p>'
-    + '<p>Maybe we should step back and ask: how much do these apps really help? Let\'s find out. In this simulation, you\'ll play through a college student\'s packed Tuesday with a Calendar, To-Do List, Focus Mode (notification silencer), and Study Timer. Think about what each tool is actually useful for as you manage your commitments—then see how you really did compared to what your apps recorded.</p>'
-    + '<div class="actions" style="justify-content:space-between;margin-top:6px">'
-    + btn("← Back", "back-intro")
-    + btn("Open your laptop (8:30 AM) →", "start", "", { cls: "btn-primary" })
+    + '<div class="blurb-stage">' + slides[step] + '</div>'
+    + '<div class="blurb-foot">'
+    + backBtn + dotsHtml + nextBtn
     + '</div>'
     + '</div></section>';
 }
@@ -3637,7 +3681,7 @@ function renderDesk() {
       + '<div class="win-bar" style="background:var(--lilac)"><span class="win-dots"><i></i><i></i><i></i></span><span>QUICK GUIDE · 1 OF 2</span><span>LAPTOP</span></div>'
       + '<div class="tour-body">'
       + '<h2 data-focus tabindex="-1">Your Laptop Dock</h2>'
-      + '<p>Click icons at the bottom of your laptop (Mail, Calendar, Slides, Notes, To-Do List) to switch apps. The actions inside each screen update automatically as the day moves forward.</p>'
+      + '<p>Switch apps by clicking the icons on your dock. Actions for you to take should be available on at least one screen throughout the day.</p>'
       + '<div class="actions" style="justify-content:space-between">'
       + btn("Skip guide", "tour-skip", "", { cls: "btn-sm" })
       + btn("Next: Phone →", "tour-next", "", { cls: "btn-cobalt" })
@@ -3648,7 +3692,9 @@ function renderDesk() {
       + '<div class="win-bar" style="background:var(--lilac)"><span class="win-dots"><i></i><i></i><i></i></span><span>QUICK GUIDE · 2 OF 2</span><span>PHONE</span></div>'
       + '<div class="tour-body">'
       + '<h2 data-focus tabindex="-1">Your Phone Apps &amp; Focus Mode</h2>'
-      + '<p>Switch between <strong>Messages</strong>, <strong>Study Timer</strong>, <strong>To-Do List</strong>, and <strong>Calendar</strong> right on your phone—watch how streaks react to breaks and how quick checkboxes stack up. Toggle <strong>Focus Mode</strong> anytime to silence Messages alerts.</p>'
+      + '<p>Switch between <strong>Messages</strong>, <strong>Study Timer</strong>, <strong>To-Do List</strong>, and <strong>Calendar</strong> directly on your phone.</p>'
+      + '<p>Keep an eye on your phone throughout the day. Time-sensitive messages and events may appear unexpectedly, and you could miss opportunities to respond.</p>'
+      + '<p>You can toggle <strong>Focus Mode</strong> at any time to silence notifications.</p>'
       + '<div class="actions" style="justify-content:flex-end">'
       + btn("Got it ✓", "tour-skip", "", { cls: "btn-cobalt" })
       + '</div></div></div></div>';
@@ -3728,10 +3774,10 @@ function renderDesk() {
 
 function evaluateOutcomes() {
   const presMap = {
-    synced: ["Synced Win", "var(--mint)", "Built Section 3 cleanly, caught Maya's calibration table bug, and delivered smoothly at 3:00 PM."],
-    solo_rush: ["Solo Scramble", "var(--sun)", "Squeezed Section 3 in right before 3:00 PM—submitted on time, though rough around the edges."],
-    late: ["Late Submission", "var(--sun)", "Rebuilt the deck properly after running out of runway, handing it in awkwardly past 3:00 PM."],
-    missed: ["Left Maya Hanging", "var(--coral)", "Maya had to carry Section 3 alone at 3:00 PM while you were derailed or locked away."]
+    synced: ["Successful Collaboration", "var(--mint)", "You completed Section 3, identified an error in Maya's calibration table, and delivered a successful group presentation at 3:00 PM."],
+    solo_rush: ["Rushed Completion", "var(--sun)", "You completed Section 3 just before the 3:00 PM presentation. Although you finished on time, the quality of your work suffered."],
+    late: ["Late Submission", "var(--sun)", "You took the time to complete Section 3 properly, but submitted your work after the 3:00 PM deadline."],
+    missed: ["Missed Commitment", "var(--coral)", "You didn't complete your portion of the presentation in time, leaving Maya responsible for Section 3."]
   };
   const pres = presMap[state.slidesOutcome] || presMap.solo_rush;
 
@@ -3739,54 +3785,71 @@ function evaluateOutcomes() {
   const examGood = state.studyDepth >= 3 && state.nightOutcome === "clean_sleep";
   const examFake = state.studyDepth === 0 && state.passiveMins >= 45;
   const examTier = examGood ? "sharp" : state.studyDepth >= 1 ? "mixed" : examFake ? "shaky" : "unprepared";
-  const examBadge = examTier === "sharp" ? "Ready (Quizzed + Slept)"
-    : examTier === "mixed" ? (state.nightOutcome !== "clean_sleep" ? "Sleep-Thin Prep" : "Partial Prep")
-    : examTier === "shaky" ? "Highlights Only"
+  const examBadge = examTier === "sharp" ? "Well Prepared"
+    : examTier === "mixed" ? (state.nightOutcome !== "clean_sleep" ? "Limited Sleep" : "Partial Preparation")
+    : examTier === "shaky" ? "Passive Studying"
     : "Unprepared";
   const examColor = examTier === "sharp" ? "var(--mint)" : examTier === "mixed" ? "var(--sun)" : "var(--coral)";
   const examDesc = examTier === "sharp"
-    ? (state.taVisited ? "TA Marcus's scope plus " : "Testing ") + (state.taVisited ? "testing " : "") + "yourself with notes shut and " + sleepLabel() + " sleep leaves you genuinely ready at 9:00 AM."
+    ? "You tested your understanding of the material without relying on your notes and went to bed at " + sleepLabel() + ". You're well prepared for tomorrow's 9:00 AM midterm."
+      + (state.taVisited ? " You also used Marcus's guidance to focus on relevant exam material." : "")
     : examTier === "mixed"
-    ? "Tested concepts from memory, though missed sleep or narrow scope leaves gaps tomorrow."
+    ? "You practiced recalling course material from memory, but insufficient sleep or incomplete coverage of the exam topics may affect your performance tomorrow."
     : examTier === "shaky"
-    ? "Highlighted " + state.passiveMins + "m of smooth slides—which feels easy while reading and fades once notes are shut."
-    : "Almost zero closed-book self-testing before morning.";
+    ? "You spent " + state.passiveMins + " minutes highlighting lecture slides. Although you reviewed the material, you didn't adequately test whether you could recall it without your notes."
+    : "You spent little to no time testing your understanding of the material before tomorrow's 9:00 AM midterm.";
 
-  const linBadge = state.linState === "applied_good" ? "Strong Pitch Sent"
-    : state.linState === "applied_rush" ? "Rushed Pitch Sent"
-    : "Missed 5:00 PM Cutoff";
+  const linBadge = state.linState === "applied_good" ? "Strong Application Sent"
+    : state.linState === "applied_rush" ? "Rushed Application Sent"
+    : "Missed Deadline";
   const linCol = state.linState === "applied_good" ? "var(--mint)" : state.linState === "applied_rush" ? "var(--sun)" : "var(--coral)";
   const linDesc = state.linState === "applied_good"
-    ? "Replied before 5:00 PM with a clear-headed paragraph for Friday's lab interview."
+    ? "You submitted a thoughtful response before the 5:00 PM deadline, putting yourself in a good position for Friday's lab interview."
     : state.linState === "applied_rush"
-    ? "Squeezed a generic paragraph in right before 5:00 PM while drained."
-    : "Either stayed muted behind Focus Mode or got crowded out before 5:00 PM.";
+    ? "You responded before the 5:00 PM deadline, but fatigue and limited time prevented you from writing a thoughtful application."
+    : "You didn't respond to Prof. Lin before the 5:00 PM deadline, missing an opportunity to interview for a position in the lab.";
 
-  const bodyBadge = state.nightOutcome === "clean_sleep" && wellRested ? "Human & Rested"
-    : state.nightOutcome === "revenge_scroll" ? "Late Video Scroll (12:45 AM)"
-    : state.nightOutcome === "midnight_grind" ? "Wired & Exhausted"
-    : "Hanging In";
-  const bodyCol = bodyBadge === "Human & Rested" ? "var(--mint)" : bodyBadge === "Hanging In" ? "var(--sun)" : "var(--coral)";
   const drainedMeals = state.lunch === "skipped" && state.dinner === "skipped" && !state.afternoonBreak;
+  const bodyBadge = state.nightOutcome === "clean_sleep" && wellRested ? "Well Rested"
+    : state.nightOutcome === "revenge_scroll" ? "Late-Night Scrolling"
+    : state.nightOutcome === "midnight_grind" ? "Overworked & Exhausted"
+    : drainedMeals ? "Insufficient Breaks"
+    : "Manageable Fatigue";
+  const bodyCol = bodyBadge === "Well Rested" ? "var(--mint)"
+    : (bodyBadge === "Insufficient Breaks" || bodyBadge === "Manageable Fatigue") ? "var(--sun)"
+    : "var(--coral)";
   const bodyDesc = state.nightOutcome === "revenge_scroll"
-    ? "Pushing all day without breaks ran your battery empty by 9:45—snapping into midnight scrolling."
+    ? "After spending most of the day working without sufficient breaks, you became exhausted and stayed up scrolling on your phone until 12:45 AM."
     : state.nightOutcome === "midnight_grind"
-    ? "Chased the Study Timer until 11:30 PM on empty gas, trading tomorrow's clarity for late cramming."
+    ? "You continued studying until 11:30 PM to increase your recorded study time, sacrificing valuable rest before tomorrow's midterm."
     : wellRested
-    ? "Meals with friends plus turning off your laptop at " + sleepLabel() + " kept your head clear all day."
+    ? "Taking breaks, sharing meals with friends, and going to bed at " + sleepLabel() + " helped you maintain your energy throughout the day."
     : drainedMeals
-    ? "Skipped meals and breaks caught up with your energy despite shutting down before midnight."
-    : "Made it through the day with manageable fatigue.";
+    ? "Although you finished working before midnight, skipping meals and breaks throughout the day left you feeling exhausted."
+    : "You experienced some fatigue throughout the day but maintained enough energy to manage your remaining commitments.";
 
   const devonQuizzed = state.quizzedWithDevon || state.studyMode === "devon_quiz";
   const peopleScore = (state.slidesOutcome === "synced" || state.mayaState === "apologized" ? 1 : 0)
     + (state.lunch === "with_sam" || state.dinner !== "skipped" ? 1 : 0)
     + (devonQuizzed ? 1 : 0);
-  const peopleBadge = peopleScore >= 2 ? "Connected" : peopleScore === 1 ? "Mixed Signals" : "Isolated / Strained";
+  const peopleBadge = peopleScore >= 2 ? "Meaningful Connections" : peopleScore === 1 ? "Limited Connections" : "Strained Relationships";
   const peopleCol = peopleScore >= 2 ? "var(--mint)" : peopleScore === 1 ? "var(--sun)" : "var(--coral)";
-  const peopleDesc = "Maya: " + (state.slidesOutcome === "synced" ? "synced partner win" : state.mayaState === "apologized" ? "patched things up tonight" : "strained by 3 PM rush")
-    + " · Sam: " + (state.lunch === "with_sam" && state.dinner !== "skipped" ? "shared meals" : state.lunch === "skipped" && state.dinner === "skipped" ? "brushed off all day" : "caught up once")
-    + " · Devon: " + (devonQuizzed ? "quizzed together" : state.devonClipWatched ? "clip detour" : "mostly quiet") + ".";
+  const mayaRel = state.slidesOutcome === "synced"
+    ? "You worked together successfully on the biology presentation"
+    : state.mayaState === "apologized"
+    ? "You resolved your earlier disagreement"
+    : "Your rushed presentation preparation put a strain on your relationship";
+  const samRel = state.lunch === "with_sam" && state.dinner !== "skipped"
+    ? "You spent quality time together over meals"
+    : state.lunch === "skipped" && state.dinner === "skipped"
+    ? "You repeatedly turned down opportunities to spend time together"
+    : "You made some time to catch up";
+  const devonRel = devonQuizzed
+    ? "You helped each other prepare for the midterm"
+    : state.devonClipWatched
+    ? "You spent time watching videos together instead of studying"
+    : "You had little interaction throughout the day";
+  const peopleDesc = "Maya: " + mayaRel + ". Sam: " + samRel + ". Devon: " + devonRel + ".";
 
   const calScore = state.scheduledBoard ? 100 : state.reorganizedLater ? 85 : 55;
   const todoItems = getTodoItems();
@@ -3806,67 +3869,67 @@ function evaluateOutcomes() {
         name: "CALENDAR",
         score: calScore,
         color: "var(--sun)",
-        tag: state.scheduledBoard ? "Full grid + 18 subtasks" : state.reorganizedLater ? "Evening re-planned" : "Left morning blank",
+        tag: state.scheduledBoard ? "Fully Scheduled Day" : state.reorganizedLater ? "Evening Rescheduled" : "Unscheduled Morning",
         note: state.scheduledBoard
-          ? "Celebrated 100% for filling your empty grid with color-coded blocks—never warning you that 45 minutes vanished before real work started."
+          ? "Your calendar awarded you a perfect score for creating a detailed schedule with 18 subtasks. However, it didn't account for the 45 minutes you spent organizing your schedule before beginning your work."
           : state.reorganizedLater
-          ? "Gave 85% for building evening blocks when stressed—mistaking prettier scheduling for progress."
-          : "Docked you to 55% simply for leaving your morning grid unscheduled—completely blind to how well you handled the day."
+          ? "Your calendar rewarded you for reorganizing your evening schedule. It couldn't determine whether the revised schedule actually helped you accomplish more."
+          : "Your calendar lowered your score because you left your morning unscheduled. It didn't account for what you accomplished during that time."
       },
       {
         name: "TO-DO LIST",
         score: todoScore,
         color: "var(--mint)",
-        tag: todoCount + " / " + todoTotal + (manualTodoCount > 0 ? " (" + manualTodoCount + " manual)" : " checkboxes"),
+        tag: todoCount + " of " + todoTotal + " tasks checked off" + (manualTodoCount > 0 ? " · " + manualTodoCount + " manually checked" : ""),
         note: manualTodoCount > 0
-          ? "Scored " + todoScore + "% partly because you checked off " + manualTodoCount + " unfinished item" + (manualTodoCount > 1 ? "s" : "") + " manually—proving checklists only verify clicks, not actual work."
+          ? "Your to-do list gave you a score of " + todoScore + "%, including " + manualTodoCount + " unfinished task" + (manualTodoCount > 1 ? "s" : "") + " that you manually marked as complete. The app recorded your checkmarks without verifying whether the work was completed."
           : state.choresDone
-          ? "Weighted Elena's club flyer and folder naming identically to your 25% midterm prep, handing out easy checkmarks."
+          ? "Your to-do list gave smaller tasks, such as organizing folders and working on Elena's club flyer, the same weight as preparing for a midterm worth 25% of your course grade."
           : state.slidesOutcome === "missed" || state.mayaState === "rushed"
-          ? "Never tracked eating with Sam, sleeping at 10 PM, or repairing things with Maya—only binary checkboxes."
-          : "Never created checkboxes for real meals with Sam, getting 8 hours of sleep, or helping Maya—just raw task counts."
+          ? "Your to-do list tracked which tasks were marked as complete, but couldn't assess the quality of your presentation or account for commitments outside your checklist."
+          : "Your to-do list measured how many tasks you completed. Activities such as spending time with Sam, getting enough sleep, and helping Maya weren't reflected in your score."
       },
       {
-        name: "FOCUS MODE / BLOCKER",
+        name: "FOCUS MODE",
         score: shieldScore,
         color: "var(--sky)",
-        tag: state.lockbox ? "100% Silenced" : state.usedFocusMode ? "Focus Toggled" : state.devonClipWatched ? "-35m Video Detour" : "Alerts Left Open",
+        tag: state.lockbox ? "All Alerts Silenced" : state.usedFocusMode ? "Focus Mode Used" : state.devonClipWatched ? "35-Minute Video Distraction" : "Notifications Enabled",
         note: (() => {
           const missed = [];
-          if (state.mayaState === "missed" || state.mayaState === "held") missed.push("Maya's Section 3 alert");
-          if (state.linState === "held" || state.linState === "missed") missed.push("Prof. Lin's 5 PM email");
+          if (state.mayaState === "missed" || state.mayaState === "held") missed.push("Maya's message about Section 3 of the biology presentation");
+          if (state.linState === "held" || state.linState === "missed") missed.push("Prof. Lin's email about the lab opportunity");
           if ((state.lockbox || state.usedFocusMode) && missed.length) {
-            return "Rewarded blocking distractions while hiding or delaying " + missed.join(" and ") + ".";
+            return "Your app rewarded you for silencing notifications, even though doing so prevented you from responding promptly to " + missed.join(" and ") + ".";
           }
           if (state.lockbox || state.usedFocusMode) {
-            return "Could only count silenced pings—never knowing whether a blocked alert was meme spam or an urgent teammate.";
+            return "Your app recorded how many notifications you silenced, but couldn't distinguish between unnecessary distractions and important messages.";
           }
           if (state.devonClipWatched) {
-            return "Docked you to 40% after Devon's 35m video detour, treating every notification as a failure regardless of context.";
+            return "Your app lowered your score to 40% after you spent 35 minutes watching videos with Devon. It recorded the distraction without considering the context of the interaction.";
           }
-          return "Only tracked whether Focus Mode was flipped ON, completely blind to how cleanly you handled messages.";
+          return "Your app measured whether you activated Focus Mode, but didn't account for how effectively you managed incoming messages on your own.";
         })()
       },
       {
         name: "STUDY TIMER",
         score: timerScore,
         color: "var(--coral)",
-        tag: state.focusMins + " / " + STREAK_TARGET + "m" + (state.timerPaused ? " (paused)" : " logged"),
+        tag: state.focusMins + " / " + STREAK_TARGET + " minutes recorded" + (state.timerPaused ? " · Timer Paused" : ""),
         note: (state.timerPaused || state.usedTimerPause) && state.focusMins === 0
-          ? "Gave 0% because you paused the timer all day—completely blind to everything you accomplished unmeasured."
+          ? "Your study timer gave you a score of 0% because you didn't record any study time. Any work you completed while the timer was paused wasn't reflected in your score."
           : state.nightOutcome === "midnight_grind"
-          ? "Celebrated 11:30 PM exhausted highlighting just to hit its " + STREAK_TARGET + "m daily goal while ignoring sleep debt."
+          ? "Your study timer rewarded you for continuing to study until 11:30 PM to reach its " + STREAK_TARGET + "-minute daily goal. It didn't account for your fatigue or the sleep you sacrificed before tomorrow's midterm."
           : state.nightOutcome === "revenge_scroll"
-          ? "Recorded zero trace of your 12:45 AM phone scroll because your desk timer had already stopped."
+          ? "Your study timer didn't account for the time you spent scrolling on your phone until 12:45 AM because you had already stopped tracking your work for the day."
           : (state.timerPaused || state.usedTimerPause) && timerScore < 100
-          ? "Scored " + timerScore + "% after you paused tracking (" + state.focusMins + " / " + STREAK_TARGET + "m)—showing how timers undercount real effort once turned off."
+          ? "Your study timer gave you a score of " + timerScore + "% based on " + state.focusMins + " recorded minutes. Any work you completed while the timer was paused wasn't included."
           : state.streakWipedCount > 0 && state.focusMins < STREAK_TARGET
-          ? "Wiped your active streak to zero on real breaks (" + state.lastWipeReason + "), scoring you " + timerScore + "% despite a balanced day."
+          ? "Your study timer reset your focus streak when you took a break (" + state.lastWipeReason + "), contributing to a score of " + timerScore + "%. It didn't account for whether the break helped you maintain your energy or concentration."
           : state.streakWipedCount > 0
-          ? "Logged " + state.focusMins + "m total, yet still wiped your active streak to zero every time you stepped away (" + state.lastWipeReason + ")."
+          ? "Your study timer recorded " + state.focusMins + " minutes of work but reset your focus streak whenever you took a break (" + state.lastWipeReason + "), regardless of how beneficial that break was."
           : state.focusMins >= STREAK_TARGET
-          ? "Awarded 100% purely for hitting " + state.focusMins + "m at your desk—never checking whether study was closed-book recall or passive highlighting."
-          : "Only tracked raw minutes at your desk (" + state.focusMins + " / " + STREAK_TARGET + "m), blind to study depth or well-being."
+          ? "Your study timer awarded you a perfect score for recording " + state.focusMins + " minutes of work. It couldn't distinguish between actively testing your understanding and passively reviewing course material."
+          : "Your study timer recorded " + state.focusMins + " of its recommended " + STREAK_TARGET + " daily minutes. Although it measured how long you worked, it couldn't determine how effectively you used that time."
       }
     ]
   };
@@ -3892,37 +3955,37 @@ function renderEnding() {
 
   const vals = o.apps.map(a => a.score);
   const min = Math.min(...vals);
-  const greatRealDay = o.pres[0] === "Synced Win" && o.examTier === "sharp" && o.wellRested;
+  const greatRealDay = o.pres[0] === "Successful Collaboration" && o.examTier === "sharp" && o.wellRested;
   const roughRealDay = state.nightOutcome !== "clean_sleep" || o.examTier === "shaky" || o.examTier === "unprepared" || state.slidesOutcome === "missed";
 
   let headline = appTwistHeadline(o);
-  let lead = "Compare what actually happened in your life on the left with what automated app counters recorded on the right.";
+  let lead = "Compare what you accomplished throughout the day with what your four productivity apps recorded.";
   if (state.helpVerdict === "helped") {
     if (roughRealDay) {
-      headline = "You felt like the apps helped — look closely at what slipped while the numbers climbed.";
-      lead = "Apps reward logged minutes and silenced notifications even when sleep, people, or deep recall quietly fall apart.";
+      headline = "Your apps made you feel productive, but some important commitments were left unfinished.";
+      lead = "Your productivity apps rewarded measurable activities, such as studying for longer periods and silencing notifications, without accounting for your relationships, well-being, or understanding of course material.";
     } else if (greatRealDay) {
-      headline = "You had an A+ Tuesday — though notice what your apps still rewarded or docked.";
-      lead = "Even when a day goes right, automated counters only take credit for checkboxes and desk hours, never your judgment.";
+      headline = "You had a successful Tuesday, but how accurately did your apps reflect that?";
+      lead = "Although your apps tracked several aspects of your day, they couldn't account for all the decisions that contributed to your success.";
     }
   } else if (state.helpVerdict === "hindered") {
     if (greatRealDay && (min < 75 || state.streakWipedCount > 0)) {
-      headline = "Good instincts: you put people and rest first, crushed real life, and your apps still docked you.";
-      lead = "Your apps penalized real meals and breaks because software has no way to measure well-being or timing.";
+      headline = "You managed your day successfully, even though your apps gave you lower scores.";
+      lead = "Taking breaks, spending time with friends, and getting enough rest contributed to a successful day, even when your apps penalized those decisions.";
     } else if (roughRealDay) {
-      headline = "You felt the friction firsthand — chasing scores crowded out what mattered.";
-      lead = "Here is the gap between how Tuesday actually unfolded and what your four productivity apps counted.";
+      headline = "Your productivity tools didn't help you manage everything you needed to accomplish.";
+      lead = "Compare how your day actually unfolded with what your productivity apps were able to measure.";
     }
   } else {
     headline = appTwistHeadline(o);
-    lead = "Mixed is spot-on: see side-by-side where your tools helped and where automated scores missed the point.";
+    lead = "Some of your productivity tools were helpful, while others failed to account for important aspects of your day. Compare your actual outcomes with your app scores below.";
   }
 
   const realCards = [
-    ["3:00 PM Bio Presentation", o.pres[0], o.pres[1], o.pres[2]],
-    ["Tomorrow's 9 AM Midterm", o.examBadge, o.examColor, o.examDesc],
-    ["Prof. Lin's 5 PM Lab Spot", o.linBadge, o.linCol, o.linDesc],
-    ["Sleep & Headspace", o.bodyBadge, o.bodyCol, o.bodyDesc],
+    ["3:00 PM Biology Presentation", o.pres[0], o.pres[1], o.pres[2]],
+    ["Tomorrow's 9:00 AM Midterm", o.examBadge, o.examColor, o.examDesc],
+    ["Prof. Lin's 5:00 PM Lab Opportunity", o.linBadge, o.linCol, o.linDesc],
+    ["Sleep & Well-Being", o.bodyBadge, o.bodyCol, o.bodyDesc],
     ["Maya, Sam & Devon", o.peopleBadge, o.peopleCol, o.peopleDesc]
   ].map(([t, badge, bg, desc]) =>
     '<div class="end-tile"><div class="end-tile-top"><strong>' + t + '</strong><span class="end-badge" style="background:' + bg + '">' + badge + '</span></div><p>' + desc + '</p></div>'
@@ -3949,7 +4012,7 @@ function renderEnding() {
     + '<strong>' + label + '</strong>'
     + '<span><strong>App scores:</strong> ' + (r.scores || []).join("% / ") + '%</span>'
     + '<span><strong>Work:</strong> ' + esc(r.pres || "—") + ' · ' + esc(r.exam || "—") + (r.lin ? " · " + esc(r.lin) : "") + '</span>'
-    + '<span><strong>Life:</strong> ' + esc(r.night || "—") + (r.people ? " · " + esc(r.people) : "") + ' · Streak wipes: ' + (r.streakWipes || 0) + (r.manualTodos > 0 ? " · Fake ✓: " + r.manualTodos : "") + '</span>'
+    + '<span><strong>Life:</strong> ' + esc(r.night || "—") + (r.people ? " · " + esc(r.people) : "") + ' · Streak wipes: ' + (r.streakWipes || 0) + (r.manualTodos > 0 ? " · Manually checked: " + r.manualTodos : "") + '</span>'
     + '</div>';
   const compareToggle = previousRun ? btn(state.showCompare ? "Hide previous run" : "Compare with previous Tuesday", "toggle-compare", "", { cls: "btn-sm" }) : "";
   const compareHtml = previousRun && state.showCompare
@@ -3963,7 +4026,7 @@ function renderEnding() {
     + '<div class="desk-topbar"><span class="clock-chip">' + fmtClock(state.now) + '</span>'
     + '<div class="actions">' + compareToggle + btn("Change gut check", "reset-verdict", "", { cls: "btn-sm" }) + btn("Sound: " + (state.soundOn ? "On" : "Off"), "toggle-sound", "", { cls: "btn-sm" }) + '</div></div>'
     + '<div class="win reveal-card">'
-    + '<div class="win-bar" style="background:var(--sun)"><span class="win-dots"><i></i><i></i><i></i></span><span>TUESDAY REVEAL · REAL LIFE VS. APP SCORES</span><span>' + fmtClock(state.now) + '</span></div>'
+    + '<div class="win-bar" style="background:var(--sun)"><span class="win-dots"><i></i><i></i><i></i></span><span>TUESDAY REVEAL · YOUR DAY VS. YOUR APP SCORES</span><span>' + fmtClock(state.now) + '</span></div>'
     + '<div class="reveal-body">'
     + '<div class="reveal-hero">'
     + '<h1 data-focus tabindex="-1">' + headline + '</h1>'
@@ -3971,14 +4034,14 @@ function renderEnding() {
     + '</div>'
     + compareHtml
     + '<div class="reveal-split">'
-    + '<div class="reveal-col"><div class="reveal-col-head"><span class="sticker" style="background:var(--mint)">WHAT ACTUALLY HAPPENED</span><span class="reveal-col-sub">5 OUTCOMES</span></div><div class="ending-cards">' + realCards + '</div></div>'
-    + '<div class="reveal-col"><div class="reveal-col-head"><span class="sticker" style="background:var(--coral)">WHAT YOUR 4 APPS GRADED</span><span class="reveal-col-sub">AUTOMATED SCORES</span></div><div class="score-grid">' + appTiles + '</div></div>'
+    + '<div class="reveal-col"><div class="reveal-col-head"><span class="sticker" style="background:var(--mint)">WHAT ACTUALLY HAPPENED</span><span class="reveal-col-sub">Your real-world outcomes</span></div><div class="ending-cards">' + realCards + '</div></div>'
+    + '<div class="reveal-col"><div class="reveal-col-head"><span class="sticker" style="background:var(--coral)">WHAT YOUR APPS MEASURED</span><span class="reveal-col-sub">Your automated productivity scores</span></div><div class="score-grid">' + appTiles + '</div></div>'
     + '</div>'
     + '<div class="reveal-foot">'
-    + '<div class="actions">' + btn("Play another run", "replay") + '</div>'
+    + '<div class="actions">' + btn("Play Again", "replay") + '</div>'
     + '<div class="actions">'
-    + btn("Browse 8-Tool Carousel", "go-explorer")
-    + btn("Main Takeaway →", "go-debrief", "", { cls: "btn-primary" })
+    + btn("Explore Productivity Tools", "go-explorer")
+    + btn("Key Takeaways →", "go-debrief", "", { cls: "btn-primary" })
     + '</div></div></div></div></section>';
 }
 
@@ -3987,25 +4050,25 @@ function appTwistHeadline(o) {
   const min = Math.min(...vals);
   const avg = Math.round(vals.reduce((s, v) => s + v, 0) / vals.length);
   const slips = [];
-  if (state.slidesOutcome === "missed") slips.push("your 3:00 PM group presentation");
-  else if (state.slidesOutcome === "solo_rush" || state.slidesOutcome === "late") slips.push("syncing cleanly with Maya");
-  if (o.examTier === "shaky" || o.examTier === "unprepared") slips.push("tomorrow's 9:00 AM midterm");
-  if (state.nightOutcome !== "clean_sleep") slips.push("getting real sleep");
-  if (state.linState === "missed") slips.push("Prof. Lin's 5:00 PM lab spot");
+  if (state.slidesOutcome === "missed") slips.push("completing your 3:00 PM group presentation");
+  else if (state.slidesOutcome === "solo_rush" || state.slidesOutcome === "late") slips.push("coordinating with Maya on your group presentation");
+  if (o.examTier === "shaky" || o.examTier === "unprepared") slips.push("preparing for tomorrow's 9:00 AM midterm");
+  if (state.nightOutcome !== "clean_sleep") slips.push("getting enough sleep");
+  if (state.linState === "missed") slips.push("responding to Prof. Lin's lab opportunity before 5:00 PM");
 
   if (avg >= 75 && slips.length) {
-    return "You had a good day on paper (" + avg + "% app avg) — yet you still fell short on " + slips[0] + ".";
+    return "Your apps gave you an average score of " + avg + "%, but you still struggled with " + slips[0] + ".";
   }
   if (!slips.length && o.manualTodoCount > 0) {
-    return "Your apps missed that " + o.manualTodoCount + " To-Do box" + (o.manualTodoCount > 1 ? "es were" : " was") + " checked manually without finishing the work.";
+    return "Your to-do list counted " + o.manualTodoCount + " unfinished task" + (o.manualTodoCount > 1 ? "s" : "") + " as completed because you manually checked " + (o.manualTodoCount > 1 ? "them" : "it") + " off.";
   }
   if (!slips.length && (min < 75 || state.streakWipedCount > 0)) {
-    return "You pulled off a great Tuesday in real life — yet your apps still docked you.";
+    return "You had a successful Tuesday, even though your productivity apps didn't give you perfect scores.";
   }
   if (slips.length) {
-    return "Your apps graded " + vals.join("% / ") + "% — missing why " + slips[0] + " slipped.";
+    return "Your four apps gave you scores of " + vals[0] + "%, " + vals[1] + "%, " + vals[2] + "%, and " + vals[3] + "%, but those scores don't explain why you struggled with " + slips[0] + ".";
   }
-  return "You had a balanced Tuesday — notice what automated app percentages still couldn't see.";
+  return "You managed your commitments and personal needs well. See how accurately your productivity apps reflected your day.";
 }
 
 function renderApps() {
@@ -4184,42 +4247,21 @@ function buildRuleExportText() {
     .map(id => TOOL_CATEGORIES.find(c => c.id === id))
     .filter(Boolean)
     .map(c => c.name);
-  const job = (DEBRIEF_JOBS[state.debrief.toolJob] || DEBRIEF_JOBS.concrete)[1];
-  const bound = (DEBRIEF_BOUNDS[state.debrief.boundary] || DEBRIEF_BOUNDS.rest)[1];
   const lines = [
-    "My 2-Rule Productivity Reset (The Most Productive Day Ever)",
-    "Rule: Use tools for " + job + ", and ignore app percentages whenever " + bound + "."
+    "My Productivity Reflection (The Most Productive Day Ever)",
+    "What I want my productivity tools to help me with: " + ((state.debrief.toolsGoal || "").trim() || "(not written yet)"),
+    "What makes a day feel genuinely productive to me: " + ((state.debrief.reflection || "").trim() || "(not written yet)")
   ];
-  if (savedNames.length) lines.push("Saved toolkit: " + savedNames.join(", "));
-  if (state.debrief.reflection.trim()) lines.push("What makes an afternoon feel good: " + state.debrief.reflection.trim());
+  if (savedNames.length) lines.push("Saved tools from guide: " + savedNames.join(", "));
   return lines.join("\n");
 }
 
 function renderDebrief() {
-  const savedNames = state.explorer.starred
-    .map(id => TOOL_CATEGORIES.find(c => c.id === id))
-    .filter(Boolean)
-    .map(c => c.name);
-
-  const validIds = new Set(TOOL_CATEGORIES.map(c => c.id));
-  const exploredCount = state.explorer.explored.filter(id => validIds.has(id)).length;
-  const sub = "You explored " + exploredCount + " of " + TOOL_CATEGORIES.length + " tool types"
-    + (savedNames.length ? " (saved: " + savedNames.join(", ") + ")" : "")
-    + ". Here is the bottom line.";
-
-  const jobPills = Object.entries(DEBRIEF_JOBS).map(([k, [lbl]]) =>
-    '<button type="button" class="keycap" data-action="pick-job" data-value="' + k + '" aria-pressed="' + (state.debrief.toolJob === k) + '">' + lbl + '</button>'
-  ).join("");
-  const boundPills = Object.entries(DEBRIEF_BOUNDS).map(([k, [lbl]]) =>
-    '<button type="button" class="keycap" data-action="pick-bound" data-value="' + k + '" aria-pressed="' + (state.debrief.boundary === k) + '">' + lbl + '</button>'
-  ).join("");
-
   return '<section class="debrief-wrap anim">'
     + '<header class="debrief-head">'
     + '<div class="debrief-head-copy">'
     + '<span class="sticker" style="background:var(--sun)">MAIN TAKEAWAY</span>'
-    + '<h1 data-focus tabindex="-1">Productivity apps should be narrow helpers—never the judge of your day</h1>'
-    + '<p>' + esc(sub) + '</p>'
+    + '<h1 data-focus tabindex="-1">Productivity apps can help you manage your day, but they shouldn’t define its success.</h1>'
     + '</div>'
     + '<div class="actions">'
     + (state.nightOutcome !== "pending" ? btn("← Back to results", "resume-desk", "", { cls: "btn-sm" }) : "")
@@ -4228,26 +4270,24 @@ function renderDebrief() {
     + '</div>'
     + '</header>'
     + '<div class="takeaway-cards">'
-    + '<article class="tk-card"><div class="tk-head" style="background:var(--sun)">01 · TRADE-OFFS</div><div class="tk-body"><h2>Give each tool one narrow job</h2><p>Calendars help you start, blockers cut noisy feeds, checklists quiet nagging tasks, and self-quizzing builds memory—none of them work as a full life manager.</p></div></article>'
-    + '<article class="tk-card"><div class="tk-head" style="background:var(--sky)">02 · BLIND SPOTS</div><div class="tk-body"><h2>Apps only measure what is easy to count</h2><p>Software counts minutes, boxes checked, and blocked pings because it cannot feel tiredness, measure real understanding, or know when a friend or teammate needs you.</p></div></article>'
-    + '<article class="tk-card"><div class="tk-head" style="background:var(--coral)">03 · THE BOUNDARY</div><div class="tk-body"><h2>Human judgment always beats the score</h2><p>Good tools respect breaks and never punish rest. Treat streaks and daily targets as rough signals, and ignore them whenever sleep, food, or people come first.</p></div></article>'
+    + '<article class="tk-card"><div class="tk-head" style="background:var(--sun)">01 · UNDERSTAND THE TRADE-OFFS</div><div class="tk-body"><h2>Give each tool a specific purpose.</h2><p>Different productivity tools solve different problems. A calendar can help you organize your commitments, while a study timer can help you stay focused. Understand what each tool does well and use it accordingly.</p></div></article>'
+    + '<article class="tk-card"><div class="tk-head" style="background:var(--sky)">02 · BE AWARE OF BLIND SPOTS</div><div class="tk-body"><h2>Not everything that matters can be measured.</h2><p>A study timer can tell you how long you’ve studied, but not how much you’ve learned. A notification blocker can reduce distractions, but it can’t always recognize when a message is important. Understand what your apps leave out.</p></div></article>'
+    + '<article class="tk-card"><div class="tk-head" style="background:var(--coral)">03 · YOUR JUDGMENT COMES FIRST</div><div class="tk-body"><h2>Define success on your own terms.</h2><p>Being productive doesn’t always mean completing more tasks or working for longer. Consider your responsibilities, relationships, and well-being when evaluating your day. Use your apps to support that judgment, not replace it.</p></div></article>'
     + '</div>'
     + '<div class="win">'
-    + '<div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>MY_TOOLKIT_RULE.TXT</span><span>CUSTOM</span></div>'
+    + '<div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>MY_PRODUCTIVITY.TXT</span><span>REFLECTION</span></div>'
     + '<div class="reset-box">'
-    + '<h2 style="font-size:1.3rem">Build your 2-Rule Reset</h2>'
-    + '<div class="reset-grid">'
-    + '<div class="reset-pickers">'
-    + '<div class="reset-q"><span class="reset-q-label">1. Keep one habit a tool genuinely helps with:</span><div class="pill-group">' + jobPills + '</div></div>'
-    + '<div class="reset-q"><span class="reset-q-label">2. Ignore the app score whenever:</span><div class="pill-group">' + boundPills + '</div></div>'
+    + '<h2 style="font-size:1.35rem">Rethink your own productivity.</h2>'
+    + '<p class="reflection-lead">Think about the productivity tools you use in your everyday life. Are they helping you accomplish what actually matters to you?</p>'
+    + '<div class="reflection-grid">'
+    + '<label class="reflection-field" for="tools-goal-input"><span class="reflection-label">What do you want your productivity tools to help you with?</span>'
+    + '<textarea id="tools-goal-input" placeholder="Write what each tool genuinely helps you handle...">' + esc(state.debrief.toolsGoal || "") + '</textarea></label>'
+    + '<label class="reflection-field" for="reflection-input"><span class="reflection-label">What makes a day feel genuinely productive to you?</span>'
+    + '<textarea id="reflection-input" placeholder="Describe what a good, meaningful day looks like on your terms...">' + esc(state.debrief.reflection || "") + '</textarea></label>'
     + '</div>'
-    + '<div class="reset-preview">'
-    + '<div class="rule-output">My rule: use tools for <strong>' + DEBRIEF_JOBS[state.debrief.toolJob][1] + '</strong>, and ignore app percentages whenever <strong>' + DEBRIEF_BOUNDS[state.debrief.boundary][1] + '</strong>.</div>'
-    + '<textarea id="reflection-input" aria-label="Optional reflection" placeholder="Optional: write one thing that makes an afternoon feel genuinely good to you...">' + esc(state.debrief.reflection) + '</textarea>'
     + '<div class="actions" style="justify-content:flex-end">'
-    + btn(copiedRule ? "Copied rule ✓" : "Copy my 2-Rule Reset", "copy-rule", "", { cls: copiedRule ? "btn-mint btn-sm" : "btn-sm" })
+    + btn(copiedRule ? "Copied reflection ✓" : "Copy my reflection", "copy-rule", "", { cls: copiedRule ? "btn-mint btn-sm" : "btn-sm" })
     + '</div>'
-    + '</div></div>'
     + '</div></div>'
     + '</section>';
 }
@@ -4260,7 +4300,16 @@ function handleAction(action, value) {
       break;
     case "go-blurb":
       playCue("click");
+      state.blurbStep = 0;
       state.scene = "blurb";
+      break;
+    case "blurb-next":
+      playCue("click");
+      state.blurbStep = Math.min(3, (Number(state.blurbStep) || 0) + 1);
+      break;
+    case "blurb-prev":
+      playCue("click");
+      state.blurbStep = Math.max(0, (Number(state.blurbStep) || 0) - 1);
       break;
     case "back-intro":
       playCue("click");
@@ -4424,16 +4473,6 @@ function handleAction(action, value) {
     case "go-debrief":
       playCue("click");
       state.scene = "debrief";
-      break;
-    case "pick-job":
-      state.debrief.toolJob = value;
-      copiedRule = false;
-      playCue("click");
-      break;
-    case "pick-bound":
-      state.debrief.boundary = value;
-      copiedRule = false;
-      playCue("click");
       break;
     case "copy-rule": {
       const txt = buildRuleExportText();
@@ -4740,7 +4779,11 @@ if (typeof window !== "undefined") {
 }
 
 app.addEventListener("input", event => {
-  if (event.target.id === "reflection-input") {
+  if (event.target.id === "tools-goal-input") {
+    state.debrief.toolsGoal = event.target.value;
+    copiedRule = false;
+    saveProgress();
+  } else if (event.target.id === "reflection-input") {
     state.debrief.reflection = event.target.value;
     copiedRule = false;
     saveProgress();
